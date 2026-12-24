@@ -1,0 +1,29 @@
+{
+  "versao": "2026-12-17",
+  "titulo": "Livro de Oração",
+  "nota": "Orações preparadas pelo padre. Este arquivo é lido pelo app: para acrescentar uma oração, copie um bloco inteiro e mude o id (que nunca pode repetir), o título, a categoria e o texto.",
+  "categorias": [
+    "Orações da manhã",
+    "Orações da noite",
+    "Antes da comunhão",
+    "Ação de graças",
+    "Pelos enfermos",
+    "Pelos que partiram",
+    "À Theotokos",
+    "Outras"
+  ],
+  "oracoes": [
+    {
+      "id": "livro-pai-nosso",
+      "titulo": "Pai-Nosso",
+      "categoria": "Orações da manhã",
+      "texto": "Pai nosso, que estais nos céus,\nsantificado seja o vosso nome;\nvenha a nós o vosso reino;\nseja feita a vossa vontade,\nassim na terra como no céu.\nO pão nosso de cada dia nos dai hoje;\nperdoai-nos as nossas ofensas,\nassim como nós perdoamos a quem nos tem ofendido;\ne não nos deixeis cair em tentação,\nmas livrai-nos do mal.\nAmém."
+    },
+    {
+      "id": "livro-sao-efraim",
+      "titulo": "Oração de São Efraim",
+      "categoria": "Orações da manhã",
+      "texto": "Senhor e Mestre da minha vida,\nafasta de mim o espírito de desânimo,\nde negligência, de domínio e de vã conversa.\nConcede-me, teu servo, o espírito de castidade,\nde humildade, de paciência e de amor.\nSim, Senhor e Rei,\ndá-me que veja as minhas próprias faltas\ne que não julgue o meu irmão,\nporque és bendito pelos séculos dos séculos.\nAmém."
+    }
+  ]
+}

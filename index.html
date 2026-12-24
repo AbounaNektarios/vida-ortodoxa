@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b2d">
+<title>Vida Ortodoxa</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root{
+    --azul:#0f1b2d; --azul-2:#152439; --azul-3:#1c2f4a;
+    --ouro:#c9a227; --ouro-suave:#e6cd7a;
+    --texto:#f2ecdd; --texto-fraco:#a9b3c2;
+    --borda:rgba(201,162,39,.28); --raio:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 50% -10%, #1b2c45 0%, transparent 60%), var(--azul);
+    color:var(--texto);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    min-height:100vh;padding:0 0 env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px 40px}
+
+  header.topo{text-align:center;padding:14px 0 22px}
+  .cruz{width:64px;height:64px;display:block;margin:0 auto 8px;object-fit:contain;
+    filter:drop-shadow(0 2px 10px rgba(201,162,39,.28))}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,7vw,34px);font-weight:600;letter-spacing:.5px;margin:0}
+  .subtitulo{margin:6px 0 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-suave)}
+  .data{margin:10px 0 0;font-size:13px;color:var(--texto-fraco)}
+
+  .grade{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:560px){.grade{grid-template-columns:1fr 1fr}}
+
+  .modulo{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+    background:linear-gradient(180deg,var(--azul-2),var(--azul-3));
+    border:1px solid var(--borda);border-radius:var(--raio);
+    padding:16px;color:inherit;font:inherit;cursor:pointer;
+    transition:transform .15s ease,border-color .15s ease;
+  }
+  .modulo:active{transform:scale(.985)}
+  @media(hover:hover){.modulo:hover{border-color:var(--ouro)}}
+  .modulo .icone{flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:rgba(201,162,39,.12);display:grid;place-items:center}
+  .modulo .icone svg{width:24px;height:24px;stroke:var(--ouro);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .modulo .icone img{width:38px;height:38px;object-fit:contain;display:block}
+  .turibulo-secao{display:flex;justify-content:center;margin:18px 0 6px}
+
+  /* regra de oração em página inteira */
+  .regra-pagina{margin:6px 0 0;padding:26px 26px 30px;border-radius:var(--raio);
+    background:linear-gradient(180deg,var(--azul-2),var(--azul-3));
+    border:1px solid var(--borda);
+    font-family:Georgia,"Noto Serif","DejaVu Serif",serif;
+    font-size:17px;line-height:1.85;color:var(--texto);
+    max-width:none;width:100%}
+  .regra-pagina p{margin:0 0 1.05em;text-align:justify;hyphens:auto;
+    overflow-wrap:break-word;white-space:normal}
+  .regra-titulo{margin:1.5em 0 .6em;font-size:17px;font-weight:normal;
+    color:var(--ouro-suave);letter-spacing:.02em;text-align:left}
+  .regra-titulo:first-child{margin-top:0}
+  .regra-acoes{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .regra-acoes .botao{flex:1;min-width:120px}
+  .botao.perigo{color:#e8a0a0;border-color:rgba(200,80,80,.45)}
+
+  /* livro virtual */
+  .livro{padding:0;overflow:hidden}
+  .livro-secao{padding:14px 18px 4px}
+  .livro-cat{margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ouro-suave)}
+  .livro-linha{display:flex;align-items:baseline;gap:12px;width:100%;padding:9px 6px;
+    background:none;border:0;border-bottom:1px solid rgba(201,162,39,.14);color:inherit;
+    font:inherit;cursor:pointer;text-align:left}
+  .livro-linha:hover{background:rgba(201,162,39,.07)}
+  .livro-num{flex:0 0 26px;font-size:11px;color:var(--texto-fraco);text-align:right}
+  .livro-tit{font-size:15px}
+  .livro-pagina{padding:26px 24px 30px;min-height:340px}
+  .livro-folha{margin:0 0 18px;font-size:11px;letter-spacing:.14em;color:var(--texto-fraco);text-align:center}
+  .livro-titulo{margin:0 0 4px;font-size:19px;font-weight:normal;color:var(--ouro-suave);text-align:center}
+  .livro-cat-pagina{margin:0 0 20px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--texto-fraco);text-align:center}
+  .livro-texto{font-family:Georgia,"Noto Serif","DejaVu Serif",serif;font-size:16.5px;
+    line-height:1.85;color:var(--texto)}
+  .livro-texto p{margin:0 0 1.05em;text-align:justify}
+  .livro-nav{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+  .livro-nav .botao{flex:1}
+
+  /* rodapé do vicariato */
+  .rodape-vicariato{margin:34px 0 0;padding:18px 0 8px;border-top:1px solid rgba(201,162,39,.18);
+    text-align:center;font-size:11.5px;letter-spacing:.06em;color:var(--texto-fraco)}
+  .turibulo-secao img{width:200px;height:200px;object-fit:contain;
+    filter:drop-shadow(0 0 18px rgba(201,162,39,.18))}
+  .modulo .textos{min-width:0}
+  .modulo .nome{font-size:16px;font-weight:600;letter-spacing:.02em;display:block}
+  .modulo .desc{font-size:13px;color:var(--texto-fraco);display:block;margin-top:3px;line-height:1.35}
+  .modulo .selo{
+    margin-left:auto;flex:0 0 auto;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ouro-suave);border:1px solid var(--borda);border-radius:999px;padding:4px 8px;white-space:nowrap;
+  }
+
+  .rodape{margin-top:26px;text-align:center}
+  .rodape button{
+    background:none;border:none;color:var(--texto-fraco);font:inherit;font-size:13px;padding:10px;cursor:pointer;
+    text-decoration:underline;text-decoration-color:rgba(169,179,194,.4);text-underline-offset:3px;
+  }
+  .rodape .nota{display:block;font-size:11px;color:rgba(169,179,194,.6);margin-top:4px}
+
+  .voltar{
+    display:inline-flex;align-items:center;gap:8px;background:none;border:none;
+    color:var(--ouro-suave);font:inherit;font-size:14px;padding:8px 0;cursor:pointer;margin-bottom:8px;
+  }
+  .voltar svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:26px;margin:6px 0 6px}
+  .resumo{color:var(--texto-fraco);font-size:15px;line-height:1.5;margin:0 0 20px}
+
+  .trad-lista{display:grid;gap:10px;grid-template-columns:1fr}
+  @media(min-width:560px){.trad-lista{grid-template-columns:1fr 1fr}}
+  .trad-item{display:block;width:100%;text-align:left;background:linear-gradient(180deg,var(--azul-2),var(--azul-3));
+    border:1px solid var(--borda);border-radius:14px;padding:14px 16px;color:inherit;font:inherit;cursor:pointer}
+  .trad-item:active{transform:scale(.99)}
+  @media(hover:hover){.trad-item:hover{border-color:var(--ouro)}}
+  .trad-nome{display:block;font-size:16px;font-weight:600;letter-spacing:.02em}
+  .trad-sub{display:block;font-size:12.5px;color:var(--texto-fraco);margin-top:3px;line-height:1.35}
+  .trad-p{margin:0 0 10px;font-size:15px;line-height:1.62;text-align:justify;
+    hyphens:auto;-webkit-hyphens:auto;text-justify:inter-word}
+  .trad-p:last-child{margin-bottom:0}
+  .trad-p.citacao{font-style:italic}
+  .painel p.trad-p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+  .trad-lista-ing,.trad-passos{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.6}
+  .trad-lista-ing li::marker,.trad-passos li::marker{color:var(--ouro)}
+  .trad-passos li{margin-bottom:7px}
+  .trad-video{position:relative;width:100%;aspect-ratio:16/9;margin:8px 0 4px;border-radius:12px;
+    overflow:hidden;border:1px solid var(--borda);background:#000}
+  .trad-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .trad-video-cap{margin:14px 0 4px;font-size:13.5px;line-height:1.4}
+  .trad-video-cap:first-of-type{margin-top:0}
+  .abas{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .aba{flex:1 1 30%;min-width:120px;padding:11px 12px;border:1px solid var(--borda);
+    border-radius:10px;background:transparent;color:var(--ouro-suave);font:inherit;
+    font-size:13.5px;line-height:1.3;cursor:pointer;text-align:center}
+  .aba.ativa{background:var(--ouro);color:#17233a;border-color:var(--ouro);font-weight:700}
+  .painel{
+    background:linear-gradient(180deg,var(--azul-2),var(--azul-3));
+    border:1px solid var(--borda);border-radius:var(--raio);padding:18px;margin-bottom:12px;
+  }
+  .painel h3{margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro-suave);font-weight:600}
+  .painel p{margin:0;font-size:14px;line-height:1.55}
+  .painel ul{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.7}
+  .painel li::marker{color:var(--ouro)}
+  .fraco{color:var(--texto-fraco);font-size:13px;line-height:1.5}
+
+  .botao{
+    display:block;width:100%;text-align:center;text-decoration:none;background:var(--ouro);color:#17233a;
+    font-weight:700;font-size:15px;letter-spacing:.02em;border:none;border-radius:12px;
+    padding:15px 18px;cursor:pointer;margin-top:4px;font-family:inherit;
+  }
+  .botao:active{opacity:.9}
+  .botao.secundario{background:transparent;color:var(--ouro-suave);border:1px solid var(--borda);font-weight:600}
+  .botao.pequeno{padding:11px 14px;font-size:14px;border-radius:10px}
+  .aviso{
+    border:1px solid rgba(230,205,122,.35);background:rgba(201,162,39,.08);
+    border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;margin:12px 0 0;
+  }
+
+  label.campo{display:block;margin:0 0 14px}
+  label.campo > span{display:block;font-size:13px;color:var(--texto-fraco);margin-bottom:6px}
+  input[type=text],input[type=url],textarea,select{
+    width:100%;background:#0c1524;border:1px solid var(--borda);border-radius:10px;
+    padding:12px 13px;color:var(--texto);font:inherit;font-size:15px;
+  }
+  textarea{min-height:130px;resize:vertical;line-height:1.5}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ouro)}
+  .dica{font-size:12px;color:rgba(169,179,194,.75);margin:6px 0 0;line-height:1.4;display:block}
+
+  /* regra */
+  .progresso{font-size:14px;color:var(--ouro-suave);margin:0 0 18px}
+  .grupo{margin-bottom:20px}
+  .grupo-titulo{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-suave);margin:0 0 10px;font-weight:600}
+  .item-regra{
+    display:flex;align-items:flex-start;gap:12px;
+    background:linear-gradient(180deg,var(--azul-2),var(--azul-3));
+    border:1px solid var(--borda);border-radius:14px;padding:13px 14px;margin-bottom:8px;
+  }
+  .item-regra.feito{opacity:.55}
+  .item-regra.feito .titulo-item{text-decoration:line-through}
+  .marcador{
+    flex:0 0 26px;width:26px;height:26px;margin-top:1px;border:1.5px solid var(--ouro);
+    border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0;
+  }
+  .marcador svg{width:14px;height:14px;stroke:#17233a;stroke-width:2.6;fill:none;opacity:0}
+  .item-regra.feito .marcador{background:var(--ouro)}
+  .item-regra.feito .marcador svg{opacity:1}
+  .corpo-item{flex:1;min-width:0}
+  .titulo-item{font-size:15px;font-weight:600;display:block;line-height:1.35}
+  .meta-item{font-size:12px;color:var(--texto-fraco);margin-top:3px;display:block}
+  .acoes-item{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .btn-mini{
+    background:transparent;border:1px solid var(--borda);border-radius:8px;color:var(--texto-fraco);
+    font:inherit;font-size:12px;padding:5px 9px;cursor:pointer;
+  }
+  .btn-mini:active{color:var(--texto)}
+  .btn-mini.perigo{color:#e8a0a0;border-color:rgba(232,160,160,.35)}
+  .vazio{border:1px dashed var(--borda);border-radius:14px;padding:20px 16px;text-align:center;color:var(--texto-fraco);font-size:14px;line-height:1.5}
+  .linha-add{display:flex;gap:8px;align-items:stretch;margin-top:4px;flex-wrap:wrap}
+  .linha-add select{flex:1 1 140px;min-width:0}
+  .linha-add .botao{flex:0 0 auto;width:auto;margin:0;padding:12px 16px;border-radius:10px}
+
+  .contador{display:flex;align-items:center;gap:10px;margin-top:9px}
+  .contador span{font-size:13px;color:var(--texto-fraco)}
+  .contador strong{color:var(--ouro-suave);font-size:15px}
+  .marcador.prostracao{border-style:dashed;cursor:default;background:rgba(201,162,39,.07)}
+  .marcador.prostracao svg{width:15px;height:15px;stroke:var(--ouro);fill:none;stroke-width:1.8;opacity:1;stroke-linecap:round;stroke-linejoin:round}
+  .item-regra.feito .marcador.prostracao{background:rgba(201,162,39,.2)}
+  .marcador.prostracao.clicavel{border-style:solid}
+  .item-regra.feito .marcador.prostracao.clicavel{background:var(--ouro)}
+  .item-regra.feito .marcador.prostracao.clicavel svg{stroke:#17233a}
+
+  /* livro */
+  .oracao-card{background:linear-gradient(180deg,var(--azul-2),var(--azul-3));border:1px solid var(--borda);border-radius:14px;padding:14px;margin-bottom:8px}
+  .previa{font-size:13px;color:var(--texto-fraco);margin:6px 0 0;line-height:1.45;display:block}
+  .filtro{margin-bottom:16px}
+  .editor{border:1px solid var(--ouro);border-radius:14px;padding:16px;margin-bottom:16px;background:rgba(201,162,39,.05)}
+  .editor h3{margin:0 0 14px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro-suave)}
+  .editor-botoes{display:flex;gap:8px;flex-wrap:wrap}
+  .editor-botoes .botao{margin-top:0;flex:1 1 140px}
+
+  .oculto{display:none !important}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
+    transform:translateX(-50%) translateY(10px);background:#1f3455;border:1px solid var(--borda);
+    color:var(--texto);padding:11px 16px;border-radius:999px;font-size:13px;
+    opacity:0;pointer-events:none;transition:.2s;max-width:88vw;text-align:center;z-index:20;
+  }
+  .toast.ativo{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- calendário ---------- */
+  .cal-caixa{
+    background:linear-gradient(180deg,var(--azul-2),var(--azul-3));
+    border:1px solid var(--borda);border-radius:var(--raio);padding:14px;margin:0 0 14px;
+  }
+  .cal-rotulo{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ouro-suave);font-weight:600;margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    background:transparent;border:1px solid var(--borda);border-radius:999px;
+    color:var(--texto-fraco);font:inherit;font-size:13px;padding:8px 14px;cursor:pointer;
+  }
+  .chip.ativo{background:rgba(201,162,39,.16);border-color:var(--ouro);color:var(--ouro-suave);font-weight:600}
+  .cal-dica{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--texto-fraco)}
+  .cal-pascoa{
+    text-align:center;font-size:14px;color:var(--texto-fraco);
+    border-top:1px solid var(--borda);border-bottom:1px solid var(--borda);
+    padding:12px 0;margin:0 0 14px;
+  }
+  .cal-pascoa b{color:var(--ouro-suave);font-size:16px}
+  .cal-nav{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+  .cal-mes{font-family:Georgia,serif;font-size:18px;color:var(--texto)}
+  .cal-seta-btn{
+    width:40px;height:40px;border-radius:12px;background:transparent;
+    border:1px solid var(--borda);color:var(--ouro);font-size:20px;line-height:1;cursor:pointer;
+  }
+  .lista-cal{display:flex;flex-direction:column;gap:8px}
+  .cal-dia{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:linear-gradient(180deg,var(--azul-2),var(--azul-3));
+    border:1px solid rgba(201,162,39,.16);border-radius:12px;
+    padding:12px;color:inherit;font:inherit;cursor:pointer;
+  }
+  .cal-dia.dom{border-color:rgba(201,162,39,.45)}
+  .cal-dia.hoje{border-color:var(--ouro);box-shadow:0 0 0 1px rgba(201,162,39,.35) inset}
+  .cal-dia.c-grande{background:linear-gradient(180deg,#3d1a1c,#2a1416);border-color:#7a2e30}
+  .cal-num{flex:0 0 44px;text-align:center;line-height:1}
+  .cal-num b{display:block;font-family:Georgia,serif;font-size:19px;color:var(--ouro-suave);font-weight:600}
+  .cal-num i{display:block;font-style:normal;font-size:10px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--texto-fraco);margin-top:4px}
+  .cal-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .cal-tit{font-size:14px;line-height:1.35;display:block}
+  .cal-seta{flex:0 0 auto;color:var(--texto-fraco);font-size:18px}
+  .selo-classe{
+    align-self:flex-start;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+    border-radius:999px;padding:3px 8px;white-space:nowrap;border:1px solid transparent;
+  }
+  .selo-classe.grande{background:#7a2e30;color:#f3d9d3;border-color:#a34346}
+  .selo-classe.relevo{background:rgba(201,162,39,.14);color:var(--ouro-suave);border-color:var(--borda)}
+  .selo-classe.antio{background:rgba(90,120,160,.18);color:#b9cbe6;border-color:rgba(120,150,190,.4)}
+  .cal-det{
+    margin:-4px 0 4px;padding:14px;border-radius:12px;
+    background:rgba(0,0,0,.22);border:1px solid rgba(201,162,39,.14);
+  }
+  .cal-bloco + .cal-bloco{margin-top:14px;padding-top:14px;border-top:1px solid rgba(201,162,39,.12)}
+  .cal-bloco-tit{font-family:Georgia,serif;font-size:15px;color:var(--ouro-suave);margin:0 0 8px}
+  .cal-bloco-corpo,.cal-extra{display:flex;flex-direction:column;gap:6px}
+  .cal-item{font-size:13.5px;line-height:1.5;color:var(--texto-fraco)}
+  .cal-item.antio{color:#b9cbe6}
+  .cal-nota{margin-top:8px;font-size:11.5px;color:var(--texto-fraco);opacity:.75;font-style:italic}
+
+  /* ---------- jejuns ---------- */
+  .jejum{
+    background:linear-gradient(180deg,var(--azul-2),var(--azul-3));
+    border:1px solid var(--borda);border-left:3px solid var(--borda);
+    border-radius:12px;padding:14px;margin:0 0 10px;
+  }
+  .jejum.forte{border-left-color:#a34346}
+  .jejum.agora{border-left-color:var(--ouro);background:linear-gradient(180deg,#22304a,#1a2740)}
+  .jejum.passado{opacity:.62}
+  .jejum-topo{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+  .jejum-nome{font-family:Georgia,serif;font-size:16px;color:var(--texto)}
+  .jejum-selo{
+    flex:0 0 auto;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+    border-radius:999px;padding:3px 8px;border:1px solid var(--borda);color:var(--texto-fraco);white-space:nowrap;
+  }
+  .jejum.agora .jejum-selo{background:rgba(201,162,39,.16);color:var(--ouro-suave);border-color:var(--ouro)}
+  .jejum-datas{margin:7px 0 0;font-size:13px;color:var(--ouro-suave)}
+  .jejum-nota{margin:7px 0 0;font-size:12.5px;line-height:1.5;color:var(--texto-fraco)}
+  .leit-sem-audio{
+    padding:11px 14px;border-radius:9px;margin:0 0 14px;
+    border:1px solid rgba(163,67,70,.5);background:rgba(163,67,70,.10);
+    font-size:12.5px;line-height:1.5;color:#e8b9ba;
+  }
+  .regra-campo{
+    width:100%;box-sizing:border-box;min-height:300px;
+    padding:16px 16px;border-radius:10px;border:1px solid var(--borda);
+    background:#0e1929;color:var(--texto);
+    font-family:Georgia,"Noto Serif","DejaVu Serif",serif;font-size:16px;line-height:1.75;
+    white-space:pre-wrap;overflow-wrap:break-word;overflow:hidden;
+    resize:vertical;outline:none;
+  }
+  .regra-campo:focus{border-color:var(--ouro)}
+  .regra-campo::placeholder{color:var(--texto-fraco);opacity:.7}
+  .regra-barra{
+    display:flex;align-items:center;gap:9px;margin-top:11px;flex-wrap:wrap;
+  }
+  .regra-conta{font-size:11.5px;color:var(--texto-fraco);margin-left:auto}
+  .leit-ref-linha{
+    display:flex;align-items:baseline;gap:12px;
+    background:#131f34;border:1px solid var(--borda);border-left:3px solid var(--ouro);
+    border-radius:10px;padding:14px 16px;margin:0 0 10px;
+  }
+  .leit-etiqueta{
+    font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--texto-fraco);flex:0 0 74px;
+  }
+  .leit-referencia{font-family:Georgia,serif;font-size:19px;color:var(--ouro-suave)}
+  .leit-escolha{
+    width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--borda);
+    background:#131f34;color:var(--texto);font-size:14px;font-family:inherit;
+  }
+  .leit-data{font-family:Georgia,serif;font-size:17px;color:var(--ouro-suave);
+    margin:20px 0 4px;font-weight:normal}
+  .leit-titulo{margin:0 0 4px;font-size:14.5px;color:var(--texto);line-height:1.4}
+  .leit-santos{margin:0 0 14px;font-size:12.5px;line-height:1.5;color:var(--texto-fraco)}
+  .leit-bloco{
+    background:#131f34;border:1px solid var(--borda);border-left:3px solid var(--ouro);
+    border-radius:10px;padding:14px 15px;margin:0 0 14px;
+  }
+  .leit-ref{font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--ouro-suave);margin-bottom:10px}
+  .leit-audio{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .botao-ouvir{
+    padding:8px 18px;border-radius:20px;border:1px solid var(--ouro);
+    background:rgba(201,162,39,.12);color:var(--ouro-suave);font-size:13px;
+    font-family:inherit;cursor:pointer;
+  }
+  .botao-ouvir:active{background:rgba(201,162,39,.25)}
+  .leit-tempo{font-size:12px;color:var(--texto-fraco)}
+  .leit-texto{margin:0;font-size:15px;line-height:1.72;color:var(--texto)}
+  .leit-nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0 8px}
+  .botao-sec{
+    padding:9px 14px;border-radius:9px;border:1px solid var(--borda);
+    background:#131f34;color:var(--texto-suave);font-size:12.5px;
+    font-family:inherit;cursor:pointer;
+  }
+  .semana-jejum{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 4px}
+  .dia-jejum{
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:9px 3px;border-radius:9px;border:1px solid var(--borda);
+    background:#131f34;text-align:center;
+  }
+  .dia-jejum.hoje{border-color:var(--ouro);background:linear-gradient(180deg,#22304a,#1a2740)}
+  .dj-nome{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-fraco)}
+  .dj-num{font-family:Georgia,serif;font-size:16px;color:var(--texto)}
+  .dj-rot{font-size:9.5px;line-height:1.25;color:var(--texto-fraco);margin-top:2px}
+  .dia-jejum.nv-estrito{border-left:3px solid #a34346}
+  .dia-jejum.nv-livre{border-left:3px solid #2f6b46}
+  .dia-jejum.nv-livre .dj-rot{color:#7fae8f}
+  .dia-jejum.nv-carne{border-left:3px solid #8a6d3b}
+  .dia-jejum.nv-lact{border-left:3px solid #a3873f}
+  .dia-jejum.nv-peixe{border-left:3px solid #3f7a8a}
+  .dia-jejum.nv-azeite{border-left:3px solid #7a3f6a}
+  .nv-linha{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-top:1px solid var(--borda)}
+  .nv-linha:first-of-type{border-top:none}
+  .nv-marca{width:4px;min-width:4px;align-self:stretch;border-radius:2px;background:#2f6b46}
+  .nv-marca.nv-estrito{background:#a34346}
+  .nv-marca.nv-carne{background:#8a6d3b}
+  .nv-marca.nv-lact{background:#a3873f}
+  .nv-marca.nv-peixe{background:#3f7a8a}
+  .nv-marca.nv-azeite{background:#7a3f6a}
+  .nv-rot{font-size:13.5px;color:var(--texto);flex:0 0 40%}
+  .nv-nota{font-size:12px;line-height:1.45;color:var(--texto-fraco);flex:1}
+  @media(max-width:520px){
+    .nv-rot{flex:1}
+    .nv-linha{flex-wrap:wrap}
+    .nv-nota{flex:1 0 100%;margin-left:13px}
+    .dj-rot{font-size:8.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="home">
+    <header class="topo">
+      <img class="cruz" src="cruz-header.png" alt="" width="64" height="64">
+      <h1>Vida Ortodoxa</h1>
+      <p class="data" id="dataHoje"></p>
+    </header>
+    <nav class="grade" id="gradeModulos" aria-label="Módulos"></nav>
+    <div class="rodape">
+      <button type="button" id="abrirConfig">Configurações</button>
+      <span class="nota" id="versaoNota">versão 2.1.1</span>
+    </div>
+    <p class="rodape-vicariato">Vicariato Ortodoxo Antioquino do Rio de Janeiro</p>
+  </section>
+
+  <section id="vista" class="oculto">
+    <button type="button" class="voltar" id="botaoVoltar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      Início
+    </button>
+    <div id="vistaConteudo"></div>
+  </section>
+
+  <section id="config" class="oculto">
+    <button type="button" class="voltar" id="voltarConfig">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      Início
+    </button>
+    <h2>Configurações</h2>
+    <p class="resumo">Estes dados ficam apenas neste aparelho.</p>
+    <div class="painel">
+      <label class="campo">
+        <span>Nome da igreja ou paróquia</span>
+        <input id="campoIgreja" type="text" placeholder="Ex.: Paróquia São Jorge">
+      </label>
+      <label class="campo">
+        <span>Link do app de Dípticos</span>
+        <input id="campoDipticos" type="url" inputmode="url" placeholder="https://...">
+        <em class="dica">Endereço onde os dípticos foram publicados. Em branco, o hub procura a pasta dipticos/ ao lado dele.</em>
+      </label>
+      <label class="campo">
+        <span>Link das Leituras Diárias</span>
+        <input id="campoLeituras" type="url" inputmode="url" placeholder="https://...">
+        <em class="dica">Opcional — se você já usa um site ou app de leituras.</em>
+      </label>
+      <button type="button" class="botao" id="salvarConfig">Salvar</button>
+    </div>
+    <div class="painel">
+      <h3>Backup</h3>
+      <p class="fraco">Leva as configurações, as orações do livro e as regras montadas. Guarde um arquivo de vez em quando.</p>
+      <button type="button" class="botao secundario" id="exportar" style="margin-top:12px">Exportar backup</button>
+      <button type="button" class="botao secundario" id="importar" style="margin-top:8px">Importar backup</button>
+      <input type="file" id="arquivoBackup" accept="application/json,.json" class="oculto">
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   Vida Ortodoxa — hub PWA (v1.1.0)
+   Sem servidor, sem contas: tudo em localStorage.
+   Módulos: Regra de Oração, Dípticos, Leituras Diárias,
+            Calendário, Livro de Oração.
+   A regra NÃO é um padrão fixo: o fiel a monta escolhendo as
+   orações do Livro, por momento do dia, na ordem que receber
+   do pai espiritual.
+   ============================================================ */
+
+const VERSAO_APP = '2.7.5';
+const CHAVE = 'vidaortodoxa.v1';
+
+/* Livro comum: orações preparadas pelo padre, lidas de oracoes.json.
+   São só leitura no app — para mudá-las, edita-se o arquivo. */
+const LIVRO = { oracoes: [] };
+
+const CATEGORIAS = [
+  'Orações da manhã','Orações da noite','Antes da comunhão','Ação de graças',
+  'Pelos enfermos','Pelos que partiram','À Theotokos','Outras'
+];
+
+const MOMENTOS = [
+  { id:'manha', nome:'Pela manhã' },
+  { id:'noite', nome:'À noite' },
+  { id:'dia',   nome:'Durante o dia' }
+];
+
+const PADRAO_CONFIG = { igreja:'Igreja Ortodoxa Antioquina', urlDipticos:'', urlLeituras:'',
+  calendario:'revisado', camadaSantos:true, camadaDomingos:true };
+
+function novoId(){
+  return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+}
+
+function estadoVazio(){
+  return { versao:1, config:Object.assign({}, PADRAO_CONFIG), oracoes:[], regra:{ itens:[], texto:'' } };
+}
+
+let ESTADO = carregar();
+
+function carregar(){
+  try{
+    const bruto = localStorage.getItem(CHAVE);
+    if(!bruto) return estadoVazio();
+    const d = JSON.parse(bruto);
+    const base = estadoVazio();
+    base.config = Object.assign({}, PADRAO_CONFIG, d.config || {});
+    base.oracoes = Array.isArray(d.oracoes)
+      ? d.oracoes.filter(o => o && typeof o === 'object' && o.titulo).map(o => ({
+          id: o.id || novoId(),
+          titulo: String(o.titulo),
+          texto: String(o.texto || ''),
+          categoria: o.categoria || 'Outras'
+        }))
+      : [];
+    // o texto livre da regra TEM de ser restaurado — sem isto, o fiel cola a
+    // regra, ela grava-se, e ao reabrir o app o campo aparece vazio
+    base.regra.texto = (d.regra && typeof d.regra.texto === 'string') ? d.regra.texto : '';
+    const itens = (d.regra && Array.isArray(d.regra.itens)) ? d.regra.itens : [];
+    base.regra.itens = itens.filter(i => i && (i.oracaoId || i.tipo === 'prostracao')).map(i => {
+      const tipo = i.tipo === 'prostracao' ? 'prostracao' : 'oracao';
+      const prog = i.prog && i.prog.data ? i.prog : { data:'', n:0 };
+      // migração: versões anteriores marcavam só "cumprida hoje"
+      if(!prog.data && i.feitoEm){
+        prog.data = i.feitoEm;
+        prog.n = 1;
+      }
+      return {
+        id: i.id || novoId(),
+        tipo,
+        oracaoId: tipo === 'oracao' ? (i.oracaoId || null) : null,
+        prostracoes: tipo === 'prostracao' ? (i.prostracoes || 'pequena') : null,
+        momento: MOMENTOS.some(m => m.id === i.momento) ? i.momento : 'manha',
+        repeticoes: Math.max(1, Math.min(99, parseInt(i.repeticoes,10) || 1)),
+        prog
+      };
+    });
+    return base;
+  }catch(e){
+    console.warn('Estado ilegível, começando do zero.', e);
+    return estadoVazio();
+  }
+}
+
+function salvarEstado(){
+  try{ localStorage.setItem(CHAVE, JSON.stringify(ESTADO)); }
+  catch(e){ avisar('Não foi possível salvar neste aparelho.'); }
+}
+
+/* ---------- ícones e módulos ---------- */
+
+const ICONES = {
+  regra:'<path d="M12 3v18"/><path d="M8 6.5h8"/><path d="M9.5 11h5"/>',
+  dipticos:'<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M12 3.5v17"/><path d="M7 8h2.5M7 11.5h2.5M7 15h2.5"/><path d="M14.5 8H17M14.5 11.5H17M14.5 15H17"/>',
+  leituras:'<path d="M12 6.5C10.5 5 8 4.5 4.5 4.5v13C8 17.5 10.5 18 12 19.5"/><path d="M12 6.5C13.5 5 16 4.5 19.5 4.5v13C16 17.5 13.5 18 12 19.5"/>',
+  calendario:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M8 3v4M16 3v4"/><circle cx="12" cy="14.5" r="1.1" fill="currentColor" stroke="none"/>',
+  jejuns:'<path d="M12 21c3.9 0 7-3.1 7-7 0-4.5-4-8-7-11-3 3-7 6.5-7 11 0 3.9 3.1 7 7 7z"/><path d="M12 21v-7"/><path d="M12 14l2.5-2.5"/>',
+  livro:'<path d="M5 4.5h9a3 3 0 0 1 3 3V21a2.5 2.5 0 0 0-2.5-2.5H5z"/><path d="M5 4.5v14"/><path d="M19 7.5V21"/><path d="M11 9v4"/><path d="M9 11h4"/>',
+  // Espiritualidade: uma vela acesa (a vida interior)
+  'espiritualidade':'<path d="M12 3.5c2.2 2.6 3.4 4.6 3.4 6.6a3.4 3.4 0 0 1-6.8 0c0-2 1.2-4 3.4-6.6z"/><path d="M9 13.4h6M9.6 13.4v6.2h4.8v-6.2"/><path d="M8 19.6h8"/>',
+  // Etiqueta: a igreja (o modo de viver da Igreja)
+  'etiqueta':'<path d="M12 3v3"/><path d="M10.2 4.6h3.6"/><path d="M6.2 12.6c0-3 2.6-5.4 5.8-5.4s5.8 2.4 5.8 5.4"/><path d="M4.6 12.6h14.8"/><path d="M7 12.6V20"/><path d="M17 12.6V20"/><path d="M4.4 20h15.2"/><path d="M10.4 20v-4.2a1.6 1.6 0 0 1 3.2 0V20"/>',
+  // Confissão: um coração com a cruz
+  'confissao':'<path d="M12 3.4v6.2"/><path d="M9.9 5.5h4.2"/><path d="M12 20.6c-4.4-2.7-6.5-5-6.5-8.1a3.6 3.6 0 0 1 6.5-2.4 3.6 3.6 0 0 1 6.5 2.4c0 3.1-2.1 5.4-6.5 8.1z"/>',
+  // Tradições: uma figura de auréola (os santos)
+  'tradicoes':'<circle cx="12" cy="8.2" r="3.4"/><path d="M5.4 21c0-3.7 2.9-6.4 6.6-6.4s6.6 2.7 6.6 6.4"/>'
+};
+
+const MODULOS = [
+  { id:'regra', nome:'Regra de Oração', desc:'A sua regra, escrita ou colada de um texto', imagem:'icone-regra-96.png' },
+  { id:'dipticos', nome:'Dípticos', desc:'Vivos e falecidos, nas intenções', imagem:'turibulo-96.png' },
+  { id:'leituras', nome:'Leituras Diárias', desc:'As leituras do dia — Apóstolo e Evangelho', imagem:'icone-leituras-96.png' },
+  { id:'calendario', nome:'Calendário', desc:'As festas e os santos de cada dia', imagem:'icone-calendario-96.png' },
+  { id:'jejuns', nome:'Jejuns', desc:'Os períodos de jejum do ano', imagem:'icone-jejuns-96.png' },
+  { id:'livro', nome:'Livro de Oração', desc:'As orações que compõem a regra', imagem:'icone-livro-96.png' },
+  { id:'espiritualidade', nome:'Espiritualidade Ortodoxa', desc:'O que a Igreja ensina e como se vive', imagem:'icone-espiritualidade-96.png' },
+  { id:'etiqueta', nome:'Etiqueta Ortodoxa', desc:'Os costumes e o modo de viver ortodoxo', imagem:'icone-etiqueta-96.png' },
+  { id:'confissao', nome:'Confissão', desc:'Orientações, guia preparatório e orações', imagem:'icone-confissao-96.png' },
+  { id:'tradicoes', nome:'Tradições Ortodoxas', desc:'Os costumes e as tradições da Igreja', imagem:'icone-tradicoes-96.png' }
+];
+
+const modulosPorId = Object.fromEntries(MODULOS.map(m => [m.id, m]));
+
+/* ---------- utilidades ---------- */
+
+const $ = sel => document.querySelector(sel);
+
+function escapar(txt){
+  return String(txt == null ? '' : txt).replace(/[&<>"']/g, c => (
+    {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]
+  ));
+}
+
+function hojeISO(){
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+let tempoToast = null;
+function avisar(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('ativo');
+  clearTimeout(tempoToast);
+  tempoToast = setTimeout(() => el.classList.remove('ativo'), 2400);
+}
+
+function dataLonga(){
+  const t = new Date().toLocaleDateString('pt-BR', {weekday:'long', day:'numeric', month:'long'});
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+function oracaoPorId(id){
+  const doLivro = LIVRO.oracoes.find(o => o.id === id);
+  if(doLivro) return doLivro;
+  return ESTADO.oracoes.find(o => o.id === id) || null;
+}
+
+/* todas as orações disponíveis: as do livro comum primeiro */
+function todasOracoes(){
+  return LIVRO.oracoes.concat(ESTADO.oracoes);
+}
+
+/* carrega o livro comum (oracoes.json). Sem rede, usa o que o service worker guardou. */
+async function carregarLivro(){
+  try{
+    const resp = await fetch('oracoes.json', {cache:'no-cache'});
+    if(!resp.ok) throw new Error('HTTP ' + resp.status);
+    const dados = await resp.json();
+    const lista = Array.isArray(dados.oracoes) ? dados.oracoes : [];
+    LIVRO.oracoes = lista
+      .filter(o => o && o.titulo)
+      .map(o => ({
+        id: String(o.id || ('livro-' + o.titulo.toLowerCase().replace(/\s+/g,'-'))),
+        titulo: String(o.titulo),
+        categoria: o.categoria || 'Outras',
+        texto: String(o.texto || ''),
+        fonte: 'livro'
+      }));
+    return true;
+  }catch(e){
+    console.warn('Livro comum indisponível:', e);
+    return false;
+  }
+}
+
+/* ---------- home ---------- */
+
+function renderHome(){
+  $('#dataHoje').textContent = dataLonga();
+  $('#versaoNota').textContent = 'versão ' + VERSAO_APP;
+
+  $('#gradeModulos').innerHTML = MODULOS.map(m => {
+    let selo = '';
+    if(m.id === 'regra' && ESTADO.regra.itens.length){
+      selo = '<span class="selo">' + ESTADO.regra.itens.length + ' ' + (ESTADO.regra.itens.length === 1 ? 'item' : 'itens') + '</span>';
+    }
+    return `
+    <button type="button" class="modulo" data-modulo="${m.id}">
+      <span class="icone">${m.imagem
+        ? `<img src="${m.imagem}" alt="" width="34" height="34">`
+        : `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[m.id]}</svg>`}</span>
+      <span class="textos">
+        <span class="nome">${escapar(m.nome)}</span>
+        <span class="desc">${escapar(m.desc)}</span>
+      </span>${selo}
+    </button>`;
+  }).join('');
+
+  document.querySelectorAll('[data-modulo]').forEach(btn =>
+    btn.addEventListener('click', () => abrirModulo(btn.dataset.modulo)));
+}
+
+/* ---------- navegação ---------- */
+
+function mostrarVista(){
+  $('#home').classList.add('oculto');
+  $('#config').classList.add('oculto');
+  $('#vista').classList.remove('oculto');
+  window.scrollTo(0, 0);
+}
+
+function abrirHome(){
+  $('#vista').classList.add('oculto');
+  $('#config').classList.add('oculto');
+  $('#home').classList.remove('oculto');
+  renderHome();
+  window.scrollTo(0, 0);
+}
+
+function urlDipticos(){
+  const custom = (ESTADO.config.urlDipticos || '').trim();
+  if(custom) return custom;
+  try{ return new URL('dipticos/', window.location.href).href; }
+  catch(e){ return 'dipticos/'; }
+}
+
+function abrirModulo(id){
+  if(id === 'regra'){ renderRegra(); return; }
+  if(id === 'livro'){ renderLivro(); return; }
+  if(id === 'calendario'){ renderCalendario(); return; }
+  if(id === 'jejuns'){ renderJejuns(); return; }
+  if(id === 'leituras'){ renderLeituras(); return; }
+  if(id === 'espiritualidade'){ renderEspiritualidade(); return; }
+  if(id === 'etiqueta'){ renderEtiqueta(); return; }
+  if(id === 'confissao'){ renderConfissao(); return; }
+  if(id === 'tradicoes'){ renderTradicoes(); return; }
+  const m = modulosPorId[id];
+
+  const conteudo = {
+    dipticos: {
+      resumo:'As listas de intenções de oração pelos vivos e pelos falecidos.',
+      itens:[],
+      nota:'',
+      acao:`<a class="botao" href="${escapar(urlDipticos())}" target="_blank" rel="noopener">Abrir os dípticos</a>
+            <div class="turibulo-secao"><img src="turibulo.png" alt="Turíbulo" width="200" height="200"></div>
+            <div class="aviso oculto" id="avisoDipticos">O app de dípticos não foi encontrado neste endereço. Publique a pasta <code>dipticos/</code> ao lado do hub, ou cole o link em <strong>Configurações</strong>.</div>`
+    },
+    leituras: {
+      resumo:'As leituras litúrgicas de cada dia — Apóstolo e Evangelho — em texto e em áudio.',
+      itens:['Leituras do dia, por data e calendário litúrgico','Versão em áudio, para ouvir no caminho','Histórico dos dias anteriores'],
+      nota:'Este módulo precisa de uma fonte de leituras: os textos e o áudio que você fornecer, ou um serviço público de leituras.',
+      acao:(ESTADO.config.urlLeituras || '').trim()
+        ? `<a class="botao" href="${escapar(ESTADO.config.urlLeituras.trim())}" target="_blank" rel="noopener">Abrir as leituras</a>`
+        : `<div class="aviso">Ainda sem fonte de leituras. Quando você indicar o endereço, ele aparece aqui.</div>`
+    },
+    calendario: {
+      resumo:'O calendário litúrgico: a festa do dia, o santo comemorado, os períodos de jejum.',
+      itens:['Festa e santo de cada dia','Períodos de jejum e festas móveis (Páscoa)','Sua agenda pastoral no mesmo calendário'],
+      nota:'O calendário antioquino precisa de uma tabela de festas. Posso montá-la com você, ou importar de uma fonte que você indicar.',
+      acao:''
+    }
+  }[id];
+
+  $('#vistaConteudo').innerHTML = `
+    <h2>${escapar(m.nome)}</h2>
+    <p class="resumo">${escapar(conteudo.resumo)}</p>
+    ${(conteudo.itens && conteudo.itens.length)
+      ? `<div class="painel"><h3>O que tem</h3><ul>${conteudo.itens.map(i => `<li>${escapar(i)}</li>`).join('')}</ul></div>`
+      : ''}
+    ${conteudo.nota ? `<div class="painel"><h3>Estado</h3><p class="fraco">${escapar(conteudo.nota)}</p></div>` : ''}
+    ${conteudo.acao}`;
+  mostrarVista();
+
+  // Dípticos: se o endereço é a pasta ao lado do hub, confere se ela existe,
+  // em vez de deixar o fiel carregar num link quebrado.
+  if(id === 'dipticos' && !(ESTADO.config.urlDipticos || '').trim()){
+    let alvo;
+    try{ alvo = new URL('index.html', urlDipticos()).href; }
+    catch(e){ alvo = urlDipticos() + 'index.html'; }
+    fetch(alvo, { method:'HEAD' })
+      .then(r => { if(!r.ok) throw new Error(r.status); })
+      .catch(() => {
+        const aviso = document.querySelector('#avisoDipticos');
+        if(aviso) aviso.classList.remove('oculto');
+      });
+  }
+}
+
+/* ============================================================
+   REGRA DE ORAÇÃO — montada pelo fiel, não é padrão fixo.
+   Cada item é uma oração (com a quantidade de repetições que o
+   pai espiritual determinou) ou uma prostração intercalada.
+   ============================================================ */
+
+const PROSTRACOES = [
+  { id:'pequena', nome:'Prostração pequena', curto:'metania', desc:'metania: inclinação até a cintura, com o sinal da cruz' },
+  { id:'grande',  nome:'Prostração grande', curto:'prostração', desc:'até o chão, com o sinal da cruz' },
+  { id:'sinal',   nome:'Sinal da cruz', curto:'sinal da cruz', desc:'sem inclinação' }
+];
+
+function nomeProstracao(id){
+  const p = PROSTRACOES.find(x => x.id === id);
+  return p ? p.nome : 'Prostração';
+}
+
+function novoItem(parcial){
+  return Object.assign({
+    id: novoId(),
+    tipo: 'oracao',
+    oracaoId: null,
+    prostracoes: null,
+    momento: 'manha',
+    repeticoes: 1,
+    prog: { data:'', n:0 }
+  }, parcial);
+}
+
+function itensValidos(){
+  // um item cuja oração saiu do livro continua na regra, marcado como indisponível,
+  // para o fiel não perder a estrutura da sua regra sem perceber
+  return ESTADO.regra.itens.slice();
+}
+
+function listaDoMomento(momentoId){
+  return itensValidos().filter(i => i.momento === momentoId);
+}
+
+function itemCompleto(item, hoje){
+  return item.prog && item.prog.data === hoje && item.prog.n >= item.repeticoes;
+}
+
+/* ============================================================
+   REGRA DE ORAÇÃO — texto livre
+   A regra é do fiel e vem do pai espiritual: copia-se e cola-se o que já
+   existe (Word, PDF, print) ou escreve-se aqui mesmo. Não há itens a montar.
+   ============================================================ */
+
+let regraGuardar = null;
+
+// estado do módulo da regra
+let REGRA_EM_EDICAO = false;     // true = mostrar o editor
+let copiaProvisoria = '';        // o que se escreveu e ainda não foi salvo
+
+function textoDaRegra(){
+  if(!ESTADO.regra) ESTADO.regra = { itens:[], texto:'' };
+  if(typeof ESTADO.regra.texto !== 'string') ESTADO.regra.texto = '';
+  return ESTADO.regra.texto;
+}
+
+/* O Word e o PDF quebram as frases em linhas curtas (por causa da largura da
+   página). Num campo que respeita as quebras, isso faz cada linha terminar a
+   meio e o texto parece uma coluna estreita. Aqui juntam-se as linhas de um
+   mesmo parágrafo; linhas em branco, títulos curtos e itens numerados ficam
+   como estão. */
+function arrumarTexto(bruto){
+  const t = String(bruto || '').replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ').replace(/\u200b/g, '');
+  const linhas = t.split('\n').map(l => l.replace(/[ \t]+$/, ''));
+  const saida = [];
+  let acumulado = '';
+
+  const heTitulo = l => {
+    let s = l.trim();
+    if(!s) return false;
+    // rubricas curtas entre parênteses («(3 vezes)») continuam o texto
+    if(/^\(.*\)$/.test(s)) return false;
+    if(s.length <= 60 && !/[.;:,]$/.test(s) && s.split(' ').length <= 9) return true;
+    if(/^\d+[.)]\s/.test(s)) return true;          // itens numerados
+    if(/^[-–•]\s/.test(s)) return true;             // listas
+    return false;
+  };
+
+  for(const bruta of linhas){
+    const l = bruta.trim();
+    if(!l){
+      if(acumulado){ saida.push(acumulado); acumulado = ''; }
+      saida.push('');
+      continue;
+    }
+    if(heTitulo(bruta)){
+      if(acumulado){ saida.push(acumulado); acumulado = ''; }
+      saida.push(l);
+      continue;
+    }
+    acumulado = acumulado ? acumulado + ' ' + l : l;
+  }
+  if(acumulado) saida.push(acumulado);
+
+  // tirar linhas em branco a mais
+  return saida.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function renderRegra(){
+  const texto = textoDaRegra();
+
+  // Dois modos: se ainda não há regra salva (ou se o fiel pediu para alterar),
+  // mostra-se o editor. Com a regra salva, mostra-se a regra em página inteira,
+  // com os três botões no fim.
+  if(!texto.trim() || REGRA_EM_EDICAO) renderRegraEditor(texto);
+  else renderRegraLeitura(texto);
+}
+
+/* ---------- modo leitura: a regra em página inteira ---------- */
+function renderRegraLeitura(texto){
+  // arruma na hora de mostrar: regras gravadas antes desta versão ainda têm as
+  // quebras do Word e apareceriam como uma coluna estreita à esquerda
+  const arrumado = arrumarTexto(texto);
+  const paragrafos = arrumado.split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
+
+  $('#vistaConteudo').innerHTML = `
+    <h2>Regra de Oração</h2>
+    <article class="regra-pagina">
+      ${paragrafos.map(b => {
+        // um bloco de uma só linha curta é um título
+        const heTitulo = !b.includes('\n') && b.length <= 60 && b.split(' ').length <= 9;
+        return heTitulo
+          ? `<h3 class="regra-titulo">${escapar(b)}</h3>`
+          : `<p>${escapar(b).replace(/\n/g, '<br>')}</p>`;
+      }).join('')}
+    </article>
+    <div class="regra-acoes">
+      <button type="button" class="botao" id="regraImprimir">Imprimir</button>
+      <button type="button" class="botao secundario" id="regraAlterar">Alterar</button>
+      <button type="button" class="botao secundario perigo" id="regraExcluir">Excluir</button>
+    </div>`;
+  mostrarVista();
+
+  const imprimir = $('#regraImprimir');
+  if(imprimir) imprimir.addEventListener('click', () => imprimirRegra(arrumado));
+
+  const alterar = $('#regraAlterar');
+  if(alterar) alterar.addEventListener('click', () => {
+    REGRA_EM_EDICAO = true;
+    renderRegra();
+    window.scrollTo(0, 0);
+  });
+
+  const excluir = $('#regraExcluir');
+  if(excluir) excluir.addEventListener('click', () => {
+    if(!confirm('Excluir a regra de oração? O texto será apagado deste aparelho.')) return;
+    ESTADO.regra.texto = '';
+    salvarEstado();
+    REGRA_EM_EDICAO = false;
+    renderRegra();
+    avisar('Regra excluída.');
+  });
+}
+
+/* ---------- imprimir a regra ---------- */
+function imprimirRegra(texto){
+  const v = window.open('', '_blank');
+  if(!v){ avisar('O aparelho bloqueou a janela. Autorize as janelas para este app.'); return; }
+  const paragrafos = texto.split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
+  const corpo = paragrafos.map(b => {
+    const heTitulo = !b.includes('\n') && b.length <= 60 && b.split(' ').length <= 9;
+    return heTitulo ? `<h2>${escapar(b)}</h2>`
+                    : `<p>${escapar(b).replace(/\n/g, '<br>')}</p>`;
+  }).join('\n');
+  v.document.write(
+    '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">' +
+    '<title>Regra de Oração</title><style>' +
+    '@page{margin:2cm 2.2cm}' +
+    'body{font-family:Georgia,"Times New Roman",serif;font-size:12pt;line-height:1.6;' +
+    'color:#000;background:#fff;max-width:19cm;margin:0 auto}' +
+    'h1{font-size:15pt;text-align:center;font-weight:normal;letter-spacing:.08em;' +
+    'text-transform:uppercase;margin:0 0 1.4em}' +
+    'h2{font-size:12pt;font-weight:bold;margin:1.4em 0 .5em;page-break-after:avoid}' +
+    'p{margin:0 0 .9em;text-align:justify}' +
+    '.rodape{margin-top:2.5em;padding-top:.6em;border-top:1px solid #999;' +
+    'font-size:9pt;text-align:center;color:#444}' +
+    '</style></head><body>' +
+    '<h1>Regra de Oração</h1>' + corpo +
+    '<p class="rodape">Vicariato Ortodoxo Antioquino do Rio de Janeiro</p>' +
+    '<script>window.onload=function(){window.print()}<\/script>' +
+    '</body></html>');
+  v.document.close();
+}
+
+/* ---------- modo editor: escrever ou colar a regra ---------- */
+function renderRegraEditor(texto){
+  $('#vistaConteudo').innerHTML =
+    '<h2>Regra de Oração</h2>' +
+
+    '<div class="aviso" style="margin-top:0;margin-bottom:16px">' +
+      '<strong>Atenção.</strong> A regra de oração deve ser exatamente a que foi ' +
+      'passada por seu Pai Espiritual. Copie-a como está, sem adicionar nem tirar.' +
+    '</div>' +
+
+    '<div class="painel">' +
+      '<p class="resumo" style="margin-top:0">Escreva a sua regra neste espaço, ou cole-a ' +
+        '— do Word, de um PDF ou de um texto que tenha copiado. Ela fica salva neste ' +
+        'aparelho e aparece em página inteira nas próximas vezes.</p>' +
+      '<textarea id="regraTexto" class="regra-campo" spellcheck="true" ' +
+        'placeholder="Escreva ou cole aqui a sua regra de oração…">' +
+        escapar(texto) + '</textarea>' +
+
+      '<div class="regra-barra">' +
+        '<button type="button" class="botao pequeno" id="regraSalvar">Salvar a regra</button>' +
+        '<button type="button" class="botao pequeno secundario" id="regraColar">Colar</button>' +
+        '<span class="regra-conta" id="regraConta"></span>' +
+      '</div>' +
+      '<p class="dica" id="regraEstado"></p>' +
+    '</div>' +
+
+    (texto.trim()
+      ? '<div class="regra-acoes"><button type="button" class="botao secundario" id="regraCancelar">Voltar sem alterar</button></div>'
+      : '') +
+
+    (ESTADO.regra.itens && ESTADO.regra.itens.length
+      ? '<p class="cal-dica">A regra antiga, montada por itens, continua salva. ' +
+        '<a href="#" id="verItens">Ver a regra por itens</a></p>'
+      : '');
+
+  mostrarVista();
+
+  const campo = $('#regraTexto');
+  const conta = $('#regraConta');
+  const estado = $('#regraEstado');
+
+  function ajustarAltura(){
+    campo.style.height = 'auto';
+    campo.style.height = Math.max(300, campo.scrollHeight + 4) + 'px';
+  }
+
+  function contar(){
+    const t = campo.value.trim();
+    const palavras = t ? t.split(/\s+/).length : 0;
+    conta.textContent = t ? (palavras + ' palavras · ' + t.length + ' caracteres') : '';
+    ajustarAltura();
+    return t;
+  }
+  contar();
+
+  // Colagem directa: arruma o texto na hora, senão as quebras do Word
+  // deixam-no numa coluna estreita à esquerda.
+  campo.addEventListener('paste', function(ev){
+    const area = ev.clipboardData || window.clipboardData;
+    if(!area) return;
+    const bruto = area.getData('text');
+    if(!bruto || !bruto.trim()) return;
+    ev.preventDefault();
+    const limpo = arrumarTexto(bruto);
+    const inic = campo.selectionStart, fim = campo.selectionEnd;
+    campo.value = campo.value.slice(0, inic) + limpo + campo.value.slice(fim);
+    campo.selectionStart = campo.selectionEnd = inic + limpo.length;
+    contar();
+    copiaProvisoria = campo.value;
+    avisar('Colado e arrumado.');
+  });
+
+  // guarda uma cópia enquanto se escreve, para não se perder por acidente
+  campo.addEventListener('input', function(){
+    contar();
+    copiaProvisoria = campo.value;
+    estado.textContent = 'Ainda não salvo — toque em «Salvar a regra».';
+  });
+
+  const salvar = $('#regraSalvar');
+  if(salvar) salvar.addEventListener('click', function(){
+    const t = arrumarTexto(campo.value);
+    if(!t.trim()){ avisar('Escreva ou cole a regra antes de salvar.'); campo.focus(); return; }
+    ESTADO.regra.texto = t;
+    salvarEstado();
+    REGRA_EM_EDICAO = false;
+    copiaProvisoria = '';
+    renderRegra();
+    avisar('Regra salva.');
+  });
+
+  const colar = $('#regraColar');
+  if(colar) colar.addEventListener('click', async function(){
+    try{
+      const t = await navigator.clipboard.readText();
+      if(!t || !t.trim()){ avisar('Nada para colar.'); return; }
+      const limpo = arrumarTexto(t);
+      const inic = campo.selectionStart, fim = campo.selectionEnd;
+      campo.value = campo.value.slice(0, inic) + limpo + campo.value.slice(fim);
+      contar();
+      copiaProvisoria = campo.value;
+      estado.textContent = 'Ainda não salvo — toque em «Salvar a regra».';
+      avisar('Colado e arrumado.');
+    }catch(e){
+      avisar('O aparelho não autorizou. Toque no campo e cole com o dedo.');
+      campo.focus();
+    }
+  });
+
+  const cancelar = $('#regraCancelar');
+  if(cancelar) cancelar.addEventListener('click', function(){
+    if(campo.value !== texto && !confirm('Descartar as alterações feitas?')) return;
+    REGRA_EM_EDICAO = false;
+    copiaProvisoria = '';
+    renderRegra();
+  });
+
+  const verItens = $('#verItens');
+  if(verItens) verItens.addEventListener('click', function(e){
+    e.preventDefault(); renderRegraItens();
+  });
+
+  // se sair do app antes de salvar, guarda a cópia provisória em vez de a perder
+  const guardarProvisoria = function(){
+    if(campo && campo.value !== texto && campo.value.trim()){
+      copiaProvisoria = campo.value;
+      try{ localStorage.setItem(CHAVE + '.regra-rascunho', copiaProvisoria); }catch(e){}
+    }
+  };
+  window.addEventListener('pagehide', guardarProvisoria);
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'hidden') guardarProvisoria();
+  });
+}
+function renderRegraItens(){
+  const hoje = hojeISO();
+  const itens = itensValidos();
+  const completos = itens.filter(i => itemCompleto(i, hoje)).length;
+
+  const grupos = MOMENTOS.map(m => {
+    const lista = listaDoMomento(m.id);
+    return `
+      <div class="grupo">
+        <p class="grupo-titulo">${escapar(m.nome)}${lista.length ? ' · ' + lista.length : ''}</p>
+        ${lista.length
+          ? lista.map((item, idx) => itemRegraHTML(item, idx, lista.length, hoje)).join('')
+          : `<div class="vazio">Nada neste período.</div>`}
+      </div>`;
+  }).join('');
+
+  const resumo = itens.length
+    ? `Sua regra tem <strong>${itens.length}</strong> ${itens.length === 1 ? 'item' : 'itens'}. Marque cada um ao cumpri-lo; as marcações valem para hoje e recomeçam amanhã.`
+    : `A regra não é um texto fixo: ela é sua, e vem da orientação do seu pai espiritual.`;
+
+  const opcoes = todasOracoes();
+  const seletor = `
+    <label class="campo" style="margin-bottom:10px">
+      <span>O que adicionar</span>
+      <select id="tipoItem">
+        <option value="oracao">Uma oração do livro</option>
+        <option value="prostracao">Uma prostração</option>
+      </select>
+    </label>
+
+    <div id="blocoOracao">
+      ${opcoes.length
+        ? `<div class="linha-add">
+             <select id="escolherOracao" aria-label="Escolher oração">
+               ${opcoes.map(o => `<option value="${escapar(o.id)}">${escapar(o.titulo)}${o.fonte === 'livro' ? '' : ' (minha)'}</option>`).join('')}
+             </select>
+           </div>`
+        : `<div class="vazio" style="margin-bottom:10px">O Livro ainda não tem orações.</div>
+           <button type="button" class="botao secundario" id="irParaLivro">Cadastrar a primeira oração</button>`}
+    </div>
+
+    <div id="blocoProstracao" class="oculto">
+      <label class="campo" style="margin-bottom:10px">
+        <span>Tipo de prostração</span>
+        <select id="escolherProstracao">
+          ${PROSTRACOES.map(p => `<option value="${p.id}">${escapar(p.nome)}</option>`).join('')}
+        </select>
+      </label>
+    </div>
+
+    <div class="linha-add" style="margin-top:10px">
+      <select id="escolherMomento" aria-label="Período do dia">
+        ${MOMENTOS.map(m => `<option value="${m.id}">${escapar(m.nome)}</option>`).join('')}
+      </select>
+      <select id="escolherRepeticoes" aria-label="Quantidade de repetições">
+        ${Array.from({length:12}, (_, i) => i + 1).map(n => `<option value="${n}"${n === 1 ? ' selected' : ''}>${n}×</option>`).join('')}
+      </select>
+      <button type="button" class="botao pequeno" id="adicionarARegra">Acrescentar</button>
+    </div>
+    <p class="dica" style="margin-top:10px">A ordem se ajusta depois, com as setas de cada item. A regra costuma ser revista com o pai espiritual.</p>`;
+
+  $('#vistaConteudo').innerHTML = `
+    <h2>Regra de Oração</h2>
+
+    <div class="aviso" style="margin-top:0;margin-bottom:16px">
+      <strong>Atenção.</strong> A regra de oração deve ser montada exatamente da forma como tenha sido passada por seu Pai Espiritual.
+      Selecione dentre as Orações do Livro de Oração aquelas que foram estabelecidas na sua regra, posicione-as na ordem certa e no
+      período do dia designado, assinalando também a quantidade de repetições determinada. Caso elas sejam intercaladas com
+      prostrações, selecione o tipo e a quantidade e as posicione no local adequado.
+    </div>
+
+    <p class="resumo">${resumo}</p>
+    ${itens.length ? `<p class="progresso">Hoje: <strong>${completos} de ${itens.length}</strong>${completos === itens.length ? ' — regra cumprida.' : ''}</p>` : ''}
+    ${grupos}
+    <div class="painel">
+      <h3>Acrescentar à regra</h3>
+      ${seletor}
+      ${itens.some(i => i.prog && i.prog.data) ? `<button type="button" class="botao secundario" id="limparMarcas" style="margin-top:12px">Recomeçar as marcações de hoje</button>` : ''}
+    </div>`;
+  mostrarVista();
+
+  const tipo = $('#tipoItem');
+  if(tipo) tipo.addEventListener('change', () => {
+    const p = tipo.value === 'prostracao';
+    $('#blocoOracao').classList.toggle('oculto', p);
+    $('#blocoProstracao').classList.toggle('oculto', !p);
+  });
+
+  document.querySelectorAll('[data-marcar]').forEach(b => b.addEventListener('click', () => alternarFeito(b.dataset.marcar)));
+  document.querySelectorAll('[data-mais]').forEach(b => b.addEventListener('click', () => somarRepeticao(b.dataset.mais, 1)));
+  document.querySelectorAll('[data-menos]').forEach(b => b.addEventListener('click', () => somarRepeticao(b.dataset.menos, -1)));
+  document.querySelectorAll('[data-subir]').forEach(b => b.addEventListener('click', () => moverItem(b.dataset.subir, -1)));
+  document.querySelectorAll('[data-descer]').forEach(b => b.addEventListener('click', () => moverItem(b.dataset.descer, 1)));
+  document.querySelectorAll('[data-remover]').forEach(b => b.addEventListener('click', () => removerDaRegra(b.dataset.remover)));
+  document.querySelectorAll('[data-abrir-oracao]').forEach(b => b.addEventListener('click', () => abrirOracao(b.dataset.abrirOracao)));
+  document.querySelectorAll('[data-editar-item]').forEach(b => b.addEventListener('click', () => editorItem(b.dataset.editarItem)));
+
+  const add = $('#adicionarARegra');
+  if(add) add.addEventListener('click', () => {
+    const t = $('#tipoItem').value;
+    const momento = $('#escolherMomento').value;
+    const repeticoes = parseInt($('#escolherRepeticoes').value, 10) || 1;
+
+    if(t === 'prostracao'){
+      ESTADO.regra.itens.push(novoItem({
+        tipo:'prostracao', prostracoes: $('#escolherProstracao').value, momento, repeticoes
+      }));
+      salvarEstado(); renderRegraItens(); avisar('Prostração adicionada.');
+      return;
+    }
+
+    const oracaoId = $('#escolherOracao') && $('#escolherOracao').value;
+    if(!oracaoId){ avisar('Escolha uma oração.'); return; }
+    ESTADO.regra.itens.push(novoItem({ tipo:'oracao', oracaoId, momento, repeticoes }));
+    salvarEstado(); renderRegraItens(); avisar('Oração adicionada à regra.');
+  });
+
+  const ir = $('#irParaLivro');
+  if(ir) ir.addEventListener('click', () => { abertaEditor = true; idEmEdicao = null; renderLivro(); });
+
+  const limpar = $('#limparMarcas');
+  if(limpar) limpar.addEventListener('click', () => {
+    ESTADO.regra.itens.forEach(i => { i.prog = { data:'', n:0 }; });
+    salvarEstado(); renderRegraItens(); avisar('Marcações de hoje apagadas.');
+  });
+}
+
+function itemRegraHTML(item, idx, total, hoje){
+  const feito = itemCompleto(item, hoje);
+  const n = (item.prog && item.prog.data === hoje) ? item.prog.n : 0;
+  const setas = `
+    ${idx > 0 ? `<button type="button" class="btn-mini" data-subir="${escapar(item.id)}">Subir</button>` : ''}
+    ${idx < total - 1 ? `<button type="button" class="btn-mini" data-descer="${escapar(item.id)}">Descer</button>` : ''}`;
+
+  /* prostração */
+  if(item.tipo === 'prostracao'){
+    const p = PROSTRACOES.find(x => x.id === item.prostracoes);
+    return `
+    <div class="item-regra ${feito ? 'feito' : ''}">
+      ${item.repeticoes > 1
+        ? `<span class="marcador prostracao" aria-hidden="true">
+             <svg viewBox="0 0 24 24"><path d="M12 4v9"/><path d="M8 13l4 3 4-3"/><path d="M5 20h14"/></svg>
+           </span>`
+        : `<button type="button" class="marcador prostracao clicavel" data-marcar="${escapar(item.id)}"
+                   aria-label="${feito ? 'Desmarcar' : 'Marcar como cumprida'}" aria-pressed="${feito}">
+             <svg viewBox="0 0 24 24"><path d="M5 13l4 4 10-10"/></svg>
+           </button>`}
+      <div class="corpo-item">
+        <span class="titulo-item">${escapar(p ? p.nome : 'Prostração')}</span>
+        <span class="meta-item">${escapar(p ? p.desc : '')}${item.repeticoes > 1 ? ' · ' + item.repeticoes + '×' : ''}${feito ? ' · cumprida hoje' : ''}</span>
+        ${item.repeticoes > 1 ? contadorHTML(item, n, hoje) : ''}
+        <div class="acoes-item">
+          <button type="button" class="btn-mini" data-editar-item="${escapar(item.id)}">Mudar quantidade</button>
+          ${setas}
+          <button type="button" class="btn-mini perigo" data-remover="${escapar(item.id)}">Tirar da regra</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  /* oração */
+  const o = oracaoPorId(item.oracaoId);
+  if(!o){
+    return `
+    <div class="item-regra">
+      <span class="marcador" aria-hidden="true" style="border-style:dashed;cursor:default"></span>
+      <div class="corpo-item">
+        <span class="titulo-item">Oração indisponível</span>
+        <span class="meta-item">Estava no livro e não foi encontrada neste aparelho.</span>
+        <div class="acoes-item">
+          ${setas}
+          <button type="button" class="btn-mini perigo" data-remover="${escapar(item.id)}">Tirar da regra</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  return `
+    <div class="item-regra ${feito ? 'feito' : ''}">
+      <button type="button" class="marcador" data-marcar="${escapar(item.id)}"
+              aria-label="${feito ? 'Desmarcar' : 'Marcar como cumprida'}" aria-pressed="${feito}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4 10-10"/></svg>
+      </button>
+      <div class="corpo-item">
+        <span class="titulo-item">${escapar(o.titulo)}</span>
+        <span class="meta-item">${escapar(o.categoria)}${item.repeticoes > 1 ? ' · ' + item.repeticoes + '×' : ''}${feito ? ' · cumprida hoje' : ''}</span>
+        ${item.repeticoes > 1 ? contadorHTML(item, n, hoje) : ''}
+        <div class="acoes-item">
+          <button type="button" class="btn-mini" data-abrir-oracao="${escapar(o.id)}">Ler</button>
+          <button type="button" class="btn-mini" data-editar-item="${escapar(item.id)}">Mudar quantidade</button>
+          ${setas}
+          <button type="button" class="btn-mini perigo" data-remover="${escapar(item.id)}">Tirar da regra</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function contadorHTML(item, n, hoje){
+  return `
+    <div class="contador">
+      <button type="button" class="btn-mini" data-menos="${escapar(item.id)}" aria-label="Uma vez menos">−</button>
+      <span><strong>${n}</strong> de ${item.repeticoes}</span>
+      <button type="button" class="btn-mini" data-mais="${escapar(item.id)}" aria-label="Uma vez mais">+</button>
+    </div>`;
+}
+
+function alternarFeito(itemId){
+  const hoje = hojeISO();
+  const item = ESTADO.regra.itens.find(i => i.id === itemId);
+  if(!item) return;
+  const antigo = (item.prog && item.prog.data === hoje) ? item.prog.n : 0;
+  item.prog = (antigo >= item.repeticoes)
+    ? { data: hoje, n: 0 }
+    : { data: hoje, n: item.repeticoes };
+  salvarEstado();
+  renderRegraItens();
+}
+
+function somarRepeticao(itemId, passo){
+  const hoje = hojeISO();
+  const item = ESTADO.regra.itens.find(i => i.id === itemId);
+  if(!item) return;
+  const n = (item.prog && item.prog.data === hoje) ? item.prog.n : 0;
+  const novo = Math.max(0, Math.min(item.repeticoes, n + passo));
+  item.prog = { data: hoje, n: novo };
+  salvarEstado();
+  renderRegraItens();
+  if(novo === item.repeticoes && passo > 0) avisar('Item cumprido.');
+}
+
+function editorItem(itemId){
+  const item = ESTADO.regra.itens.find(i => i.id === itemId);
+  if(!item) return;
+  const valor = window.prompt('Quantas repetições? (1 a 99)', String(item.repeticoes));
+  if(valor === null) return;
+  const n = parseInt(valor, 10);
+  if(!n || n < 1 || n > 99){ avisar('Use um número de 1 a 99.'); return; }
+  item.repeticoes = n;
+  if(item.prog && item.prog.n > n) item.prog.n = n;
+  salvarEstado();
+  renderRegraItens();
+  avisar('Quantidade atualizada.');
+}
+
+function moverItem(itemId, direcao){
+  const item = ESTADO.regra.itens.find(i => i.id === itemId);
+  if(!item) return;
+  const grupo = ESTADO.regra.itens.filter(i => i.momento === item.momento);
+  const pos = grupo.indexOf(item);
+  const alvo = pos + direcao;
+  if(alvo < 0 || alvo >= grupo.length) return;
+
+  grupo.splice(pos, 1);
+  grupo.splice(alvo, 0, item);
+
+  const ordemMomentos = MOMENTOS.map(m => m.id);
+  const outros = ESTADO.regra.itens.filter(i => i.momento !== item.momento);
+  ESTADO.regra.itens = grupo.concat(outros).sort(
+    (a,b) => ordemMomentos.indexOf(a.momento) - ordemMomentos.indexOf(b.momento)
+  );
+  salvarEstado();
+  renderRegraItens();
+}
+
+function removerDaRegra(itemId){
+  ESTADO.regra.itens = ESTADO.regra.itens.filter(i => i.id !== itemId);
+  salvarEstado();
+  renderRegraItens();
+  avisar('Item tirado da regra.');
+}
+
+function abrirOracao(oracaoId, origem){
+  const o = oracaoPorId(oracaoId);
+  if(!o) return;
+  const destino = origem || 'regra';
+  $('#vistaConteudo').innerHTML = `
+    <h2>${escapar(o.titulo)}</h2>
+    <p class="resumo">${escapar(o.categoria)}</p>
+    <div class="painel"><p style="white-space:pre-wrap;line-height:1.75">${escapar(o.texto || 'Esta oração ainda não tem o texto. Abra o Livro de Oração para completá-la.')}</p></div>
+    <button type="button" class="botao secundario" id="voltarLeitura">Voltar</button>`;
+  mostrarVista();
+  $('#voltarLeitura').addEventListener('click', () => {
+    if(destino === 'livro'){ renderLivro(); } else { renderRegraItens(); }
+  });
+}
+
+/* ============================================================
+   LIVRO DE ORAÇÃO — biblioteca de onde a regra é montada
+   ============================================================ */
+
+let abertaEditor = false;
+let idEmEdicao = null;
+let filtroLivro = '';
+
+/* ============================================================
+   SECÇÕES DE LEITURA
+   Espiritualidade Ortodoxa · Etiqueta Ortodoxa · Confissão ·
+   Tradições Ortodoxas. O conteúdo é preparado pelo padre; aqui
+   ficam a estrutura de leitura e as entradas já escritas.
+   ============================================================ */
+
+/* Cada entrada: { titulo, fonte, resumo, texto (parágrafos separados por \n\n) } */
+const ESPIRITUALIDADE = [];
+const ETIQUETA = [];
+const TRADICOES = [
+ {
+  "id": "koliva",
+  "nome": "Kóliva",
+  "sub": "O trigo cozido em memória dos falecidos",
+  "explicacao": [
+   "A kóliva (também escrita koliva, kollyva; em russo kutiá, em sérvio koljivo) é trigo cozido, adoçado com mel ou açúcar e misturado com nozes, amêndoas, passas, grãos de romã, sésamo e especiarias, servido num prato e coberto de açúcar em pó. Leva-se à igreja para a memória dos falecidos e abençoa-se depois do ofício, na igreja ou no cemitério.",
+   "O grão de trigo é a própria pregação da Igreja sobre a ressurreição: «Se o grão de trigo que cai na terra não morre, fica só; mas, se morre, dá muito fruto» (Jo 12,24). É o corpo que se enterra, esperando ressuscitar. O açúcar branco lembra a doçura do Paraíso, as passas e as nozes a vida que continua, e o ramo de manjerona ou salsa a oração por descanso.",
+   "Usa-se nos ofícios de memória: 3.º, 9.º e 40.º dia, seis meses, um ano, aniversários e nos sábados de sufrágio. Em todas as jurisdições – grega, russa, antioquina, sérvia, romena – o trigo é o elemento comum; variam os temperos e o modo de decorar. Na Rússia é também comum o arroz (kutiá) com passas e mel, que nasceu da mesma tradição."
+  ],
+  "receita": {
+   "titulo": "Kóliva (para um prato grande)",
+   "itens": [
+    "500 g de trigo em grão (trigo para kóliva, descascado ou inteiro)",
+    "2,5 a 3 litros de água para cozer",
+    "1 pitada de sal",
+    "1 xícara (200 g) de nozes picadas",
+    "1/2 xícara de amêndoas laminadas",
+    "1/2 xícara de passas (douradas ou escuras)",
+    "2 colheres de sopa de sésamo torrado",
+    "1 a 2 colheres de chá de canela em pó",
+    "(opcional) grãos de 1 romã",
+    "(opcional) 1 colher de sopa de salsa picada",
+    "1 a 2 xícaras de açúcar em pó para cobrir",
+    "Amêndoas confeitadas (koufeta) para decorar",
+    "1 colher de sopa de bolacha ou pão ralado fino"
+   ],
+   "passos": [
+    "Lave bem o trigo e deixe de molho na véspera (8 a 12 horas), trocando a água uma vez.",
+    "Escorra e coza em água com uma pitada de sal, em fogo baixo, por 40 a 60 minutos, até o grão ficar tenro mas inteiro. Se puder, acrescente uma casca de laranja ou um pau de canela à água.",
+    "Escorra e espalhe o trigo num pano limpo sobre uma travessa, em camada fina, e deixe secar algumas horas (ou de um dia para o outro), mexendo às vezes. Se ficar húmido, a kóliva amolece e estraga.",
+    "Numa tigela grande, misture o trigo com as nozes, as amêndoas, as passas, o sésamo, a canela e, se quiser, a romã e a salsa.",
+    "Passe para uma travessa ou taça bonita, fazendo um monte no centro, e alise com o verso de uma colher ou com papel.",
+    "Espalhe por cima uma camada fina de bolacha ralada (absorve a humidade), alise com papel manteiga e cubra com o açúcar em pó, também alisado com papel.",
+    "Decore com o sinal da cruz e com as amêndoas confeitadas. Leve à igreja para ser abençoada e partilhe com todos depois do ofício."
+   ]
+  },
+  "decoracao": {
+   "titulo": "Passo a passo para decorar com ícone e cruz",
+   "passos": [
+    "Faça a kóliva bem alisada e firme, e cubra-a com o açúcar em pó (por cima da camada fina de bolacha ralada). Alise com papel manteiga ou com as costas de uma colher recta.",
+    "Faça um molde: numa folha de cartolina (ou de plástico fino, lavado) desenhe a cruz com cerca de dois terços da largura do prato e recorte-a. Guarde a cartolina com o corte em cruz — é o estencil.",
+    "Ponha o estencil no centro da kóliva e confira com uma régua que fica direita e centrada, de todos os lados.",
+    "Com um passador pequeno (ou coador de chá), espalhe canela em pó (ou cacau) pelo vão do estencil, devagar, batendo de leve na borda. Levante o estencil em linha recta, sem deslizar, para a cruz ficar nítida.",
+    "Se quiser, contorne a cruz com amêndoas (metades de noz, amêndoas confeitadas brancas ou passas), pondo-as com a ponta dos dedos ou uma pinça, a partir do centro para as pontas.",
+    "Para a imagem de um ícone: imprima um ícone pequeno em papel de arroz, ou use um estencil do ícone com o passador (canela, cacau ou bolacha ralada) ou uma imagem de pasta de açúcar (pasta de amêndoa) colocada no centro, sobre um disco de papel de arroz para não humedecer. Na tradição sérvia e russa é comum o ícone do padroeiro ou do santo do dia ficar no centro e a cruz dos lados, ou o ícone no centro com as iniciais do falecido em volta.",
+    "Toda a decoração deve ser comestível: confeitos, nozes, amêndoas, passas, açúcar, canela. Depois do ofício, tudo se mistura e se come.",
+    "Se for para levar à igreja, decore em casa o mais perto da hora de sair, ou decore já na igreja: é a parte que se estraga com facilidade. Cubra com filme para o transporte."
+   ]
+  },
+  "videos": [
+   {
+    "id": "C5wHTIYcJQQ",
+    "titulo": "Step by Step to Preparing Koliva for Memorial Services (passo a passo, em inglês)",
+    "fonte": "Vassi Haros — Paróquia grego-ortodoxa (EUA)"
+   },
+   {
+    "id": "CAIjkDG21YE",
+    "titulo": "Koliva — a Christian Funeral Dish (a kóliva, prato funerário cristão)",
+    "fonte": "Patristix — legendas traduzíveis no YouTube"
+   }
+  ]
+ },
+ {
+  "id": "prosfora",
+  "nome": "Prósfora",
+  "sub": "O pão fermentado da Liturgia — a oferta de pão",
+  "explicacao": [
+   "A prósfora (também prósforo, prosforo, prosphora) é o pão redondo e fermentado que se leva à Divina Liturgia. É feita só de farinha de trigo, água, sal e fermento; sem azeite, sem açúcar, sem ovos, sem leite. Diz a tradição que é a oferta dos fiéis: o pão que cada um leva é a sua própria vida posta sobre o altar.",
+   "Na Proscomidia (a preparação da Liturgia), o sacerdote corta do centro do selo o Cordeiro, que será consagrado Corpo de Cristo, e tira pequeníssimas partículas pelos vivos e pelos falecidos. O que sobra do pão é o antídomo, que se distribui no fim da Liturgia a quem não comungou.",
+   "O selo que se estampa na prósfora representa a cruz e as letras IC XC NIKA («Jesus Cristo vence»). A prósfora é sempre de duas partes: o pão é formado de dois discos sobrepostos, que significam as duas naturezas de Cristo, divina e humana.",
+   "Em todas as jurisdições ortodoxas a prósfora é fermentada (ao contrário da hóstia ázima do Ocidente). Costuma-se fazer em casa ou nas «prosfórias» das paróquias, em oração, com o aparelho de selo próprio; o tamanho varia: uma grande para a Liturgia e prósforas pequenas para antídomo e para a comemoração."
+  ],
+  "receita": {
+   "titulo": "Prósfora (duas rodelas)",
+   "itens": [
+    "3 xícaras (aprox. 450 g) de farinha de trigo brita (pão) ou comum",
+    "1 colher de chá (aprox. 4 g) de fermento seco",
+    "1 colher de chá de sal",
+    "1 xícara (aprox. 240 ml) de água morna (morna ao dedo, nunca quente)",
+    "(opcional) 2 colheres de sopa de água a ferver, para escaldar parte da farinha"
+   ],
+   "passos": [
+    "Numa tigela, junte a farinha com o sal e misture. (Se quiser o pão mais macio: ponha parte da farinha com um pouco de água a ferver a formar uma pasta, e deixe arrefecer.)",
+    "Dissolva o fermento num pouco da água morna e um pouco de farinha e deixe levedar 10 minutos, até fazer espuma.",
+    "Junte o fermento à farinha com o resto da água, aos poucos, até a massa ser firme e não pegar às mãos. Amasse durante 10 a 15 minutos, até ficar elástica. Diga a oração de Jesus enquanto amassa.",
+    "Tape com um pano e deixe crescer num lugar morno cerca de 1 hora, até dobrar de tamanho.",
+    "Divida a massa em duas partes: uma maior (o corpo da prósfora) e uma menor (a «tampa» para o selo), mais ou menos 2/3 e 1/3.",
+    "Achate a maior num disco, ponha-a no tabuleiro ou na forma redonda (um pouco menor que o diâmetro). Achate a menor num disco mais pequeno e ponha-a em cima, no centro, alisando bem a borda para se unir à de baixo.",
+    "Polvilhe o selo com farinha e estampe-o com firmeza no centro, carregando 10 a 15 segundos. Fure com um palito cinco buracos em cruz, no bordo, sem tocar no centro.",
+    "Asse em forno a 180 °C por 40 a 50 minutos, até dourar de leve (a prósfora deve ficar clara: só a parte de baixo pode corar).",
+    "Deixe arrefecer sobre um pano. Leve à igreja com a lista dos nomes por quem a oferece: de um lado os vivos, do outro os falecidos."
+   ]
+  },
+  "decoracao": null,
+  "videos": [
+   {
+    "id": "BTR1zkrXEos",
+    "titulo": "Fazendo uma prósfora",
+    "fonte": "Arcipreste Bento"
+   }
+  ]
+ },
+ {
+  "id": "velas",
+  "nome": "Velas de Cera de Abelha",
+  "sub": "A luz de Cristo nas mãos do fiel",
+  "explicacao": [
+   "A vela é a oferta que o fiel não pode ficar a fazer em pessoa: acende-se diante do ícone e fica a arder por ele, com a sua oração. A chama lembra Cristo, «a luz do mundo» (Jo 8,12). Acende-se velas pelos vivos diante do ícone e pelos falecidos no lugar próprio (o «kanun»), onde se põem as velas dos mortos, e em todo o templo.",
+   "A vela é feita de cera de abelha virgem precisamente porque a abelha a recolhe das flores: a cera lembra o corpo puro que Cristo tomou de Maria, o pavio a alma, a chama a divindade. São Simeão de Tessalónica e São Nicodemos do Monte Athos deixaram esta leitura: a cera pura é o coração puro, a cera mole a alma que se deixa trabalhar, o aroma a graça, e a queimadura o amor que se gasta.",
+   "Em todas as jurisdições se usa cera de abelha nas velas do templo; a parafina, que é derivada do petróleo, é desaconselhada porque fuma, deixa fuligem nos ícones e não tem esse sentido. Em casa usam-se velas de cera de abelha num suporte, e as laçadas (lâmpadas de azeite) diante dos ícones. As velas gastas não se deitam ao lixo: recolhem-se, e usa-se a cera para derreter e fazer novas velas — «as orações voltam a arder»."
+  ],
+  "receita": {
+   "titulo": "Velas de cera de abelha (por imersão)",
+   "itens": [
+    "1 kg de cera de abelha em blocos ou em velas velhas limpas",
+    "Pavio de algodão cru (a medida: 2 cm de pavio por cada centímetro de vela)",
+    "Um recipiente alto e estreito (lata ou panela de flancos altos) em banho-maria",
+    "Uma barra ou um arame com ganchos para pendurar os pavios",
+    "(opcional) um fio de algodão para a borla"
+   ],
+   "passos": [
+    "Derreta a cera em banho-maria, sem ferver, a cerca de 70 a 80 °C (não a passe de 85 °C: perde o cheiro e pode pegar fogo). Nunca derreta a cera directamente sobre a chama.",
+    "Corte os pavios e pendure-os na barra, em distância igual. Passe o pavio por cera derretida e deixe secar — o pavio endurecido arde melhor.",
+    "Mergulhe os pavios na cera derretida até o fundo e levante depressa. Espere 5 a 10 segundos antes de repetir, para a cera que ficou secar.",
+    "Repita 15 a 20 vezes, sempre até à mesma altura, até a vela ter a grossura desejada. Quanto mais mergulhos, mais grossa fica.",
+    "Pendure a secar à temperatura ambiente por várias horas (ou de um dia para o outro).",
+    "Corte os pavios e alise o fundo da vela com os dedos. Acenda-a diante de um ícone de Cristo ou da Mãe de Deus; se for para a igreja, leve-a já benzida pelo sacerdote."
+   ]
+  },
+  "decoracao": null,
+  "videos": [
+   {
+    "id": "IjNIL3-rnL4",
+    "titulo": "Так делают свечи — assim se fazem as velas",
+    "fonte": "Mosteiro de Santa Isabel (Minsk) — fonte ortodoxa"
+   },
+   {
+    "id": "qKk9jLOjD38",
+    "titulo": "Como fazer velas de cera de abelha em casa",
+    "fonte": "Via Crucis Ateliê — em português"
+   },
+   {
+    "id": "EhE4t4yQqQg",
+    "titulo": "Candles & Oil Lamps in Church — velas e lâmpadas de azeite na igreja",
+    "fonte": "Patristix"
+   }
+  ]
+ },
+ {
+  "id": "incenso",
+  "nome": "Incenso",
+  "sub": "A oração que sobe como fumo",
+  "explicacao": [
+   "O incenso é resina aromática (olíbano, estoraque, e outros) que se queima em carvão, no turíbulo. Está ligado ao culto desde o Antigo Testamento e ao culto da sinagoga, e passou para a Igreja sem interrupção. O Salmo que se canta nas Vésperas diz: «Suba a minha oração diante de Ti como incenso» (Sl 140,2).",
+   "Na igreja, o sacerdote incensa o altar, os ícones, o Evangelho, o clero e o povo: honra a Deus, aos santos e à imagem de Deus que é cada pessoa; e mostra visivelmente que a oração da Igreja sobe ao céu. O fumo lembra também o Espírito Santo: o aroma enche a igreja como a graça.",
+   "Em casa, o fiel incensa o canto dos ícones, cada um dos familiares e cada quarto; o incenso faz-se com o turíbulo de mão ou com um simples incensário. Ao ser incensado, o fiel inclina a cabeça. Para queimar: acende-se um carvão, põe-se no incensário e, quando fica cinza-cor de brasa, põe-se uma pitada de incenso.",
+   "O uso é o mesmo em gregos, russos, antioquinos, sérvios e romenos; mudam as misturas aromáticas — cada mosteiro tem a sua, e o do Monte Athos é famoso. O incenso usado é abençoado pelo sacerdote; não é para perfumar a casa, mas para honrar os ícones e acompanhar a oração."
+  ],
+  "receita": {
+   "titulo": "Incenso simples de resina (para casa)",
+   "itens": [
+    "40 g de resina de olíbano (líbanos) em lágrimas ou em grão",
+    "10 g de resina de estoraque ou benjoim (para o aroma)",
+    "5 g de flores secas de lavanda ou casca seca de laranja moída (opcional)",
+    "Um almofariz para esmigalhar",
+    "Carvão de incenso (pastilhas de carvão vegetal)",
+    "Um incensário (de mão ou de mesa) e areia ou cinza para o fundo"
+   ],
+   "passos": [
+    "Esmigalhe com os dedos ou no almofariz as lágrimas de resina em pedaços pequenos (2 a 3 mm). Não as faça pó: o incenso queima melhor em pedaços.",
+    "Misture as resinas com a lavanda ou a casca de laranja, em pouco que seja.",
+    "Ponha uma camada fina de areia ou cinza no fundo do incensário, sobre ela uma pastilha de carvão e acenda o carvão à chama até ficar com o bordo esbranquiçado.",
+    "Espere até o carvão cobrir-se de cinza cinzenta (uns 2 a 3 minutos) e ponha então uma pitada pequena de incenso sobre ele. Não deite a resina directamente na chama: queima depressa e cheira a queimado.",
+    "Faça o sinal da cruz e incenso primeiro os ícones, depois as pessoas da casa e depois cada quarto. Deixe o incensário sobre a areia, longe dos panos e das cortinas, e nunca o deixe aceso sem alguém por perto.",
+    "O pó de incenso não abençoado guarda-se em frasco fechado, ao abrigo da luz."
+   ]
+  },
+  "decoracao": null,
+  "videos": [
+   {
+    "id": "3dcF6aKa9Uk",
+    "titulo": "Por que o culto ortodoxo é repleto de incenso (sentido bíblico e dos Padres)",
+    "fonte": "Eugene Gotwalt PhD"
+   },
+   {
+    "id": "QwQuqLdXSM8",
+    "titulo": "Por que os ortodoxos usam incenso no culto",
+    "fonte": "Theoria"
+   }
+  ]
+ },
+ {
+  "id": "komboskini",
+  "nome": "Kombuskini (Masbaha / Chotki)",
+  "sub": "O cordão de oração da Oração de Jesus",
+  "explicacao": [
+   "O kombuskini (em grego, «cordão de nós»; em russo chotki; em árabe masbaha; em romeno matanii) é o cordão de lã com nós que serve para rezar a Oração de Jesus: «Senhor Jesus Cristo, Filho de Deus, tem misericórdia de mim, que sou pecador». Cada nó, uma oração. Costuma ter 33 nós (os anos de Cristo na terra), 50 ou 100; também há de 41 e de 64.",
+   "Não é um objeto mágico nem uma joia: é uma ferramenta de oração. Serve para que a atenção não tenha de contar — o dedo passa de nó em nó e o coração fica na oração — e para poder rezar caminhando, no autocarro, no trabalho, sem livro. O costume é segurá-lo na mão esquerda e fazer o sinal da cruz com a direita a cada nó.",
+   "O cordão é tecido em lã, e os nós são feitos em cruz por um modo próprio; o trabalho de tecer também é feito em oração, e por isso ele é quase sempre feito em mosteiros. Traz normalmente uma cruz e uma borla (que lembra as lágrimas dos que se arrependem).",
+   "O uso é comum a todas as jurisdições; o nome muda, a oração não. A tradição atribui o cordão a São Pacómio e a Santo Antão. Na prática, é preciso tomar o hábito com a bênção do pai espiritual: ele diz quantas orações por dia e de que modo, sobretudo quando se entra na oração mental mais intensa."
+  ],
+  "receita": {
+   "titulo": "Como fazer um kombuskini (nó angélico)",
+   "itens": [
+    "Cordão de lã (para 33 nós, cerca de 1,5 m a 2 m de fio)",
+    "Agulha grossa ou um clipe de papel para puxar as laçadas",
+    "Tesoura",
+    "(opcional) uma cruz pequena e uma borla de lã",
+    "(opcional) fio de algodão para a borla"
+   ],
+   "passos": [
+    "Comece com o sinal da cruz e a Oração de Jesus. Corte um fio com o comprimento do cordão desejado, mais cerca de 40 cm para as pontas.",
+    "Dobre o fio ao meio e faça o primeiro nó, passando pelo modo do «nó angélico»: uma laçada em volta do próprio fio, apertando devagar até sair uma pequena cruz.",
+    "Continue o nó seguinte: uma laçada em volta do fio, apertando no ponto exacto, sem deixar o nó anterior desfazer-se. É mais fácil ver do que dizer: ver o vídeo.",
+    "Repita até 33 nós (ou o número que quiser: 50, 100). Conte pelo dedo e diga a Oração de Jesus a cada nó.",
+    "Junte as duas pontas e faça a cruz: um nó em cruz com a ponta e a outra, ou ponha uma cruz pequena.",
+    "Faça a borla com o fio restante e prenda-a no fim. Passe a ponta para dentro e esconda-a.",
+    "Leve o cordão ao sacerdote para ser abençoado, ou benza-o você com água benta e o sinal da cruz, e comece a usá-lo com a regra que o pai espiritual lhe der."
+   ]
+  },
+  "decoracao": null,
+  "videos": [
+   {
+    "id": "nM4e0d-WJMA",
+    "titulo": "Lessons from a Vatopedi Monk on Making Prayer Ropes — um monge de Vatopedi ensina a fazer o cordão",
+    "fonte": "Living Orthodoxy — Monte Athos, fonte ortodoxa"
+   },
+   {
+    "id": "HAlX80yXEg8",
+    "titulo": "Como fazer um cordão de oração (komboskini) — tutorial completo",
+    "fonte": "Medeiros Nickolas — em português"
+   },
+   {
+    "id": "_ymfkdfZ64A",
+    "titulo": "The Holy Prayer Rope — o santo cordão de oração",
+    "fonte": "Trisagion Films"
+   }
+  ]
+ },
+ {
+  "id": "canto",
+  "nome": "Canto dos Ícones",
+  "sub": "O canto de oração da casa ortodoxa",
+  "explicacao": [
+   "O «canto dos ícones» (em russo krasny ugol, «o canto belo»; em grego eikonostási; em português, também «cantinho de oração») é o lugar da casa onde se põem os ícones e onde a família se junta para rezar. Não é decoração: é o coração da igreja doméstica, «a casa de Deus» na casa do fiel.",
+   "Costuma ficar numa parede voltada para o nascente (onde nasce o sol, lugar de Cristo que há-de voltar) ou no canto do quarto de dormir ou da sala. O arranjo segue o da iconóstase: Cristo à direita de quem olha, a Mãe de Deus à esquerda, a cruz no centro ou em cima; em seguida vêm São João Batista, os santos padroeiros da família e os padroeiros de cada um.",
+   "No canto põem-se também a lâmpada (laçada de azeite) e as velas, o livro de orações, às vezes o incensário e um pequeno pano. Antes de rezar, acende-se a vela e faz-se o sinal da cruz diante dos ícones; ao entrar e ao sair de casa, saúda-se os ícones primeiro, como se faz na igreja.",
+   "É costume em todas as tradições ortodoxas: a família russa costuma pôr o canto no canto da sala, com o ícone de Cristo e o da Mãe de Deus; as famílias gregas põem o eikonostási na sala; as antioquinas e as libanesas põem o ícone da Mãe de Deus à entrada. A vigilância da lâmpada acesa lembra a vigília da alma."
+  ],
+  "receita": {
+   "titulo": "Como montar o seu canto (por partes)",
+   "itens": [
+    "Um ícone de Cristo",
+    "Um ícone da Mãe de Deus",
+    "Uma cruz",
+    "Uma vela de cera de abelha ou uma lâmpada de azeite",
+    "Um livro de orações e, se tiver, o Evangelho",
+    "(facultativo) um pano ou uma toalha de linho branca",
+    "(facultativo) um incensário, um vaso de flores, um prato para a vela"
+   ],
+   "passos": [
+    "Escolha o lugar: uma parede ou um canto virado para o nascente, ou a parede onde a família se reúne para rezar. Deve ficar livre de distracções, e de preferência fora do caminho, num sítio que se use todos os dias.",
+    "Comece pelo essencial: o ícone de Cristo à direita, o da Mãe de Deus à esquerda, uma cruz no centro (ao meio ou acima). Só isto já é um verdadeiro canto de oração.",
+    "Ponha a toalha ou o pano branco e, por cima, um pequeno prato para a vela ou o suporte da lâmpada.",
+    "Junte o livro de orações e o Evangelho. Se quiser, o incensário e um ícone dos santos da família nesta época.",
+    "Acenda a vela ou a lâmpada antes de rezar e reze de pé, voltado para os ícones. Faça o sinal da cruz à entrada e à saída.",
+    "Acrescente os ícones um de cada vez, com o tempo, e pergunte ao seu sacerdote o que convém à sua casa."
+   ]
+  },
+  "decoracao": null,
+  "videos": [
+   {
+    "id": "cCxc6n_9MDM",
+    "titulo": "Como montamos o nosso canto de ícones ortodoxos",
+    "fonte": "Blessed Pursuit of Motherhood"
+   }
+  ]
+ },
+ {
+  "id": "lazarakia",
+  "nome": "Lazarakia",
+  "sub": "Os pãezinhos do Sábado de Lázaro",
+  "explicacao": [
+   "Os lazarakia (em grego, «os pequenos Lázaros») são pãezinhos doces feitos com a forma de Lázaro envolto nas faixas do sepulcro, com as mãos cruzadas e os olhos marcados com um cravinho. Fazem-se no Sábado de Lázaro, o sábado antes do Domingo de Ramos, que abre a Semana Santa.",
+   "São um doce de Quaresma: levam apenas farinha, fermento, açúcar, azeite, especiarias e frutos secos, sem ovos e sem leite, para se comerem no jejum. São doces por dentro para lembrar que da morte de Lázaro veio a vida, e é a única véspera em que a Igreja canta já a ressurreição de um domingo noutro dia.",
+   "A tradição é sobretudo grega e cipriota (São Lázaro foi o primeiro bispo de Chipre), mas faz-se também nas paróquias de outros países. Em Chipre e na Grécia é costume as crianças moldarem-nos e levarem os «lazara» (versos) de casa em casa."
+  ],
+  "receita": {
+   "titulo": "Lazarakia (cerca de 24)",
+   "itens": [
+    "500 g de farinha de trigo forte",
+    "250 ml de água morna",
+    "10 g de fermento seco",
+    "70 g de açúcar",
+    "50 ml de azeite",
+    "1/2 colher de chá de canela",
+    "1/4 colher de chá de cardamomo (ou canela)",
+    "1 pitada de sal",
+    "48 cravinhos inteiros (para os olhos) — ou passas",
+    "(opcional) 1/2 xícara de nozes picadas e passas, para o recheio"
+   ],
+   "passos": [
+    "Numa tigela, junte a água morna, o fermento, o açúcar e o azeite. Deixe 10 minutos, até fazer espuma.",
+    "Junte a farinha, as especiarias e o sal e amasse bem (8 a 10 minutos), até a massa ficar liça e elástica.",
+    "Tape e deixe descansar 30 a 40 minutos, até dobrar de tamanho.",
+    "Divida a massa em 24 porções. De cada uma, separe um pedacinho pequeno (para os braços) e faça do grande um rolinho comprido (o corpo).",
+    "Faça do pedacinho uma tira e cruze-a por cima do corpo, como os braços cruzados de Lázaro nas faixas.",
+    "Ponha dois cravinhos para os olhos (ou duas passas, se for para crianças).",
+    "Disponha num tabuleiro com papel, tape e deixe levedar mais 30 minutos. Asse a 170 °C por cerca de 20 a 25 minutos, até ficarem levemente dourados.",
+    "Pincele com um pouco de água ou de mel derretido ao sair do forno. Comem-se no Sábado de Lázaro, diretamente depois da Liturgia."
+   ]
+  },
+  "decoracao": null,
+  "videos": [
+   {
+    "id": "RfQlw4IEe-8",
+    "titulo": "Greek Easter Lazarus Bread — Lazarakia",
+    "fonte": "Akis Petretzikis"
+   }
+  ]
+ },
+ {
+  "id": "kouroulakia",
+  "nome": "Kouroulakia",
+  "sub": "Os biscoitos da Páscoa grega",
+  "explicacao": [
+   "Os kouroulakia (em grego κουλουράκια, também escritos koulourakia; no Ponto, kerkele) são os biscoitos de manteiga da Páscoa. Fazem-se na Quinta-Feira Santa — ou no Sábado Santo — e comem-se depois da Liturgia da Ressurreição, com café. Levam manteiga, ovos, açúcar, raspa de laranja e baunilha, pincelam-se com gema e polvilham-se de sésamo.",
+   "A massa é moldada à mão em tranças, espirais, ferraduras, rodelas e «S». A trança lembra a coroa de espinhos e o entrelaçar da vida; a rodela (kouloura, «argola») é o círculo da vida que não acaba. A forma é muito antiga — há rodelas e «serpentes» de massa na Creta minoica —, mas a Igreja recebeu-a e deu-lhe sentido pascal: são o doce da alegria da Ressurreição.",
+   "Por levarem manteiga e ovos, são o primeiro doce que se come depois do jejum da Grande Quaresma: a fornada faz-se na Quinta-Feira Santa e só se prova no fim da noite de Páscoa. Na Grécia e em Chipre é costume fazer uma fornada grande, levar os kouroulakia de visita nas visitas de Páscoa e deixar as crianças moldarem-nos. Em Chipre faz-se também o stavrokoullouro, um pão redondo com uma cruz no meio, que se pendura na parede como bênção da casa."
+  ],
+  "receita": {
+   "titulo": "Kouroulakia (cerca de 40)",
+   "itens": [
+    "250 g de manteiga sem sal, à temperatura ambiente",
+    "200 g de açúcar",
+    "2 ovos",
+    "1 gema + 1 colher de sopa de leite (para pincelar)",
+    "Raspa de 1 laranja",
+    "2 colheres de sopa de sumo de laranja",
+    "1 colher de chá de baunilha",
+    "600 g de farinha de trigo",
+    "1 colher de chá de fermento em pó (químico)",
+    "1/2 colher de chá de bicarbonato de sódio",
+    "1 pitada de sal",
+    "Sésamo para polvilhar"
+   ],
+   "passos": [
+    "Bata a manteiga com o açúcar até ficar clara e fofa (3 a 5 minutos).",
+    "Junte os ovos um a um, batendo bem depois de cada um; junte depois a raspa e o sumo de laranja e a baunilha.",
+    "Peneire a farinha com o fermento, o bicarbonato e o sal e junte aos poucos, até a massa ficar macia e não pegar às mãos. Tape e deixe descansar 30 minutos no frio.",
+    "Faça porções do tamanho de uma noz (25 a 30 g), estenda cada uma num rolo de 20 cm e molde: trança, espiral, ferradura, rodela ou «S».",
+    "Pincele com a gema batida com o leite e polvilhe com sésamo.",
+    "Asse a 170-180 °C por 15 a 20 minutos, até dourar de leve.",
+    "Deixe arrefecer numa grelha. Guardados num pote fechado, duram 2 a 3 semanas."
+   ]
+  },
+  "decoracao": null,
+  "videos": [
+   {
+    "id": "aLxrom4cV-Y",
+    "titulo": "Koulourakia — biscoitos tradicionais gregos de Páscoa",
+    "fonte": "Mary's Kouzina"
+   }
+  ]
+ },
+ {
+  "id": "vasilopita",
+  "nome": "Vasilopita",
+  "sub": "O bolo de Ano Novo em honra de São Basílio",
+  "explicacao": [
+   "A vasilopita (de Vasílios, Basílio, e píta, pão) é o bolo que se corta no dia 1 de Janeiro, festa de São Basílio Magno, Arcebispo de Cesareia. Leva dentro uma moeda envolta em papel de alumínio; quem a encontra recebe, pela tradição, a bênção de São Basílio para o ano.",
+   "A origem é uma história de caridade: em tempo de fome, o imperador exigiu um imposto exagerado aos habitantes de Cesareia. São Basílio defendeu o povo; o imperador arrependeu-se e devolveu os bens. São Basílio, para que cada qual recebesse o que era seu sem ofender o pudor de ninguém, mandou cozer tudo na massa de um grande pão, que abençoou e partiu; cada um encontrou na sua parte o que lhe pertencia.",
+   "O bolo é abençoado e cortado depois da Liturgia do dia (ou em casa, pelo chefe de família), em fatias: a primeira para Cristo, a segunda para a Mãe de Deus, depois para São Basílio, para o sacerdote, para a casa, e por fim para cada um dos presentes. Corta-se em cruz e diz-se «Святый Василие, помози!» / «São Basílio, ajuda-nos».",
+   "Faz-se em toda a Ortodoxia como bolo ou como pão doce (depende da região), e é um costume sobretudo grego e antioquino; entre eslovos, russos e sérvios há costumes semelhantes com um bolo de Ano Novo. Em Portugal e no Brasil, o costume aparece nas paróquias de origem grega."
+  ],
+  "receita": {
+   "titulo": "Vasilopita (bolo de Ano Novo)",
+   "itens": [
+    "250 g de manteiga ou margarina amolecida",
+    "250 g de açúcar",
+    "4 ovos",
+    "Raspa de 1 laranja e de 1 limão",
+    "1/2 colher de chá de mahlepi (ou canela)",
+    "1/4 colher de chá de mastique (opcional)",
+    "425 g de farinha de trigo",
+    "1 colher de sopa de fermento em pó",
+    "1 pitada de sal",
+    "200 ml de leite",
+    "1 moeda lavada, envolta em papel de alumínio",
+    "Açúcar em pó para polvilhar",
+    "(opcional) amêndoas para escrever o ano"
+   ],
+   "passos": [
+    "Bata a manteiga com o açúcar até ficar cremosa e clara (5 a 6 minutos).",
+    "Junte os ovos um a um, batendo entre cada um, e a raspa da laranja e do limão, com o mahlepi e o mastique.",
+    "Peneire a farinha com o fermento e o sal e junte à massa aos poucos, alternando com o leite, sem bater demasiado.",
+    "Deite a massa numa forma redonda (26 cm) untada e forrada com papel de linhaça.",
+    "Ponha a moeda embrulhada perto da borda da massa, sem a deixar à vista.",
+    "Asse a 180 °C por 45 a 55 minutos, até o palito sair limpo. Cubra com papel de alumínio, se dourar depressa.",
+    "Deixe arrefecer, desenforme e polvilhe com açúcar em pó. Pode escrever o ano em amêndoas.",
+    "Corte em fatias, em cruz, e partilhe — primeiro a parte de Cristo, depois a da Mãe de Deus, a de São Basílio, a da casa, e as de cada um."
+   ]
+  },
+  "decoracao": null,
+  "videos": [
+   {
+    "id": "Ao8T7ycqxyA",
+    "titulo": "Vasilopita 2027 — bolo grego de Ano Novo com iogurte",
+    "fonte": "Aegean Echoes"
+   }
+  ]
+ },
+ {
+  "id": "fanouropita",
+  "nome": "Fanouropita",
+  "sub": "O bolo de São Fanúrio, para encontrar o que se perdeu",
+  "explicacao": [
+   "A fanouropita (de Fanúrio, «o que se revelou» ou «o que faz ver») é o bolo que se faz em honra de São Fanúrio, mártir do século III cuja icona foi encontrada em 1500 entre as ruínas de uma igreja em Rodes. Entre os gregos, é invocado para encontrar o que se perdeu — uma coisa, um animal, uma pessoa — e até para encontrar noiva ou noivo.",
+   "O costume é este: promete-se (ou pede-se) a São Fanúrio que se fará o bolo quando aquilo se encontrar, e depois faz-se a pita de nove ingredientes (o número não é obrigatório; lembra os nove coros dos anjos ou os nove sacramentos) e leva-se à igreja, para ser abençoada e partilhada. Come-se dizendo «São Fanúrio, revela-nos o que precisamos» e reza-se também pela mãe do Santo, de quem pouco se sabe e que se recomenda à misericórdia de Deus.",
+   "O bolo é de jejum (sem ovos, sem leite, sem manteiga): farinha, açúcar, azeite, sumo de laranja, uma pitada de bicarbonato, canela, cravinho, nozes e passas. Levam-se nove ingredientes, ou sete — número que ninguém toma ao pé da letra, pois cada casa tem a sua."
+  ],
+  "receita": {
+   "titulo": "Fanouropita (bolo de jejum)",
+   "itens": [
+    "1 xícara (250 ml) de azeite",
+    "1 xícara (200 g) de açúcar",
+    "1 xícara (250 ml) de sumo de laranja natural",
+    "3 xícaras (420 g) de farinha com fermento",
+    "1 colher de chá de canela",
+    "1/2 colher de chá de cravinho em pó",
+    "1/2 colher de chá de bicarbonato de sódio",
+    "1/2 xícara de nozes picadas",
+    "1/2 xícara de passas douradas",
+    "Raspa de 1 laranja e de 1 limão",
+    "Açúcar em pó para polvilhar"
+   ],
+   "passos": [
+    "Bata o azeite com o açúcar até a açúcar se dissolver o mais possível.",
+    "Dissolva o bicarbonato num pouco do sumo de laranja (faz uns «fogos», é normal) e junte ao azeite com o açúcar; continue a bater 3 ou 4 minutos.",
+    "À parte, misture a farinha, a canela, o cravinho, as nozes e as passas.",
+    "Junte tudo e mexa até a massa ficar homogénea (sem bater demasiado).",
+    "Deite numa forma untada e polvilhada (24 a 28 cm) e asse a 170 °C por 40 a 50 minutos, até o palito sair limpo.",
+    "Deixe arrefecer e polvilhe com açúcar em pó.",
+    "Leve a fanouropita à igreja para ser abençoada e partilhe-a com os presentes."
+   ]
+  },
+  "decoracao": null,
+  "videos": [
+   {
+    "id": "s6aH-YhQ1tg",
+    "titulo": "Bishop Demetrios’ Phanouropita Recipe (receita do bispo Demetrios)",
+    "fonte": "Bispo Demetrios Kantzavelos — Igreja Ortodoxa Grega"
+   },
+   {
+    "id": "FI0f5h3KghY",
+    "titulo": "São Fanúrio: a vida e a tradição da Fanouropita",
+    "fonte": "Geron Nektarios — legendas traduzíveis no YouTube"
+   }
+  ]
+ },
+ {
+  "id": "christopsomo",
+  "nome": "Cristopsoma",
+  "sub": "O pão de Cristo do Natal",
+  "explicacao": [
+   "O cristopsoma (Christopsomo, de Christos e psomi, «pão de Cristo») é o pão doce que as casas gregas fazem na véspera de Natal e comem no dia de Natal. É o pão bom da festa: com bom vinho, nata, especiarias (anis, canela, cravinho, mastique), nozes e frutos secos, tudo o que de melhor houver em casa.",
+   "É redondo — o círculo lembra a eternidade — e leva na superfície o sinal da cruz ou o monograma de Cristo «Χ» (o chi grego), feito de massa, com nozes e sementes de sésamo. É costume pôr uma noz inteira no centro, símbolo da vida e da fecundidade, e espetar cravinhos em volta: a casca da noz lembra o ventre da Virgem e a gruta onde Cristo nasceu.",
+   "Não se corta com a faca: o chefe de família faz o sinal da cruz por cima, parte-o com as mãos e dá a primeira parte a uma criança ou ao mais velho. O pão não é comido em desafio, mas como oferta: a farinha, o vinho, o azeite e as nozes são dados de Deus devolvidos a Deus no Natal."
+  ],
+  "receita": {
+   "titulo": "Cristopsoma (um pão grande)",
+   "itens": [
+    "600 g de farinha de trigo forte",
+    "7 g de fermento seco",
+    "120 g de açúcar",
+    "1 1/2 colher de chá de sementes de anis (esmagadas)",
+    "1/2 colher de chá de mastique em pó (opcional)",
+    "Raspa de 1 laranja grande",
+    "1 colher de chá de sal",
+    "180 ml de leite morno",
+    "2 ovos",
+    "80 ml de azeite",
+    "60 g de manteiga amolecida",
+    "Nozes, amêndoas e sésamo para decorar",
+    "1 ovo batido com 1 colher de leite, para pincelar"
+   ],
+   "passos": [
+    "Misture a farinha, o fermento, o açúcar, o anis, o mastique, a raspa e o sal.",
+    "Junte o leite morno, os ovos, o azeite e a manteiga amolecida e amasse 10 a 15 minutos, até a massa ficar elástica e não pegar.",
+    "Tape e deixe levedar cerca de 1 hora a 1 hora e meia, até dobrar.",
+    "Moldure um pão redondo e ponha-o num tabuleiro com papel.",
+    "Decore com a cruz de massa no cimo ou o monograma Χ feito de tiras de massa, as nozes inteiras e as amêndoas, e pincele com o ovo batido por cima; polvilhe sésamo.",
+    "Asse a 180 °C por 40 a 45 minutos, até ficar dourado. Cubra com papel de alumínio, se corar depressa.",
+    "Deixe arrefecer sobre uma grelha. No dia de Natal, faça a cruz sobre ele, parte-o com as mãos e reparta-o."
+   ]
+  },
+  "decoracao": null,
+  "videos": [
+   {
+    "id": "73Nkv--Odeg",
+    "titulo": "Christopsomo, Greece's Sacred Christmas Bread (o pão sagrado de Natal)",
+    "fonte": "Aegean Echoes"
+   }
+  ]
+ }
+];
+
+/* Confissão: três subseções, cada uma com as suas entradas.
+   Cada entrada: { titulo, fonte, resumo?, paragrafos:[...] }. */
+const CONFISSAO = {
+  orientacoes: [
+    {
+      titulo: "O arrependimento é obra da vontade e da Graça",
+      fonte: "São Nektários de Egina (1846–1920)",
+      resumo: "Por que não se deve adiar o arrependimento: a Graça é também necessária, e ninguém tem certeza do amanhã.",
+      paragrafos: [
+        "Portanto, se não nos arrependermos enquanto temos oportunidade, talvez chegue o momento de desejarmos nos arrepender, mas não conseguirmos. Sim, ó cristãos, talvez não sejamos capazes, porque o arrependimento não é apenas obra da vontade do homem — não, absolutamente não! — mas também é obra da Graça Divina.",
+        "Aquele que é abandonado por Deus é incapaz de se arrepender; portanto deve saber muito bem que não possui autoridade sobre o arrependimento, mas a Graça também. Por isso, a chave da vontade não é suficiente para abrir as portas do arrependimento: é necessária também a chave da Graça.",
+        "E quando estiver perdido — ai de nós, e Deus nos livre daquele dia! — está terminado! Toda esperança de salvação está perdida; a separação completa de Deus é a porção de sua herança a partir de então.",
+        "E então, quanto devemos ter cuidado para não pecarmos? E, tendo pecado, com que rapidez devemos nos apressar ao arrependimento? Porque quem de nós tem certeza do amanhã? Quão tolo é aquele que desperdiça o tempo do arrependimento em compromissos inúteis? Quão estúpido é aquele que deixa sua criação mais valiosa desprotegida em uma terra de ladrões e leões, rugindo e tentando arrebatá-la dele?",
+        "Não brinque com a compaixão de Deus; porque, ao brincar com Ele, nós o ridicularizamos e nos tornamos um brinquedo e uma fonte de deleite para os demônios malignos."
+      ]
+    },
+    {
+      titulo: "O hábito do pecado endurece o coração",
+      fonte: "São Nektários de Egina (1846–1920)",
+      resumo: "O hábito toma o lugar da natureza no homem e chega a tirar-lhe o livre-arbítrio: por isso é preciso apressar o arrependimento.",
+      paragrafos: [
+        "O perigo de nossa incapacidade de retornar também dita nosso esforço em direção a um rápido retorno e arrependimento, pois o hábito de fazer o mal pode nos tornar incapazes de arrependimento — algo que deveria nos assustar excessivamente.",
+        "O hábito, que toma o lugar da natureza no homem pela repetição constante, torna-se ainda mais forte, a ponto de o homem não ser mais capaz de resistir a ele, pois seu poder dominou até mesmo a lei inata.",
+        "E quando o hábito começa em nós, somos subjugados a ele e feitos seus escravos: o livre-arbítrio é destruído na dependência contínua dele, o homem rejeita seu livre-arbítrio, sua vontade se mostra impotente para se defender contra ele, e toda tentativa de recuperar sua liberdade perdida é em vão.",
+        "Aquele que luta torna sua fraqueza mais aparente. Aquele que é dominado pelo hábito pratica, age e realiza as coisas como um súdito obediente, como um vassalo. Sua automotivação cessou, e ele age por comando. A voz do homem interior — a voz da lei natural inata — é sufocada antes que possa emergir de seu peito.",
+        "O hábito cresce para se tornar excessivamente tirânico, pois, enquanto o poder das paixões cessa, o hábito perdura em sua tirania. Tal é o hábito, tal é seu poder, e tal é sua tirania.",
+        "Uma vez que começa sobre nós, ele direciona nossa vontade, regula nossas ações e nunca solta de suas mãos as rédeas que direcionam nossas disposições. Nesse ponto, tudo está perdido, toda esperança de salvação é abandonada, e nem um único raio de luz permanece. Aquele que viveu em pecado, morrerá em pecado.",
+        "E então é necessário que nos apressemos em nos arrepender, antes que o pecado se torne um hábito em nós, pois então será impossível para nós sermos salvos."
+      ]
+    },
+    {
+      titulo: "Como se preparar para a confissão",
+      fonte: "São Nektários de Egina (1846–1920)",
+      resumo: "Na confissão fala-se das enfermidades da alma, não das virtudes — como ao médico se fala dos sofrimentos do corpo.",
+      paragrafos: [
+        "Assim, é necessário que a pessoa que se confessa se examine com cuidado e, tendo avaliado rigorosamente cada um de seus atos, reconheça merecidamente suas faltas e excessos, aproxime-se de seu pai espiritual e discuta apenas essas coisas na confissão, porque discutir virtude com um pai espiritual é como discutir saúde com um médico.",
+        "Discutir a virtude com o pai espiritual é sinal de vaidade e vanglória, o que é impróprio, pelo menos naquele momento; assim como com o médico só cabe falar sobre os sofrimentos do nosso corpo, assim também com o pai espiritual devemos falar apenas das enfermidades da nossa alma. É assim que se faz a preparação, e não de outra maneira."
+      ]
+    }
+  ],
+  guia: [],          // Guia Preparatório
+  oracoes: []        // Orações
+};
+
+const CONFISSAO_ABAS = [
+  { id:'orientacoes', nome:'Orientações dos Santos' },
+  { id:'guia', nome:'Guia Preparatório' },
+  { id:'oracoes', nome:'Orações' }
+];
+let abaConfissao = 'orientacoes';
+
+function renderLeitura(itens, nome, vazioTexto){
+  $('#vistaConteudo').innerHTML = `
+    <h2>${escapar(nome)}</h2>
+    ${itens.length
+      ? `<p class="resumo">${itens.length} ${itens.length === 1 ? 'texto' : 'textos'}.</p>
+         ${itens.map((t,i) => `
+           <div class="painel">
+             <h3>${escapar(t.titulo)}</h3>
+             ${t.fonte ? `<p class="dica" style="margin-top:0">${escapar(t.fonte)}</p>` : ''}
+             ${t.resumo ? `<p class="resumo" style="margin-top:0">${escapar(t.resumo)}</p>` : ''}
+             <p class="fraco" style="margin:0">${escapar((t.texto || '').slice(0,140))}${(t.texto||'').length > 140 ? '…' : ''}</p>
+           </div>`).join('')}`
+      : `<p class="resumo">${escapar(vazioTexto)}</p>
+         <div class="painel"><div class="vazio">Ainda sem textos.</div></div>`}`;
+  mostrarVista();
+}
+
+function renderEspiritualidade(){
+  renderLeitura(ESPIRITUALIDADE, 'Espiritualidade Ortodoxa',
+    'O que a Igreja ensina sobre a oração, o jejum, os sacramentos e a vida em Cristo — os textos serão preparados pelo padre.');
+}
+
+function renderEtiqueta(){
+  renderLeitura(ETIQUETA, 'Etiqueta Ortodoxa',
+    'Os costumes e o modo de viver ortodoxo — os textos serão preparados pelo padre.');
+}
+
+let tradicaoAberta = null;
+
+function renderTradicoes(){
+  if(tradicaoAberta){
+    const t = TRADICOES.find(x => x.id === tradicaoAberta);
+    if(t){ renderTradicao(t); return; }
+    tradicaoAberta = null;
+  }
+  $('#vistaConteudo').innerHTML = `
+    <h2>Tradições Ortodoxas</h2>
+    <p class="resumo">As tradições da Igreja: o que são, como se usam, e como se fazem em casa.</p>
+    <div class="trad-lista">
+      ${TRADICOES.map(t => `
+        <button type="button" class="trad-item" data-trad="${t.id}">
+          <span class="trad-nome">${escapar(t.nome)}</span>
+          <span class="trad-sub">${escapar(t.sub || '')}</span>
+        </button>`).join('')}
+    </div>`;
+  mostrarVista();
+  document.querySelectorAll('[data-trad]').forEach(b =>
+    b.addEventListener('click', () => { tradicaoAberta = b.dataset.trad; renderTradicoes(); }));
+}
+
+function renderTradicao(t){
+  const v = (t.videos || []).map(vid => `
+      <figcaption class="trad-video-cap">${escapar(vid.titulo)}<br><span class="fraco">${escapar(vid.fonte || '')}</span></figcaption>
+      <div class="trad-video"><iframe src="https://www.youtube-nocookie.com/embed/${vid.id}"
+           title="${escapar(vid.titulo)}" loading="lazy" allowfullscreen
+           allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>`).join('');
+
+  const rec = t.receita ? `
+    <div class="painel">
+      <h3>${escapar(t.receita.titulo)}</h3>
+      <p class="trad-p" style="margin-bottom:6px"><strong>Ingredientes</strong></p>
+      <ul class="trad-lista-ing">${t.receita.itens.map(i => `<li>${escapar(i)}</li>`).join('')}</ul>
+      <p class="trad-p" style="margin:10px 0 4px"><strong>Modo de fazer</strong></p>
+      <ol class="trad-passos">${t.receita.passos.map(i => `<li>${escapar(i)}</li>`).join('')}</ol>
+    </div>` : '';
+
+  const dec = t.decoracao ? `
+    <div class="painel">
+      <h3>${escapar(t.decoracao.titulo)}</h3>
+      <ol class="trad-passos">${t.decoracao.passos.map(i => `<li>${escapar(i)}</li>`).join('')}</ol>
+    </div>` : '';
+
+  $('#vistaConteudo').innerHTML = `
+    <button type="button" class="voltar" id="voltaTradicoes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      Tradições
+    </button>
+    <h2>${escapar(t.nome)}</h2>
+    <p class="resumo">${escapar(t.sub || '')}</p>
+    <div class="painel">
+      <h3>O que é e como se usa</h3>
+      ${t.explicacao.map(p => `<p class="trad-p">${escapar(p)}</p>`).join('')}
+    </div>
+    ${dec}
+    ${rec}
+    <div class="painel">
+      <h3>Vídeos</h3>
+      ${v || '<p class="fraco">Ainda sem vídeo.</p>'}
+      <p class="dica">O vídeo abre do YouTube: precisa de internet para tocar. Para legendar em português, ligue as legendas (CC) no YouTube e escolha Configurações &rarr; Legendas &rarr; Tradução automática &rarr; Português.</p>
+    </div>`;
+  mostrarVista();
+  const b = $('#voltaTradicoes');
+  if(b) b.addEventListener('click', () => { tradicaoAberta = null; renderTradicoes(); });
+}
+
+/* Corpo de um texto da Confissão: parágrafos inteiros, ou o campo texto. */
+function textoDe(t){
+  const ps = Array.isArray(t.paragrafos) && t.paragrafos.length
+    ? t.paragrafos
+    : (t.texto ? String(t.texto).split(/\n{1,}/) : []);
+  if(!ps.length) return '';
+  /* citação de um santo: o corpo do texto vai em itálico */
+  const cls = t.citacao === false ? 'trad-p' : 'trad-p citacao';
+  return ps.map(p => `<p class="${cls}">${escapar(p)}</p>`).join('');
+}
+
+/* Confissão: três subseções com abas no topo. */
+function renderConfissao(){
+  const aba = CONFISSAO_ABAS.find(a => a.id === abaConfissao) || CONFISSAO_ABAS[0];
+  const itens = CONFISSAO[aba.id] || [];
+
+  $('#vistaConteudo').innerHTML = `
+    <h2>Confissão</h2>
+    <p class="resumo">${escapar(aba.nome)}${itens.length
+      ? ' — ' + itens.length + ' ' + (itens.length === 1 ? 'texto' : 'textos') + '.'
+      : '.'}</p>
+    <div class="abas" role="tablist" aria-label="Subseções da Confissão">
+      ${CONFISSAO_ABAS.map(a => `
+        <button type="button" class="aba${a.id === aba.id ? ' ativa' : ''}"
+                role="tab" aria-selected="${a.id === aba.id}"
+                data-aba="${a.id}">${escapar(a.nome)}</button>`).join('')}
+    </div>
+    ${itens.length
+      ? itens.map(t => `
+           <div class="painel">
+             <h3>${escapar(t.titulo)}</h3>
+             ${t.fonte ? `<p class="dica" style="margin-top:0">${escapar(t.fonte)}</p>` : ''}
+             ${t.resumo ? `<p class="resumo" style="margin-top:8px">${escapar(t.resumo)}</p>` : ''}
+             ${textoDe(t)}
+           </div>`).join('')
+      : `<div class="painel"><div class="vazio">Ainda sem textos.</div></div>`}`;
+
+  mostrarVista();
+  document.querySelectorAll('[data-aba]').forEach(b =>
+    b.addEventListener('click', () => { abaConfissao = b.dataset.aba; renderConfissao(); }));
+}
+
+/* --- livro virtual: páginas que se folheiam, com índice --- */
+
+let paginaLivro = 0;      // 0 = índice; 1..n = página da oração
+let indiceAberto = true;
+
+function paginasDoLivro(){
+  // o índice mostra o livro comum seguido das orações do fiel
+  const doLivro = LIVRO.oracoes.map(o => ({...o, fonte:'livro'}));
+  const minhas = ESTADO.oracoes.map(o => ({...o, fonte:'minha'}));
+  return doLivro.concat(minhas);
+}
+
+function renderLivro(){
+  const paginas = paginasDoLivro();
+
+  if(!paginas.length){
+    $('#vistaConteudo').innerHTML = `
+      <h2>Livro de Oração</h2>
+      <p class="resumo">As orações ainda não chegaram. O padre as enviará, e elas aparecerão aqui
+      como as páginas de um livro — para ler uma a uma, ou escolher no índice.</p>
+      <div class="painel"><div class="vazio">O livro está vazio por enquanto.</div></div>`;
+    mostrarVista();
+    return;
+  }
+
+  if(paginaLivro < 0 || paginaLivro > paginas.length) paginaLivro = 0;
+
+  const indice = () => {
+    const porCategoria = {};
+    paginas.forEach((o,i) => {
+      const c = o.categoria || 'Orações';
+      (porCategoria[c] = porCategoria[c] || []).push({...o, n:i+1});
+    });
+    return Object.keys(porCategoria).map(cat => `
+      <div class="livro-secao">
+        <p class="livro-cat">${escapar(cat)}</p>
+        ${porCategoria[cat].map(o => `
+          <button type="button" class="livro-linha" data-pagina="${o.n}">
+            <span class="livro-num">${o.n}</span>
+            <span class="livro-tit">${escapar(o.titulo)}</span>
+          </button>`).join('')}
+      </div>`).join('');
+  };
+
+  const pagina = () => {
+    const o = paginas[paginaLivro - 1];
+    const texto = (o.texto || '').trim();
+    return `
+      <article class="livro-pagina">
+        <p class="livro-folha">${paginaLivro} / ${paginas.length}</p>
+        <h3 class="livro-titulo">${escapar(o.titulo)}</h3>
+        ${o.categoria ? `<p class="livro-cat-pagina">${escapar(o.categoria)}</p>` : ''}
+        <div class="livro-texto">${texto
+          ? escapar(texto).replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>')
+          : '<em>Esta oração ainda não tem o texto.</em>'}</div>
+      </article>`;
+  };
+
+  $('#vistaConteudo').innerHTML = `
+    <h2>Livro de Oração</h2>
+    ${paginaLivro === 0
+      ? `<p class="resumo">Escolha no índice, ou comece a folhear desde a primeira página.</p>`
+      : ``}
+    <div class="painel livro">
+      ${paginaLivro === 0 ? indice() : pagina()}
+    </div>
+    <div class="livro-nav">
+      <button type="button" class="botao pequeno secundario" id="livroIndice">Índice</button>
+      <button type="button" class="botao pequeno secundario" id="livroAntes">‹ Anterior</button>
+      <button type="button" class="botao pequeno" id="livroDepois">Seguinte ›</button>
+    </div>`;
+  mostrarVista();
+
+  const ir = n => {
+    paginaLivro = Math.max(0, Math.min(paginas.length, n));
+    renderLivro();
+    window.scrollTo(0, 0);
+  };
+
+  document.querySelectorAll('[data-pagina]').forEach(b =>
+    b.addEventListener('click', () => ir(parseInt(b.dataset.pagina, 10))));
+
+  const bIndice = $('#livroIndice');
+  if(bIndice) bIndice.addEventListener('click', () => ir(0));
+
+  const bAntes = $('#livroAntes');
+  if(bAntes) bAntes.addEventListener('click', () => ir(paginaLivro === 0 ? 0 : paginaLivro - 1));
+
+  const bDepois = $('#livroDepois');
+  if(bDepois) bDepois.addEventListener('click', () => ir(paginaLivro === 0 ? 1 : paginaLivro + 1));
+}
+
+function salvarOracao(){
+  const titulo = ($('#edTitulo').value || '').trim();
+  const categoria = $('#edCategoria').value;
+  const texto = $('#edTexto').value || '';
+
+  if(!titulo){
+    avisar('Dê um título à oração.');
+    $('#edTitulo').focus();
+    return;
+  }
+
+  if(idEmEdicao){
+    const o = ESTADO.oracoes.find(x => x.id === idEmEdicao);
+    if(o){ o.titulo = titulo; o.categoria = categoria; o.texto = texto; }
+  }else{
+    ESTADO.oracoes.push({ id:novoId(), titulo, categoria, texto });
+  }
+  salvarEstado();
+  abertaEditor = false;
+  idEmEdicao = null;
+  renderLivro();
+  avisar('Oração salva.');
+}
+
+function excluirOracao(oracaoId){
+  const o = oracaoPorId(oracaoId);
+  if(!o) return;
+  const naRegra = ESTADO.regra.itens.some(i => i.oracaoId === oracaoId);
+  if(!window.confirm(naRegra ? `Excluir "${o.titulo}"? Ela também sai da sua regra.` : `Excluir "${o.titulo}"?`)) return;
+  ESTADO.oracoes = ESTADO.oracoes.filter(x => x.id !== oracaoId);
+  ESTADO.regra.itens = ESTADO.regra.itens.filter(i => i.oracaoId !== oracaoId);
+  salvarEstado();
+  renderLivro();
+  avisar('Oração excluída.');
+}
+
+/* ---------- configurações e backup ---------- */
+
+function abrirConfig(){
+  $('#campoIgreja').value = ESTADO.config.igreja || '';
+  $('#campoDipticos').value = ESTADO.config.urlDipticos || '';
+  $('#campoLeituras').value = ESTADO.config.urlLeituras || '';
+  $('#home').classList.add('oculto');
+  $('#vista').classList.add('oculto');
+  $('#config').classList.remove('oculto');
+  window.scrollTo(0, 0);
+}
+
+function exportarBackup(){
+  const blob = new Blob([JSON.stringify(ESTADO, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  const d = new Date();
+  a.href = URL.createObjectURL(blob);
+  a.download = 'vida-ortodoxa-' + d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '.json';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  avisar('Backup exportado.');
+}
+
+function importarBackup(arquivo){
+  const leitor = new FileReader();
+  leitor.onload = () => {
+    try{
+      const d = JSON.parse(leitor.result);
+      if(!d || typeof d !== 'object' || (!d.config && !d.oracoes)) throw new Error('formato');
+      localStorage.setItem(CHAVE, JSON.stringify(d));
+      ESTADO = carregar();
+      abrirHome();
+      avisar('Backup restaurado.');
+    }catch(e){
+      avisar('Arquivo inválido: não parece um backup.');
+    }
+  };
+  leitor.readAsText(arquivo);
+}
+
+/* ---------- eventos ---------- */
+
+$('#botaoVoltar').addEventListener('click', abrirHome);
+$('#voltarConfig').addEventListener('click', abrirHome);
+$('#abrirConfig').addEventListener('click', abrirConfig);
+
+$('#salvarConfig').addEventListener('click', () => {
+  ESTADO.config.igreja = $('#campoIgreja').value.trim() || PADRAO_CONFIG.igreja;
+  ESTADO.config.urlDipticos = $('#campoDipticos').value.trim();
+  ESTADO.config.urlLeituras = $('#campoLeituras').value.trim();
+  salvarEstado();
+  abrirHome();
+  avisar('Configurações salvas.');
+});
+
+$('#exportar').addEventListener('click', exportarBackup);
+$('#importar').addEventListener('click', () => $('#arquivoBackup').click());
+$('#arquivoBackup').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if(f) importarBackup(f);
+  e.target.value = '';
+});
+
+/* ============================================================
+   CALENDÁRIO LITÚRGICO
+   O menológio (festa fixa) está salvo UMA só vez, na data do
+   calendário juliano revisado. O calendário antigo (juliano) é a
+   mesma lista vista 13 dias depois — é assim que se evita repetição.
+   A Páscoa e o ciclo que dela depende são calculados.
+   Os jejuns NÃO estão aqui: têm seção própria no app.
+   ============================================================ */
+
+let CAL = null;
+let calErro = false;
+let calAno = new Date().getFullYear();
+let calMes = new Date().getMonth() + 1;
+let diaAberto = null;
+
+const NOMES_MES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho',
+                   'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const NOMES_DIA = ['domingo','segunda-feira','terça-feira','quarta-feira',
+                   'quinta-feira','sexta-feira','sábado'];
+
+function p2(n){ return String(n).padStart(2,'0'); }
+
+/* Páscoa ortodoxa: cálculo juliano, convertido para o civil (+13 dias). */
+function pascoa(ano){
+  const a = ano % 4, b = ano % 7, c = ano % 19;
+  const d = (19 * c + 15) % 30;
+  const e = (2 * a + 4 * b - d + 34) % 7;
+  const mes = Math.floor((d + e + 114) / 31);
+  const dia = ((d + e + 114) % 31) + 1;
+  const dt = new Date(ano, mes - 1, dia);
+  dt.setDate(dt.getDate() + 13);
+  return dt;
+}
+
+function dataCurta(dt){
+  return dt.getDate() + ' de ' + NOMES_MES[dt.getMonth()].toLowerCase();
+}
+
+function deslocamento(){ return ESTADO.config.calendario === 'antigo' ? 13 : 0; }
+
+function carregarCalendario(){
+  if(CAL) return Promise.resolve(CAL);
+  return fetch('calendario.json', { cache:'no-cache' })
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(d){ CAL = d; calErro = false; return CAL; })
+    .catch(function(e){ calErro = true; console.warn('Calendário indisponível:', e); return null; });
+}
+
+/* Todas as comemorações de um dia do mês civil, já com o calendário escolhido. */
+function entradasDoMes(ano, mes){
+  const out = new Map();
+  const desl = deslocamento();
+  const por = function(dt, e){
+    if(dt.getFullYear() !== ano || dt.getMonth() + 1 !== mes) return;
+    const k = dt.getDate();
+    if(!out.has(k)) out.set(k, []);
+    out.get(k).push(e);
+  };
+
+  if(CAL){
+    // festas fixas: o menológio base, deslocado
+    const chaves = Object.keys(CAL.dias);
+    for(let i = 0; i < chaves.length; i++){
+      const k = chaves[i];
+      const m = parseInt(k.slice(0, 2), 10), d = parseInt(k.slice(3, 5), 10);
+      for(let base = ano - 1; base <= ano + 1; base++){
+        const dt = new Date(base, m - 1, d);
+        dt.setDate(dt.getDate() + desl);
+        if(dt.getFullYear() === ano && dt.getMonth() + 1 === mes){
+          const r = CAL.dias[k];
+          por(dt, { tipo:'fixo', menologio:k, resumo:r.resumo, corpo:r.corpo,
+                    classe:r.classe, tag:r.tag, extra:r.extra });
+          break;
+        }
+      }
+    }
+    // ciclo móvel, contado a partir da Páscoa (igual nos dois calendários)
+    const pas = pascoa(ano);
+    for(let j = 0; j < CAL.moveis.length; j++){
+      const mv = CAL.moveis[j];
+      const dt = new Date(pas.getTime());
+      dt.setDate(dt.getDate() + mv.offset);
+      por(dt, { tipo:'movel', resumo:mv.nome,
+                classe: mv.grupo === 'grande' ? 'grande' : null, grupo:mv.grupo });
+    }
+  }
+  return out;
+}
+
+function seloClasse(c){
+  if(c === 'grande') return '<span class="selo-classe grande">Grande Festa</span>';
+  if(c === 'relevo') return '<span class="selo-classe relevo">Festa de relevo</span>';
+  return '';
+}
+
+function renderCalendario(){
+  if(!CAL && !calErro){
+    $('#vistaConteudo').innerHTML = '<h2>Calendário</h2><p class="fraco">A carregar o calendário…</p>';
+    mostrarVista();
+    carregarCalendario().then(function(){ renderCalendario(); });
+    return;
+  }
+  if(calErro){
+    $('#vistaConteudo').innerHTML = '<h2>Calendário</h2>' +
+      '<div class="aviso">Não consegui abrir o arquivo do calendário (<code>calendario.json</code>). ' +
+      'Verifique se ele está ao lado do app.</div>';
+    mostrarVista();
+    return;
+  }
+  const antigo = ESTADO.config.calendario === 'antigo';
+  const verSantos = ESTADO.config.camadaSantos !== false;
+  const verDomingos = ESTADO.config.camadaDomingos !== false;
+
+  const pas = pascoa(calAno);
+  const mapa = entradasDoMes(calAno, calMes);
+  const ultimoDia = new Date(calAno, calMes, 0).getDate();
+  const hoje = new Date();
+
+  let linhas = '';
+  for(let d = 1; d <= ultimoDia; d++){
+    const dt = new Date(calAno, calMes - 1, d);
+    const dow = dt.getDay();
+    const tudo = mapa.get(d) || [];
+    // camadas: fixas (santos) e móveis (temas dos domingos e grandes festas)
+    const vis = tudo.filter(function(e){
+      if(e.classe === 'grande') return true;            // Grande Festa mostra-se sempre
+      return e.tipo === 'fixo' ? verSantos : verDomingos;
+    });
+    if(!vis.length) continue;
+
+    const ehHoje = (dt.getFullYear() === hoje.getFullYear() &&
+                    dt.getMonth() === hoje.getMonth() && dt.getDate() === hoje.getDate());
+    const classeMax = vis.some(function(e){ return e.classe === 'grande'; }) ? 'grande'
+                    : (vis.some(function(e){ return e.classe === 'relevo'; }) ? 'relevo' : '');
+    const nome = vis[0].resumo || (vis[0].corpo || '').split(' · ')[0] || '—';
+    const antioquino = vis.some(function(e){ return e.tag && e.tag.indexOf('antioquino') >= 0; });
+
+    linhas += '<button type="button" class="cal-dia ' + (dow === 0 ? 'dom ' : '') +
+      (ehHoje ? 'hoje ' : '') + (classeMax ? ('c-' + classeMax) : '') + '" data-dia="' + d + '">' +
+      '<span class="cal-num"><b>' + d + '</b><i>' + NOMES_DIA[dow].slice(0, 3) + '</i></span>' +
+      '<span class="cal-txt"><span class="cal-tit">' + escapar(nome) + '</span>' +
+      (classeMax ? seloClasse(classeMax) : '') +
+      (antioquino ? '<span class="selo-classe antio">Antioquino</span>' : '') +
+      '</span><span class="cal-seta">›</span></button>';
+
+    if(diaAberto === d){
+      let det = '';
+      for(let i = 0; i < vis.length; i++){
+        const e = vis[i];
+        det += '<div class="cal-bloco">';
+        if(e.resumo) det += '<div class="cal-bloco-tit">' + escapar(e.resumo) + '</div>';
+        if(e.corpo){
+          det += '<div class="cal-bloco-corpo">' +
+            e.corpo.split(' · ').map(function(x){ return '<span class="cal-item">' + escapar(x) + '</span>'; }).join('') +
+            '</div>';
+        }
+        if(e.extra && e.extra.length){
+          det += '<div class="cal-extra">' + e.extra.map(function(x){
+            return '<span class="cal-item antio">' + escapar(x) + '</span>';
+          }).join('') + '</div>';
+        }
+        if(e.tipo === 'movel') det += '<div class="cal-nota">Festa móvel, contada a partir da Páscoa.</div>';
+        det += '</div>';
+      }
+      linhas += '<div class="cal-det">' + det + '</div>';
+    }
+  }
+
+  if(!linhas){
+    linhas = (verDomingos && !verSantos)
+      ? '<div class="aviso">Neste mês não há nenhuma festa do ciclo móvel. Fora do período da '
+        + 'Quaresma e da Páscoa, o tema de cada domingo vem do Octoéchos (os oito tons), '
+        + 'que ainda não está no app.</div>'
+      : '<p class="fraco">Nenhuma comemoração visível com as camadas escolhidas neste mês.</p>';
+  }
+
+  $('#vistaConteudo').innerHTML =
+    '<h2>Calendário</h2>' +
+    '<p class="resumo">As festas e os santos de cada dia. Escolha o calendário e o que quer ver.</p>' +
+
+    '<div class="cal-caixa">' +
+      '<span class="cal-rotulo">Calendário</span>' +
+      '<div class="chips">' +
+        '<button type="button" class="chip ' + (antigo ? '' : 'ativo') + '" data-cal="revisado">Juliano revisado</button>' +
+        '<button type="button" class="chip ' + (antigo ? 'ativo' : '') + '" data-cal="antigo">Juliano (antigo)</button>' +
+      '</div>' +
+      '<p class="cal-dica">' + (antigo
+        ? 'O calendário antigo está 13 dias atrás: o Natal do menológio (25 de dezembro) celebra-se a 7 de janeiro.'
+        : 'O calendário revisado coincide com o civil: o Natal celebra-se a 25 de dezembro.') + '</p>' +
+    '</div>' +
+
+    '<div class="cal-caixa">' +
+      '<span class="cal-rotulo">Camadas</span>' +
+      '<div class="chips">' +
+        '<button type="button" class="chip ' + (verSantos && !verDomingos ? 'ativo' : '') + '" data-cam="santos">Só os santos</button>' +
+        '<button type="button" class="chip ' + (!verSantos && verDomingos ? 'ativo' : '') + '" data-cam="domingos">Só os domingos</button>' +
+        '<button type="button" class="chip ' + (verSantos && verDomingos ? 'ativo' : '') + '" data-cam="tudo">Santos e domingos</button>' +
+      '</div>' +
+      '<p class="cal-dica">Os dias de jejum passaram a ter seção própria no Início.</p>' +
+    '</div>' +
+
+    '<div class="cal-pascoa">Páscoa de ' + calAno + ': <b>' + dataCurta(pas) + '</b></div>' +
+
+    '<div class="cal-nav">' +
+      '<button type="button" class="cal-seta-btn" data-nav="-1" aria-label="Mês anterior">‹</button>' +
+      '<span class="cal-mes">' + NOMES_MES[calMes - 1] + ' de ' + calAno + '</span>' +
+      '<button type="button" class="cal-seta-btn" data-nav="1" aria-label="Mês seguinte">›</button>' +
+    '</div>' +
+
+    '<div class="lista-cal">' + linhas + '</div>';
+
+  mostrarVista();
+
+  document.querySelectorAll('[data-cal]').forEach(function(b){
+    b.addEventListener('click', function(){
+      ESTADO.config.calendario = b.dataset.cal;
+      salvarEstado(); diaAberto = null; renderCalendario();
+    });
+  });
+  document.querySelectorAll('[data-cam]').forEach(function(b){
+    b.addEventListener('click', function(){
+      const c = b.dataset.cam;
+      ESTADO.config.camadaSantos   = (c === 'santos'   || c === 'tudo');
+      ESTADO.config.camadaDomingos = (c === 'domingos' || c === 'tudo');
+      salvarEstado(); diaAberto = null; renderCalendario();
+    });
+  });
+  document.querySelectorAll('[data-nav]').forEach(function(b){
+    b.addEventListener('click', function(){
+      calMes += parseInt(b.dataset.nav, 10);
+      if(calMes < 1){ calMes = 12; calAno--; }
+      if(calMes > 12){ calMes = 1; calAno++; }
+      diaAberto = null; renderCalendario();
+    });
+  });
+  document.querySelectorAll('[data-dia]').forEach(function(b){
+    b.addEventListener('click', function(){
+      const d = parseInt(b.dataset.dia, 10);
+      diaAberto = (diaAberto === d) ? null : d;
+      renderCalendario();
+    });
+  });
+}
+
+/* ============================================================
+   JEJUNS — seção própria, separada do calendário
+   ============================================================ */
+
+function resolverData(valor, ano, pas, desl){
+  if(typeof valor === 'number'){
+    const dt = new Date(pas.getTime());
+    dt.setDate(dt.getDate() + valor);
+    return dt;
+  }
+  const m = parseInt(valor.slice(0, 2), 10), d = parseInt(valor.slice(3, 5), 10);
+  const dt = new Date(ano, m - 1, d);
+  dt.setDate(dt.getDate() + desl);
+  return dt;
+}
+
+function periodo(p, ano, pas, desl){
+  let ini = resolverData(p.de, ano, pas, desl);
+  let fim = resolverData(p.ate, ano, pas, desl);
+  if(fim < ini) fim = new Date(fim.getFullYear() + 1, fim.getMonth(), fim.getDate());
+  return { ini: ini, fim: fim };
+}
+
+function estadoPeriodo(pp, hoje){
+  const h = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  if(h >= pp.ini && h <= pp.fim) return { txt:'em curso', cls:'agora' };
+  if(h < pp.ini) return { txt:'a começar', cls:'futuro' };
+  return { txt:'terminado', cls:'passado' };
+}
+
+/* Nível de jejum de UM dia concreto, segundo a tabela da Arquidiocese
+   (antiochian.org/liturgicday). Devolve a chave do nível. */
+function nivelDoDia(dt, pas){
+  const d = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+  const dia = d.getDay();                       // 0 dom, 5 sexta, 6 sábado
+  const J = CAL && CAL.jejuns;
+  if(!J || !J.niveis) return 'livre';
+
+  const mmdd = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+
+  // Tabela exata, dia a dia, do calendário da Arquidiocese. Existe para os
+  // anos já colhidos (2026, 2027); nos outros anos usa-se a regra abaixo.
+  const tab = J.tabela && J.tabela[String(d.getFullYear())];
+  if(tab && tab[mmdd]) return tab[mmdd];
+  const dist = Math.round((d - pas) / 86400000);
+
+  // 1) semanas sem jejum ganham a tudo
+  const livres = CAL.semJejum || [];
+  for(let i = 0; i < livres.length; i++){
+    const p = livres[i];
+    let ini, fim;
+    if(p.tipo === 'movel'){ ini = dist >= p.de && dist <= p.ate; }
+    else {
+      const dentro = (mmdd >= p.de && mmdd <= p.ate);
+      ini = dentro;
+      fim = ini;
+    }
+    if(p.tipo === 'movel' ? ini : dentro) return 'livre';
+  }
+
+  // 2) dias de jejum isolados (data fixa)
+  const isolados = (J.dias || []);
+  for(let i = 0; i < isolados.length; i++){
+    if(isolados[i].data === mmdd) return isolados[i].nivel;
+  }
+
+  // 3) períodos
+  const per = J.periodos || [];
+  for(let i = 0; i < per.length; i++){
+    const p = per[i];
+    let dentro = false;
+    if(p.tipo === 'movel') dentro = (dist >= p.de && dist <= p.ate);
+    else dentro = (mmdd >= p.de && mmdd <= p.ate);
+    if(!dentro) continue;
+    if(dia === 6) return p.sabado || p.dias;
+    if(dia === 0) return p.domingo || p.dias;
+    return p.dias;
+  }
+
+  // 4) regra comum: quarta e sexta estrito; os outros dias livres
+  if(dia === 3 || dia === 5) return 'estrito';
+  return 'livre';
+}
+
+function textoNivel(chave){
+  const n = (CAL && CAL.jejuns && CAL.jejuns.niveis) ? CAL.jejuns.niveis[chave] : null;
+  return n ? n : { rotulo: chave || '', nota: '' };
+}
+
+/* ============================================================
+   LEITURAS DIÁRIAS — texto e áudio, do leccionário da Arquidiocese
+   ============================================================ */
+
+let LEITURAS = null, leiturasErro = false;
+
+function carregarLeituras(){
+  if(LEITURAS) return Promise.resolve(LEITURAS);
+  if(leiturasErro) return Promise.resolve(null);
+  return fetch('leituras.json', { cache:'no-store' })
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(j){ LEITURAS = j; return j; })
+    .catch(function(){ leiturasErro = true; return null; });
+}
+
+function dataCurtaLeitura(iso){
+  const m = ['janeiro','fevereiro','março','abril','maio','junho','julho',
+             'agosto','setembro','outubro','novembro','dezembro'];
+  const d = parseInt(iso.slice(8, 10), 10), me = parseInt(iso.slice(5, 7), 10);
+  return d + ' de ' + m[me - 1];
+}
+
+function diaDaSemana(iso){
+  const nomes = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira',
+                 'Quinta-feira','Sexta-feira','Sábado'];
+  const d = new Date(parseInt(iso.slice(0,4),10), parseInt(iso.slice(5,7),10)-1,
+                     parseInt(iso.slice(8,10),10));
+  return nomes[d.getDay()];
+}
+
+/* As leituras são apresentadas só pela referência — livro, capítulo e
+   versículos. O texto traduzido e o áudio entram quando estiverem prontos. */
+function renderLeituras(){
+  if(!LEITURAS && !leiturasErro){
+    $('#vistaConteudo').innerHTML = '<h2>Leituras Diárias</h2><p class="fraco">A carregar…</p>';
+    mostrarVista();
+    carregarLeituras().then(function(){ renderLeituras(); });
+    return;
+  }
+  if(leiturasErro || !LEITURAS){
+    $('#vistaConteudo').innerHTML = '<h2>Leituras Diárias</h2>' +
+      '<div class="aviso">Não consegui abrir as leituras.</div>';
+    mostrarVista();
+    return;
+  }
+
+  const datas = Object.keys(LEITURAS.dias).sort();
+  const hoje = new Date();
+  const isoHoje = hoje.getFullYear() + '-' +
+    ('0' + (hoje.getMonth() + 1)).slice(-2) + '-' + ('0' + hoje.getDate()).slice(-2);
+  let escolhido = datas.indexOf(isoHoje) >= 0 ? isoHoje : datas[0];
+
+  const ETIQUETAS = ['Epístola', 'Evangelho', 'Leitura'];
+
+  function desenhar(iso){
+    const dia = LEITURAS.dias[iso];
+    let corpo = '<div class="leit-data">' + dataCurtaLeitura(iso) + ' — ' +
+      diaDaSemana(iso) + '</div>';
+    if(dia.titulo) corpo += '<p class="leit-titulo">' + escapar(dia.titulo) + '</p>';
+
+    for(let i = 0; i < dia.leituras.length; i++){
+      const l = dia.leituras[i];
+      corpo +=
+        '<div class="leit-ref-linha">' +
+          '<span class="leit-etiqueta">' + (ETIQUETAS[i] || 'Leitura') + '</span>' +
+          '<span class="leit-referencia">' + escapar(l.ref) + '</span>' +
+        '</div>';
+    }
+
+    const idx = datas.indexOf(iso);
+    corpo += '<div class="leit-nav">' +
+      (idx > 0 ? '<button class="botao-sec" data-ir="' + datas[idx-1] + '">← ' +
+        dataCurtaLeitura(datas[idx-1]) + '</button>' : '<span></span>') +
+      (idx < datas.length - 1 ? '<button class="botao-sec" data-ir="' + datas[idx+1] +
+        '">' + dataCurtaLeitura(datas[idx+1]) + ' →</button>' : '<span></span>') +
+      '</div>';
+
+    $('#leitCorpo').innerHTML = corpo;
+  }
+
+  let opcoes = '';
+  for(let i = 0; i < datas.length; i++){
+    const t = LEITURAS.dias[datas[i]].titulo || '';
+    opcoes += '<option value="' + datas[i] + '"' +
+      (datas[i] === escolhido ? ' selected' : '') + '>' +
+      dataCurtaLeitura(datas[i]) + ' — ' + escapar(t.slice(0, 38)) +
+      '</option>';
+  }
+
+  $('#vistaConteudo').innerHTML =
+    '<h2>Leituras Diárias</h2>' +
+    '<p class="resumo">As referências da Epístola e do Evangelho de cada dia.</p>' +
+    '<div class="painel"><select id="leitEscolha" class="leit-escolha">' + opcoes + '</select></div>' +
+    '<div id="leitCorpo"></div>' +
+    '';
+
+  desenhar(escolhido);
+  mostrarVista();
+
+  $('#leitEscolha').onchange = function(){ desenhar(this.value); };
+  document.querySelectorAll('#leitCorpo [data-ir]').forEach(function(b){
+    b.onclick = function(){ desenhar(b.getAttribute('data-ir')); };
+  });
+}
+
+function renderJejuns(){
+  if(!CAL && !calErro){
+    $('#vistaConteudo').innerHTML = '<h2>Jejuns</h2><p class="fraco">A carregar…</p>';
+    mostrarVista();
+    carregarCalendario().then(function(){ renderJejuns(); });
+    return;
+  }
+  if(calErro){
+    $('#vistaConteudo').innerHTML = '<h2>Jejuns</h2>' +
+      '<div class="aviso">Não consegui abrir o arquivo do calendário.</div>';
+    mostrarVista();
+    return;
+  }
+  const antigo = ESTADO.config.calendario === 'antigo';
+  const desl = deslocamento();
+  const pas = pascoa(calAno);
+  const hoje = new Date();
+
+  const lista = (CAL.jejuns.periodos || []).map(function(p){
+    const pp = periodo(p, calAno, pas, desl);
+    return { p: p, pp: pp, est: estadoPeriodo(pp, hoje) };
+  }).sort(function(a, b){ return a.pp.ini - b.pp.ini; });
+
+  const isolados = (CAL.jejuns.dias || []).map(function(p){
+    const m = parseInt(p.data.slice(0, 2), 10), d = parseInt(p.data.slice(3, 5), 10);
+    const dt = new Date(calAno, m - 1, d);
+    dt.setDate(dt.getDate() + desl);
+    return { p: p, dt: dt };
+  });
+
+  const livres = (CAL.semJejum || []).map(function(p){
+    return { p: p, pp: periodo(p, calAno, pas, desl) };
+  }).sort(function(a, b){ return a.pp.ini - b.pp.ini; });
+
+  // --- a semana corrente, dia a dia
+  const hojeN = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  const dom = new Date(hojeN.getTime());
+  dom.setDate(dom.getDate() - dom.getDay());          // domingo desta semana
+  const nomesDia = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  let semana = '';
+  for(let i = 0; i < 7; i++){
+    const dt = new Date(dom.getTime()); dt.setDate(dom.getDate() + i);
+    // a Páscoa do ano litúrgico que contém dt
+    const p = pascoa(dt.getMonth() >= 1 ? dt.getFullYear() : dt.getFullYear() - 1);
+    const nv = nivelDoDia(dt, p);
+    const info = textoNivel(nv);
+    const ehHoje = dt.getTime() === hojeN.getTime();
+    semana +=
+      '<div class="dia-jejum' + (ehHoje ? ' hoje' : '') + ' nv-' + nv + '">' +
+        '<span class="dj-nome">' + nomesDia[i].slice(0, 3) + '</span>' +
+        '<span class="dj-num">' + dt.getDate() + '</span>' +
+        '<span class="dj-rot">' + escapar(info.rotulo) + '</span>' +
+      '</div>';
+  }
+
+  let cartoes = '';
+  for(let i = 0; i < lista.length; i++){
+    const it = lista[i];
+    const mesmoDia = it.pp.ini.getTime() === it.pp.fim.getTime();
+    const nv = textoNivel(it.p.nivel || it.p.dias);
+    cartoes +=
+      '<div class="jejum ' + (it.p.nivel === 'estrito' ? 'forte ' : '') + it.est.cls + '">' +
+        '<div class="jejum-topo">' +
+          '<span class="jejum-nome">' + escapar(it.p.nome) + '</span>' +
+          '<span class="jejum-selo">' + it.est.txt + '</span>' +
+        '</div>' +
+        '<div class="jejum-datas">' + (mesmoDia
+          ? dataCurta(it.pp.ini)
+          : dataCurta(it.pp.ini) + ' a ' + dataCurta(it.pp.fim)) + '</div>' +
+        '<div class="jejum-nota">' + escapar(it.p.nota || '') + '</div>' +
+      '</div>';
+  }
+
+  let isoladosHtml = '';
+  for(let i = 0; i < isolados.length; i++){
+    const nv = textoNivel(isolados[i].p.nivel);
+    isoladosHtml += '<li><b>' + escapar(isolados[i].p.nome) + '</b> — ' +
+      dataCurta(isolados[i].dt) + ': ' + escapar(nv.rotulo) + '. ' +
+      escapar(isolados[i].p.nota || '') + '</li>';
+  }
+
+  let livresHtml = '';
+  for(let i = 0; i < livres.length; i++){
+    livresHtml += '<li><b>' + escapar(livres[i].p.nome) + '</b> — ' +
+      dataCurta(livres[i].pp.ini) + ' a ' + dataCurta(livres[i].pp.fim) +
+      (livres[i].p.nota ? '. ' + escapar(livres[i].p.nota) : '') + '</li>';
+  }
+
+  // legenda dos níveis
+  let legenda = '';
+  const chaves = ['livre','carne','lact','peixe','azeite','estrito'];
+  for(let i = 0; i < chaves.length; i++){
+    const nv = textoNivel(chaves[i]);
+    legenda +=
+      '<div class="nv-linha"><span class="nv-marca nv-' + chaves[i] + '"></span>' +
+      '<span class="nv-rot">' + escapar(nv.rotulo) + '</span>' +
+      '<span class="nv-nota">' + escapar(nv.nota) + '</span></div>';
+  }
+
+  $('#vistaConteudo').innerHTML =
+    '<h2>Jejuns</h2>' +
+    '<p class="resumo">O que a Igreja pede em cada dia do ano.</p>' +
+
+    '<div class="painel"><h3>Esta semana</h3>' +
+      '<div class="semana-jejum">' + semana + '</div>' +
+      '<p class="cal-dica">A regra: quarta e sexta são de jejum estrito; os outros dias '
+        + 'são livres. Desde a Páscoa até à Ascensão — e não só na Semana Luminosa — '
+        + 'não há jejum nenhum, nem à quarta nem à sexta: o Noivo está entre nós.</p>' +
+    '</div>' +
+
+    '<div class="painel"><h3>Os seis níveis</h3>' + legenda + '</div>' +
+
+    '<div class="painel"><h3>Períodos de ' + calAno + '</h3></div>' +
+    (cartoes || '<p class="fraco">Sem dados de jejuns.</p>') +
+
+    (isoladosHtml ? '<div class="painel"><h3>Dias de jejum isolados</h3><ul>' +
+      isoladosHtml + '</ul></div>' : '') +
+
+    (livresHtml ? '<div class="painel"><h3>Semanas sem jejum</h3><ul>' + livresHtml + '</ul></div>' : '') +
+
+    '<p class="cal-dica">As datas seguem o calendário ' +
+      (antigo ? 'juliano (antigo), 13 dias depois' : 'juliano revisado') +
+      '. Pode mudá-lo no Calendário.</p>';
+
+  mostrarVista();
+}
+
+/* Livro comum primeiro, depois a interface: a regra pode citar orações do livro
+   que ainda não chegaram, e nesse caso o item aparece como indisponível. */
+carregarLivro().then(ok => {
+  if(!ok) console.info('Livro comum não carregou; o app segue com as orações pessoais.');
+  renderHome();
+});
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => console.warn('Service worker não registado:', err));
+  });
+}
+</script>
+</body>
+</html>
