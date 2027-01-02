@@ -1,0 +1,1947 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2b45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dípticos">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Dípticos — Pe. Nektários</title>
+<style>
+:root{
+  --bg:#f6f1e6; --card:#fffdf7; --ink:#2a2620; --muted:#7d7365;
+  --line:#e6ddc9; --accent:#7a2f2f; --gold:#a8842c; --blue:#1f2b45; --blue2:#2a3958;
+  --ok:#3f6b47; --warn:#8a5a1e;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
+.hdr{
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(180deg,var(--blue),var(--blue2));
+  color:#f4ecd9;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+  box-shadow:0 2px 12px rgba(0,0,0,.18);
+  display:flex;align-items:center;gap:12px;
+}
+.hdr .back{
+  border:0;background:rgba(255,255,255,.12);color:#f4ecd9;font-size:20px;
+  width:38px;height:38px;border-radius:10px;flex:0 0 auto;cursor:pointer;line-height:1;
+}
+.hdr .t{flex:1;min-width:0}
+.hdr h1{font-size:19px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .sub{font-size:12.5px;opacity:.78;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{padding:16px;max-width:640px;margin:0 auto}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(60,45,20,.05);
+}
+.card h2{font-size:16px;color:var(--accent);margin-bottom:4px}
+.card .hint{font-size:13px;color:var(--muted);margin:2px 0 10px}
+.turibulo{display:block;width:118px;height:118px;margin:6px auto 2px;object-fit:contain}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.menu .m{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;
+  text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:104px;
+  box-shadow:0 1px 3px rgba(60,45,20,.05);font:inherit;color:inherit;
+}
+.menu .m .ic{font-size:22px;line-height:1}
+.menu .m .n{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.menu .m .ch{color:#c3b79f;font-size:18px}
+.menu .m .ic-img{width:76px;height:76px;border-radius:12px;object-fit:contain;flex:0 0 auto;border:1px solid var(--blue2);background:var(--blue);padding:5px}
+/* arte da lista (vazia: ilustração · com nomes: no fundo, atrás dos nomes) */
+.arte-vazia{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 0 6px}
+.arte-vazia img{
+  width:180px;height:180px;object-fit:contain;border-radius:18px;
+  background:var(--blue);border:1px solid var(--blue2);padding:12px;
+}
+.lista-fundo{position:relative;isolation:isolate}
+.lista-fundo::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  top:46%;left:50%;transform:translate(-50%,-50%);
+  width:340px;height:340px;max-width:88%;
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+  opacity:1;
+}
+.lista-fundo > *{position:relative;z-index:1}
+.lista-fundo.vivos::before{background-image:url("fundo-vivos.png")}
+.lista-fundo.falecidos::before{background-image:url("fundo-falecidos.png")}
+@media print{.arte-vazia{display:none!important}.lista-fundo::before{display:none!important}}
+.ficha-img{width:100%;max-width:220px;border-radius:12px;border:1px solid var(--line);display:block;margin:0 auto}
+.menu .m .tt{font-family:Georgia,serif;font-size:15.5px;font-weight:600}
+.menu .m .ds{font-size:12.5px;color:var(--muted);line-height:1.35}
+.menu .m.wide{grid-column:1 / -1;min-height:0;flex-direction:row;align-items:center;gap:14px}
+.menu .m:active{transform:scale(.985)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:12px;padding:11px 16px;font:inherit;font-size:15px;cursor:pointer;
+}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.ghost{background:transparent}
+.btn.block{width:100%}
+.btn.danger{color:var(--accent);border-color:#e0c4c4}
+.btn:active{transform:scale(.99)}
+.row{
+  display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);
+  cursor:pointer;
+}
+.row:last-child{border-bottom:0}
+.row .n{flex:1;min-width:0}
+.row .nm{font-size:16px;font-weight:500;overflow-wrap:anywhere}
+.row .mt{font-size:12.5px;color:var(--muted);margin-top:2px}
+.row .ch{color:#c3b79f;font-size:18px}
+.row.liturgia .nm{font-weight:700}
+.row.trisagio .nm{font-weight:700;color:var(--accent)}
+.row .ast{color:var(--accent);font-weight:700;margin-left:3px}
+.aviso{
+  background:#f6ecd2;border:1px solid #e5d2a4;border-radius:12px;padding:10px 12px;
+  font-size:12.5px;line-height:1.45;color:#6b5420;margin-top:10px;
+}
+.badge{
+  display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;
+  background:#efe7d6;color:#6f6350;margin:3px 4px 0 0;
+}
+.badge.gold{background:#f6ecd2;color:#8a6a1c}
+.badge.ok{background:#e6efe6;color:var(--ok)}
+.badge.r{background:#f4e5e5;color:var(--accent)}
+.badge.b{background:#e7ebf3;color:var(--blue2)}
+.num{font-family:Georgia,serif;font-size:12.5px;color:var(--muted);text-align:right;flex:0 0 auto}
+.empty{color:var(--muted);font-size:14px;padding:10px 0;font-style:italic}
+.tabs{display:flex;gap:8px;margin:0 0 12px;overflow:auto}
+.tabs button{
+  white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--muted);
+  padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;
+}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.field{margin:0 0 14px}
+.field > label{display:block;font-size:13px;font-weight:600;color:#5c5346;margin-bottom:6px}
+.field .tip{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4}
+input[type=text],input[type=date],input[type=search],select,textarea{
+  width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;
+  font:inherit;font-size:16px;color:var(--ink);
+}
+textarea{min-height:80px;resize:vertical}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{
+  flex:1;min-width:calc(50% - 4px);border:1px solid var(--line);background:#fff;border-radius:12px;
+  padding:11px 12px;font-size:14px;text-align:center;cursor:pointer;color:#5c5346;
+}
+.seg input[type=radio],.seg input[type=checkbox]{display:none}
+.datas{display:flex;gap:10px;margin-top:10px}
+.datas .f{flex:1}
+.datas .f span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.seg input:checked + span{color:#fff}
+.seg label:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+.seg.mini label{min-width:auto;flex:0 1 auto;padding:8px 12px;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:#efe7d6;border-radius:999px;padding:6px 10px;font-size:13px;display:inline-flex;gap:8px;align-items:center}
+.chip button{border:0;background:transparent;color:var(--accent);font-size:15px;cursor:pointer;padding:0;line-height:1}
+.subhead{
+  font-family:Georgia,serif;font-size:14px;color:var(--accent);text-transform:none;
+  border-bottom:1px solid var(--line);padding-bottom:6px;margin:18px 0 4px;letter-spacing:.2px;
+}
+.subhead:first-child{margin-top:0}
+.subhead .c{color:var(--muted);font-family:inherit;font-size:12.5px}
+.prayer{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.72;white-space:pre-wrap;color:#332e26}
+.prayer em{color:var(--accent);font-style:italic}
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--blue);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;
+  transition:.25s;z-index:60;max-width:90vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(30,25,18,.45);display:flex;align-items:center;justify-content:center;padding:22px;z-index:80}
+.modal .box{background:var(--card);border-radius:16px;padding:20px;max-width:360px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.modal .box h3{font-size:17px;color:var(--accent);margin-bottom:8px}
+.modal .box p{font-size:14.5px;color:#4a443a;margin:0 0 16px;line-height:1.5}
+.modal .acoes{display:flex;gap:10px}
+.modal .acoes .btn{flex:1}
+.fab{
+  position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:30;
+  background:var(--accent);color:#fff;border:0;border-radius:999px;padding:14px 20px;
+  font:inherit;font-size:15px;font-weight:600;box-shadow:0 6px 18px rgba(122,47,47,.35);cursor:pointer;
+}
+.setas{display:flex;flex-direction:column;gap:4px;flex:0 0 auto}
+.setas button{
+  border:1px solid var(--line);background:#fff;color:#8b7f6b;border-radius:8px;
+  width:32px;height:26px;font-size:11px;line-height:1;cursor:pointer;padding:0;
+}
+.setas button:active{background:#efe7d6}
+.link{border:0;background:none;color:var(--accent);font:inherit;font-size:inherit;
+  text-decoration:underline;cursor:pointer;padding:0}
+.search{margin-bottom:12px}
+.count{font-size:13px;color:var(--muted);margin-bottom:6px}
+.actions{display:flex;gap:10px;margin-top:16px}
+.actions .btn{flex:1}
+.note{font-size:12.5px;color:var(--muted);line-height:1.45}
+/* ---------- folha para impressão: duas colunas paralelas ---------- */
+.folha{
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px 24px;
+  max-width:820px;margin:0 auto 14px;box-shadow:0 1px 3px rgba(60,45,20,.06);
+  font-family:Georgia,"Times New Roman",serif;color:#111;
+}
+.folha .topo{text-align:center;border-bottom:1.5px solid #111;padding-bottom:8px;margin-bottom:14px}
+.folha .topo h2{font-size:19px;letter-spacing:.6px;color:#111;margin:0}
+.folha .topo .ig{font-size:12px;color:#444;margin-top:3px}
+.folha .topo .dt{font-size:12.5px;color:#222;margin-top:5px;font-style:italic}
+.folha .cols{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.folha .col{padding:0 12px}
+.folha .col + .col{border-left:1px solid #bbb;padding-left:18px}
+.folha .col h3{
+  font-size:13.5px;text-transform:uppercase;letter-spacing:1.1px;color:#111;
+  margin:0 0 8px;font-weight:700;
+}
+.folha .col h3 .q{font-weight:400;text-transform:none;letter-spacing:0;font-size:11.5px;color:#555}
+.folha .grp{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:#666;margin:9px 0 2px}
+.folha ol{list-style:none;margin:0;padding:0}
+.folha li{
+  font-size:11.5pt;line-height:1.5;padding:0;display:flex;gap:7px;break-inside:avoid;
+}
+.folha li .n{font-size:9pt;color:#888;min-width:15px;text-align:right;flex:0 0 auto;padding-top:2px}
+.folha li .t{flex:1}
+.folha .lit{font-weight:700}
+.folha .tri{font-weight:700;color:#7a2f2f}
+.folha .ast{font-size:12pt}
+.folha .rodape{
+  margin-top:16px;border-top:1px solid #bbb;padding-top:8px;
+  font-size:8.5pt;line-height:1.45;color:#333;
+}
+.folha .rodape .ast{font-size:10pt;font-weight:700}
+.folha .vazio{font-size:10.5pt;color:#777;font-style:italic}
+
+@media print{
+  @page{size:A4 portrait;margin:12mm 11mm}
+  body.impressao{background:#fff}
+  body.impressao .hdr,body.impressao .no-print,body.impressao .card.no-print{display:none!important}
+  body.impressao .wrap{padding:0;max-width:none}
+  body.impressao .folha{border:0;box-shadow:none;padding:0;margin:0;max-width:none;border-radius:0}
+  body.impressao .folha .topo{border-bottom:1.5pt solid #000}
+  body.impressao .col + .col{border-left:.6pt solid #999}
+  body.impressao .folha li,.folha .rodape{break-inside:avoid}
+}
+@media print{
+  .fab,.btn,.tabs,.no-print{display:none!important}
+  .hdr{position:static;background:#fff!important;color:#000!important;box-shadow:none!important;padding:0 0 10px!important;border-bottom:2px solid #000}
+  .hdr .back{display:none}
+  .hdr .sub{opacity:1;color:#333}
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .card{border:0;box-shadow:none;padding:0;margin:0 0 14px}
+  .row{border-bottom:0;padding:4px 0}
+  .row .ch{display:none}
+  .nm{font-size:13pt}
+  .subhead{margin-top:12px;color:#000}
+  .badge{border:1px solid #999;background:#fff!important;color:#000!important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+<script>
+"use strict";
+/* ==========================================================================
+   Dípticos — aplicativo do sacerdote
+   Dados guardados no próprio aparelho (localStorage). Faça backup em Config.
+   ========================================================================== */
+
+const KEY = "dipticos.v1";
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const DIAS = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
+const NECESSIDADES = {
+  saude: "Saúde",
+  aniversario: "Aniversário",
+  agradecimento: "Ação de graças",
+  aflicao: "Aflição"
+};
+const LEMBRANCA = {
+  liturgia: "Liturgia e orações",
+  pessoal: "Só orações pessoais"
+};
+/* ordem hierárquica da listagem — primeiro o clero, por fim os leigos */
+const ORDEM = ["Patriarca","Metropolita","Bispo","Sacerdote","Diácono","Monge","Monja","Subdiácono","Presbítera","Cantor","Servidor da igreja","Idoso","Criança","Mulher","Homem"];
+
+/* O clero tem degraus fixos: ninguém troca de lugar entre categorias.
+   Entre os leigos a ordem é livre — o sacerdote move como quiser. */
+const CATS_CLERO = ["Patriarca","Metropolita","Bispo","Sacerdote","Diácono","Monge","Monja","Subdiácono","Presbítera"];
+const CATS_LEIGOS = ["Cantor","Servidor da igreja","Idoso","Criança","Mulher","Homem"];
+/* sem categoria escolhida, o nome entra no bloco livre dos fiéis */
+function ehLeigo(it){ return CATS_CLERO.indexOf(it && it.ordem) < 0; }
+const ORDEM_PLURAL = {
+  "Patriarca":"Patriarcas", "Metropolita":"Metropolita", "Bispo":"Bispos", "Sacerdote":"Sacerdotes",
+  "Diácono":"Diáconos", "Monge":"Monges", "Monja":"Monjas", "Subdiácono":"Subdiáconos",
+  "Presbítera":"Presbíteras", "Cantor":"Cantores", "Servidor da igreja":"Servidores da igreja",
+  "Idoso":"Idosos", "Criança":"Crianças", "Mulher":"Mulheres", "Homem":"Homens"
+};
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function uid(){ return Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-4); }
+function pad(n){ return n<10 ? '0'+n : ''+n; }
+function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function hoje(){ return ymd(new Date()); }
+function parseYmd(s){
+  if(!s) return null;
+  const p = String(s).split('-');
+  if(p.length !== 3) return null;
+  const d = new Date(+p[0], +p[1]-1, +p[2], 12, 0, 0);
+  return isNaN(d.getTime()) ? null : d;
+}
+function fmtDia(s){ const d = parseYmd(s); return d ? d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear() : ''; }
+function fmtCurto(s){ const d = parseYmd(s); return d ? pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear() : ''; }
+function fmtLongo(s){
+  const d = parseYmd(s);
+  if(!d) return '';
+  return DIAS[d.getDay()]+', '+d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear();
+}
+function addDias(s, n){ const d = parseYmd(s); d.setDate(d.getDate()+n); return ymd(d); }
+function addMeses(s, n){ const d = parseYmd(s); const dia = d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+n); const ult = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate(); d.setDate(Math.min(dia, ult)); return ymd(d); }
+function addAnos(s, n){ const d = parseYmd(s); const dia = d.getDate(); d.setDate(1); d.setFullYear(d.getFullYear()+n); const ult = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate(); d.setDate(Math.min(dia, ult)); return ymd(d); }
+function diffDias(a, b){ return Math.round((parseYmd(b) - parseYmd(a)) / 86400000); }
+function mmdd(s){ const d = parseYmd(s); return d ? pad(d.getMonth()+1)+'-'+pad(d.getDate()) : ''; }
+function anos(s){ const d = parseYmd(s); if(!d) return null; const h = new Date(); let a = h.getFullYear()-d.getFullYear(); const m = h.getMonth()-d.getMonth(); if(m < 0 || (m === 0 && h.getDate() < d.getDate())) a--; return a; }
+function plural(n, um, muitos){ return n === 1 ? um : muitos; }
+
+/* ---------- festas de padroeiros ----------
+   Cada padroeiro tem uma lista de datas (mês-dia) com o nome da festa.
+   Fonte: calendário da Arquidiocese que está no hub (calendario.json).
+   O senhor pode desmarcar as que não quiser e acrescentar outra à mão. */
+const PADROEIROS = {
+  "nossa senhora": { nome: "Nossa Senhora", datas: [
+    ["02-02","Encontro do Senhor no Templo"], ["03-25","Anunciação da Santíssima Mãe de Deus"],
+    ["08-15","Dormição da Santíssima Mãe de Deus"], ["09-08","Natividade da Santíssima Mãe de Deus"],
+    ["11-21","Entrada no Templo da Santíssima Mãe de Deus"], ["10-01","Proteção da Santíssima Mãe de Deus"],
+    ["08-31","Deposição do Cinto da Mãe de Deus"], ["12-26","Sinaxe da Santíssima Mãe de Deus"]]},
+  "sao joao batista": { nome: "São João Batista", datas: [
+    ["01-07","Sinaxe de São João Batista"], ["01-20","São João Batista"],
+    ["02-24","Primeiro e Segundo Encontro da Cabeça de São João Batista"],
+    ["06-24","Natividade de São João Batista"], ["08-29","Decapitação de São João Batista"]]},
+  "sao nicolau": { nome: "São Nicolau", datas: [
+    ["12-06","São Nicolau, o Taumaturgo"], ["05-09","São Nicolau, o Taumaturgo (trasladação)"],
+    ["07-29","Natividade de São Nicolau o Taumaturgo"]]},
+  "sao basilio": { nome: "São Basílio", datas: [
+    ["01-01","São Basílio o Grande; Circuncisão do Senhor"], ["01-30","Sinaxe dos Três Hierarcas"]]},
+  "sao joao crisostomo": { nome: "São João Crisóstomo", datas: [
+    ["11-13","São João Crisóstomo"], ["01-27","São João Crisóstomo"], ["01-30","Sinaxe dos Três Hierarcas"]]},
+  "sao gregorio o teologo": { nome: "São Gregório o Teólogo", datas: [
+    ["01-25","São Gregório, o Teólogo"], ["01-30","Sinaxe dos Três Hierarcas"]]},
+  "santa catarina": { nome: "Santa Catarina", datas: [
+    ["11-25","Santa Catarina, a Megalomártir"]]},
+  "arcanjo miguel": { nome: "Arcanjo Miguel", datas: [
+    ["11-08","Sinaxe dos Arcanjos Miguel e Gabriel"], ["09-06","Milagre do Arcanjo Miguel em Colossae"]]},
+  "arcanjo gabriel": { nome: "Arcanjo Gabriel", datas: [
+    ["07-13","Sinaxe do Arcanjo Gabriel"], ["03-26","Sinaxe do Arcanjo Gabriel (encerramento da Anunciação)"],
+    ["11-08","Sinaxe dos Arcanjos Miguel e Gabriel"]]},
+  "cosme e damiao": { nome: "Cosme e Damião", datas: [
+    ["07-01","Santos Cosme e Damião, em Roma"], ["10-17","Santos Cosme e Damião, em Cilícia"],
+    ["11-01","Santos Cosme e Damião, anárgiros"]]},
+  "santa ana": { nome: "Santa Ana", datas: [
+    ["07-25","Dormição de Santa Ana"], ["09-09","Santos Joaquim e Ana"], ["12-09","Concepção de Santa Ana"]]},
+  "santa parasquevi": { nome: "Santa Parasquevi", datas: [
+    ["10-14","Venerável Parasceve (Petka) da Sérvia"], ["10-28","Megalomártir Parasceve de Icônio"],
+    ["07-26","Mártir Parasceve de Roma"]]},
+  "sao ticonio": { nome: "São Ticônio", datas: [
+    ["08-13","São Tikhon, Bispo de Voronej (Zadonsk)"], ["06-16","São Tikhon, Bispo de Amato em Chipre"],
+    ["04-07","Repouso de São Tikhon, Patriarca de Moscou"]]},
+  "sao serafim de sarov": { nome: "São Serafim de Sarov", datas: [
+    ["01-02","Repouso de São Serafim de Sarov"], ["07-19","Descoberta das Relíquias de São Serafim de Sarov"]]},
+  "santo estevao": { nome: "Santo Estêvão", datas: [
+    ["12-27","Santo Estêvão, o Protomártir"], ["08-02","Transladação das Relíquias do Protomártir Estêvão"]]},
+  "sao porfirio": { nome: "São Porfírio", datas: [
+    ["12-02","São Porfírio, Taumaturgo de Cavsocaliva"], ["02-26","São Porfírio, Bispo de Gaza"]]},
+  "sao nilo": { nome: "São Nilo", datas: [
+    ["07-05","Repouso de São Nilo, Abade de Sora"], ["11-12","Venerável Nilo, o Asceta do Sinai"],
+    ["12-07","Venerável Nilo de Stolbensc"]]},
+  "sao vladimir": { nome: "São Vladimir", datas: [
+    ["07-15","Grande Príncipe Vladimir, Igual aos Apóstolos"], ["07-28","São Vladimir, Igual aos Apóstolos"]]},
+  "sao sergio": { nome: "São Sérgio", datas: [
+    ["09-25","Repouso de São Sérgio de Radonej"], ["07-05","Descoberta das Relíquias de São Sérgio de Radonej"]]},
+  "sao jorge": { nome: "São Jorge", datas: [["04-23","São Jorge, o Megalomártir"]]},
+  "sao demetrio": { nome: "São Demétrio", datas: [["10-26","São Demétrio, o Megalomártir"]]},
+  "santo antonio": { nome: "Santo Antônio", datas: [["01-17","Santo Antônio, o Grande"]]},
+  "sao pedro e sao paulo": { nome: "São Pedro e São Paulo", datas: [["06-29","Santos Pedro e Paulo"]]},
+  "santa barbara": { nome: "Santa Bárbara", datas: [["12-04","Santa Bárbara; São João Damasceno"]]},
+  "santa marina": { nome: "Santa Marina", datas: [["07-17","Santa Marina, a Megalomártir"]]},
+  "sao joaquim": { nome: "São Joaquim", datas: [["09-09","Santos Joaquim e Ana"]]},
+  "sao pantaleao": { nome: "São Pantaleão", datas: [["07-27","São Panteleimon, o Anárgiro"]]},
+  "sao andre": { nome: "São André", datas: [["11-30","Santo André, o Primeiro Chamado"]]},
+  "sao siluano": { nome: "São Siluano", datas: [["09-24","Venerável Silvano do Monte Athos"]]},
+  "sao paisios": { nome: "São Paisios", datas: [["07-12","Venerável Paísio do Monte Sagrado"]]},
+  "santa olga": { nome: "Santa Olga", datas: [["07-11","Santa Olga, Princesa, Igual aos Apóstolos"]]},
+  "sao nectario": { nome: "São Nectário", datas: [["11-09","São Nectário Cefalas, Metropolita de Pentápolis"]]},
+  "santa xenia": { nome: "Santa Xênia", datas: [["01-24","Santa Xênia de Petersburgo"]]},
+  "santa sofia": { nome: "Santa Sofia", datas: [["09-17","Mártir Sofia e suas três filhas, em Roma"]]},
+  "sao jose": { nome: "São José", datas: [["12-27","José a Desposada (domingo depois da Natividade)"]]},
+  "sao luis": { nome: "São Luís", datas: [] }
+};
+const PADROEIRO_ALIASES = {
+  "pedro e paulo": "sao pedro e sao paulo",
+  "sao paulo": "sao pedro e sao paulo",
+  "theotokos": "nossa senhora",
+  "mae de deus": "nossa senhora",
+  "sao george": "sao jorge",
+  "sao tikhon": "sao ticonio",
+  "sao ticon": "sao ticonio",
+  "sao cosme": "cosme e damiao",
+  "sao damiao": "cosme e damiao",
+  "sao serafim": "sao serafim de sarov",
+  "sao gregorio": "sao gregorio o teologo",
+  "sao gregorio o teologo": "sao gregorio o teologo",
+  "gregorio o teologo": "sao gregorio o teologo",
+  "sao siluan": "sao siluano",
+  "parasquevi": "santa parasquevi",
+  "santa catarina de alexandria": "santa catarina",
+  "santana": "santa ana"
+};
+function normalizarNome(s){
+  return String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+}
+/* devolve { chave, nome, datas:[[mm-dd, rótulo], ...] } ou null */
+function padroeiroInfo(nome){
+  const k = normalizarNome(nome);
+  if(!k) return null;
+  let chave = PADROEIROS[k] ? k : (PADROEIRO_ALIASES[k] || null);
+  if(!chave){
+    for(const c in PADROEIROS){
+      if(k.indexOf(c) >= 0 || (c.indexOf(k) >= 0 && k.length > 4)){ chave = c; break; }
+    }
+  }
+  if(!chave) return null;
+  return { chave: chave, nome: PADROEIROS[chave].nome, datas: PADROEIROS[chave].datas };
+}
+/* "mm-dd" -> "dd/mm" */
+function fmtMMDD(mm){ return String(mm||"").split("-").reverse().join("/"); }
+/* datas do padroeiro já escolhidas para a pessoa */
+function festasDe(it){ return (it && Array.isArray(it.festasPadroeiro)) ? it.festasPadroeiro : (it && it.festaPadroeiro ? [it.festaPadroeiro] : []); }
+
+/* ---------- estado ---------- */
+function estadoNovo(){
+  return {
+    versao: 1,
+    config: { titulo: "Dípticos", igreja: "", diaLiturgia: 0 },
+    vivos: [],
+    falecidos: [],
+    textos: { vivos: [], mortos: [], trisagio: [] }
+  };
+}
+let S = estadoNovo();
+function carregar(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){
+      const o = JSON.parse(raw);
+      S = Object.assign(estadoNovo(), o);
+      S.config = Object.assign(estadoNovo().config, o.config || {});
+      S.vivos = Array.isArray(o.vivos) ? o.vivos : [];
+      S.falecidos = Array.isArray(o.falecidos) ? o.falecidos : [];
+      S.textos = o.textos || { vivos: [], mortos: [], trisagio: [] };
+      S.textos.vivos = S.textos.vivos || [];
+      S.textos.mortos = S.textos.mortos || [];
+      S.textos.trisagio = S.textos.trisagio || [];
+      migrarDados();
+    }
+  }catch(e){ console.warn("Falha ao ler os dados:", e); }
+}
+
+/* Converte o que está gravado no formato antigo (lembranca + sempre +
+   festaPadroeiro única) para o formato novo (lit, pes, festasPadroeiro[]).
+   Roda uma vez; depois de salvar já não há o que mudar. */
+function migrarDados(){
+  const todos = (S.vivos || []).concat(S.falecidos || []);
+  todos.forEach(function(it){
+    if(it.lit === undefined && it.pes === undefined){
+      const o = ondeDe(it);
+      it.lit = o.lit;
+      it.pes = o.pes;
+    }
+    if(!Array.isArray(it.festasPadroeiro)){
+      it.festasPadroeiro = it.festaPadroeiro ? [it.festaPadroeiro] : [];
+    }
+  });
+}
+function salvar(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); return true; }
+  catch(e){ toast("Não consegui salvar: memória do aparelho cheia."); return false; }
+}
+carregar();
+
+/* ---------- regras de permanência ---------- */
+function ativoNa(p, D){
+  if(!p) return true;
+  if(p.tipo === "periodo"){
+    if(p.inicio && D < p.inicio) return false;
+    if(p.fim && D > p.fim) return false;
+    return true;
+  }
+  if(p.tipo === "datas") return (p.datas || []).indexOf(D) >= 0;
+  return true; /* permanente */
+}
+function mesmoDiaMes(dataYmd, D){
+  const a = parseYmd(dataYmd), b = parseYmd(D);
+  return !!(a && b && a.getDate() === b.getDate() && a.getMonth() === b.getMonth());
+}
+function textoPermanencia(p){
+  if(!p || p.tipo === "permanente") return "Sempre";
+  if(p.tipo === "periodo"){
+    if(p.fim) return "Até " + fmtCurto(p.fim);
+    return "Desde " + fmtCurto(p.inicio);
+  }
+  if(p.tipo === "datas"){
+    const n = (p.datas || []).length;
+    return n ? n + " " + plural(n,"data","datas") : "Datas a definir";
+  }
+  return "";
+}
+
+/* ---------- os primeiros 40 dias ----------
+   Depois do falecimento, o nome fica FIXO na comemoração da Divina Liturgia
+   todos os dias, até ao 40º (dia do falecimento = 1º dia). As marcas do
+   3º, do 9º e do 40º continuam a aparecer nesses dias. */
+function nosQuarentaDias(it, D){
+  if(!it || !it.falecimento) return false;
+  return D >= it.falecimento && D <= addDias(it.falecimento, 39);
+}
+/* rótulo para os dias dos 40 que não são 3º, 9º nem 40º */
+function marcaQuarenta(it, D){
+  if(!nosQuarentaDias(it, D)) return "";
+  const fal = it.falecimento;
+  if(D === addDias(fal, 2) || D === addDias(fal, 8) || D === addDias(fal, 39)) return "";
+  return "nos 40 dias";
+}
+
+/* ---------- comemorações (vivos e falecidos) ----------
+   Num falecido: 3º, 9º e 40º dia, 6 meses, 1 ano, cada ano, o natalício
+   e as festas do padroeiro.  Num vivo: o natalício e as festas do padroeiro. */
+function comemoracoes(it, D){
+  const out = [];
+  if(!it) return out;
+  const mm = mmdd(D);
+  if(it.falecimento){
+    const fal = it.falecimento;
+    if(D === addDias(fal, 2))  out.push("3º dia");
+    if(D === addDias(fal, 8))  out.push("9º dia");
+    if(D === addDias(fal, 39)) out.push("40º dia");
+    if(D === addMeses(fal, 6)) out.push("6 meses");
+    if(D === addAnos(fal, 1))  out.push("1 ano");
+    const df = parseYmd(fal), dd = parseYmd(D);
+    if(df && dd && dd > df && df.getMonth() === dd.getMonth() && df.getDate() === dd.getDate()){
+      const n = dd.getFullYear() - df.getFullYear();
+      if(n > 1) out.push(n + " anos do falecimento");
+    }
+  }
+  if(it.nascimento && mesmoDiaMes(it.nascimento, D)) out.push("aniversário natalício");
+  const festas = festasDe(it);
+  for(let i = 0; i < festas.length; i++){
+    if(festas[i] === mm){
+      const rot = rotuloFesta(it.padroeiro, mm);
+      out.push(rot ? ("festa do padroeiro — " + rot) : "festa do padroeiro");
+      break;
+    }
+  }
+  return out;
+}
+/* rótulo da festa (quando a data veio da tabela) */
+function rotuloFesta(padroeiro, mm){
+  const inf = padroeiroInfo(padroeiro);
+  if(!inf) return "";
+  for(let i = 0; i < inf.datas.length; i++){
+    if(inf.datas[i][0] === mm) return inf.datas[i][1];
+  }
+  return "";
+}
+function proximaComemoracao(it, de){
+  /* próxima data em que o nome é comemorado, a partir de 'de' (inclusive) */
+  const base = de || hoje();
+  if(nosQuarentaDias(it, base)){
+    const mq = marcaQuarenta(it, base);
+    return { data: base, dias: 0, motivos: mq ? [mq] : comemoracoes(it, base) };
+  }
+  for(let i = 0; i <= 800; i++){
+    const D = addDias(base, i);
+    const motivos = comemoracoes(it, D);
+    if(motivos.length) return { data: D, dias: i, motivos: motivos };
+    if(i === 0 && ativoNa(it.permanencia, D)) return { data: D, dias: 0, motivos: [] };
+  }
+  return null;
+}
+
+/* ---------- listas do dia ---------- */
+function ordemIndice(it){
+  const i = ORDEM.indexOf(it && it.ordem);
+  return i < 0 ? 99 : i;
+}
+function blocoDe(it){
+  /* 0 = clero (degraus fixos) · 1 = leigos (ordem livre) */
+  return ehLeigo(it) ? 1 : 0;
+}
+function byNome(a, b){
+  const ba = blocoDe(a), bb = blocoDe(b);
+  if(ba !== bb) return ba - bb;
+  if(ba === 0){
+    const d = ordemIndice(a) - ordemIndice(b);
+    if(d) return d;
+  }
+  /* dentro do bloco vale a ordem que o sacerdote escolheu;
+     sem escolha (pin indefinido), fica a ordem alfabética */
+  const pa = typeof a.pin === "number" ? a.pin : Infinity;
+  const pb = typeof b.pin === "number" ? b.pin : Infinity;
+  if(pa !== pb) return pa - pb;
+  return (a.nome || "").localeCompare(b.nome || "", "pt-BR", {sensitivity:"base"});
+}
+function grupos(lista){
+  const out = [];
+  const leigos = [];
+  lista.forEach(it => {
+    if(ehLeigo(it)){ leigos.push(it); return; }
+    const k = (it.ordem && CATS_CLERO.indexOf(it.ordem) >= 0) ? it.ordem : "";
+    let g = out.find(x => x.k === k);
+    if(!g){ g = { k: k, itens: [] }; out.push(g); }
+    g.itens.push(it);
+  });
+  out.sort((a,b) => (a.k ? ORDEM.indexOf(a.k) : 99) - (b.k ? ORDEM.indexOf(b.k) : 99));
+  if(leigos.length){
+    leigos.sort(byNome);
+    out.push({ k: "__leigos", itens: leigos });
+  }
+  return out;
+}
+function tituloGrupo(k){
+  if(k === "__leigos") return "Fiéis e servidores";
+  return ORDEM_PLURAL[k] || k;
+}
+/* sobe (-1) ou desce (+1) um nome dentro da sua própria categoria.
+   Na primeira vez, fixa a numeração de todos os nomes do grupo, para que
+   a ordem escolhida não se perca ao incluir ou excluir outros nomes. */
+function moverNome(tipo, id, dir){
+  const arr = tipo === "vivos" ? S.vivos : S.falecidos;
+  const it = arr.find(x => x.id === id);
+  if(!it) return;
+
+  /* clero: move só dentro do próprio degrau
+     leigos: move livremente por todo o bloco dos leigos */
+  const grupo = arr.filter(x => ehLeigo(x) === ehLeigo(it) &&
+                                (ehLeigo(it) || (x.ordem || "") === (it.ordem || "")))
+                   .sort(byNome);
+  const i = grupo.findIndex(x => x.id === id);
+  if(i < 0) return;
+  const j = i + dir;
+  if(j < 0 || j >= grupo.length){
+    toast(ehLeigo(it)
+      ? (dir < 0 ? "Já está no primeiro entre os leigos." : "Já está no último entre os leigos.")
+      : (dir < 0 ? "Já está no primeiro da categoria." : "Já está no último da categoria."));
+    return;
+  }
+  /* fixa a ordem de todo o grupo, se ainda não estiver fixada */
+  grupo.forEach((x, k) => { if(typeof x.pin !== "number") x.pin = k; });
+  const a = grupo[i], b = grupo[j];
+  const pa = a.pin, pb = b.pin;
+  a.pin = pb; b.pin = pa;
+  salvar();
+}
+
+/* volta a ordem alfabética dentro de cada categoria */
+function reordenarPadrao(tipo){
+  const arr = tipo === "vivos" ? S.vivos : S.falecidos;
+  arr.forEach(x => { delete x.pin; });
+  salvar();
+}
+
+function ehAniversarioHoje(nasc, D){ return nasc && mesmoDiaMes(nasc, D); }
+
+function vivosNoDia(D){
+  return S.vivos.filter(v => apareceEm(v, D, "lit") || apareceEm(v, D, "pes")).sort(byNome);
+}
+function falecidosNoDia(D){
+  return S.falecidos.filter(f => apareceEm(f, D, "lit") || apareceEm(f, D, "pes")).sort(byNome);
+}
+function semanaDe(D){
+  const d = parseYmd(D);
+  const alvo = Number(S.config.diaLiturgia) || 0;
+  const delta = (alvo - d.getDay() + 7) % 7; /* próximo dia de liturgia (0 = hoje) */
+  const fim = addDias(D, delta);
+  const ini = addDias(fim, -6);
+  return { ini: ini, fim: fim };
+}
+function uniaoDaSemana(ini, fim){
+  const vivos = new Map(), mortos = new Map();
+  let D = ini;
+  for(let i = 0; i < 7; i++){
+    vivosNoDia(D).forEach(v => {
+      const r = vivos.get(v.id) || { item: v, dias: [] };
+      r.dias.push(D); vivos.set(v.id, r);
+    });
+    falecidosNoDia(D).forEach(f => {
+      const r = mortos.get(f.id) || { item: f, dias: [] };
+      r.dias.push(D); mortos.set(f.id, r);
+    });
+    D = addDias(D, 1);
+  }
+  const ord = m => Array.from(m.values()).sort((a,b) => byNome(a.item, b.item));
+  return { vivos: ord(vivos), mortos: ord(mortos) };
+}
+
+/* ---------- textos litúrgicos (escritos pelo sacerdote, no próprio app) ---------- */
+/* Estrutura: S.textos = { vivos: [], mortos: [], trisagio: [] }
+   Cada item: { id, titulo, texto }.  No texto, {nomes} é trocado pelos nomes
+   do dia e {padroeiro} pelo padroeiro do falecido, quando houver. */
+
+/* ---------- navegação ---------- */
+const NAV = { history: [] };
+let VIEW = { tela: "menu", params: {} };
+
+function ir(tela, params, semHistorico){
+  if(!semHistorico) NAV.history.push(JSON.stringify(VIEW));
+  VIEW = { tela: tela, params: params || {} };
+  render();
+  window.scrollTo(0,0);
+}
+function voltar(){
+  if(NAV.history.length){
+    const v = JSON.parse(NAV.history.pop());
+    VIEW = v; render(); window.scrollTo(0,0);
+  } else { ir("menu", {}, true); NAV.history = []; }
+}
+function toast(msg){
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("on"), 2200);
+}
+
+/* confirmação própria: o confirm() do navegador pode ser bloqueado
+   quando o app é aberto na tela inicial do celular */
+function confirmar(titulo, texto, rotulo, aoConfirmar){
+  const el = document.createElement("div");
+  el.className = "modal";
+  el.innerHTML = '<div class="box"><h3>' + esc(titulo) + '</h3><p>' + esc(texto) + '</p>'
+    + '<div class="acoes"><button class="btn" data-x="nao">Cancelar</button>'
+    + '<button class="btn primary" data-x="sim">' + esc(rotulo || "Confirmar") + '</button></div></div>';
+  document.body.appendChild(el);
+  el.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-x]");
+    if(!b) return;
+    el.remove();
+    if(b.dataset.x === "sim" && aoConfirmar) aoConfirmar();
+  });
+}
+
+function cabecalho(titulo, sub, comVoltar){
+  return '<div class="hdr">'
+    + (comVoltar !== false ? '<button class="back" data-a="voltar" aria-label="Voltar">‹</button>' : '')
+    + '<div class="t"><h1>' + esc(titulo) + '</h1>'
+    + (sub ? '<div class="sub">' + esc(sub) + '</div>' : '')
+    + '</div></div>';
+}
+
+/* ---------- tela: menu ---------- */
+function telaMenu(){
+  const D = hoje();
+  const nv = vivosNoDia(D).length, nm = falecidosNoDia(D).length;
+  const sem = semanaDe(D);
+  const u = uniaoDaSemana(sem.ini, sem.fim);
+  const totalV = S.vivos.length, totalM = S.falecidos.length;
+  const titulo = S.config.titulo || "Dípticos";
+  const ig = S.config.igreja ? " · " + S.config.igreja : "";
+
+  return cabecalho(titulo, fmtLongo(D) + ig, false)
+  + '<div class="wrap">'
+  + '<img class="turibulo" src="turibulo.png" alt="" width="118" height="118">'
+  + '<div class="menu">'
+  + '<button class="m wide" data-a="ir" data-tela="dia"><span class="ic">☦</span><span class="n"><span class="tt">Díptico do dia</span><span class="ds">' + nv + ' ' + plural(nv,"vivo","vivos") + ' · ' + nm + ' ' + plural(nm,"falecido","falecidos") + ' hoje</span></span><span class="ch">›</span></button>'
+  + '<button class="m wide" data-a="ir" data-tela="semana"><span class="ic">🗓</span><span class="n"><span class="tt">Díptico da semana</span><span class="ds">' + u.vivos.length + ' vivos · ' + u.mortos.length + ' falecidos</span></span><span class="ch">›</span></button>'
+  + '<button class="m wide" data-a="ir" data-tela="vivos"><img class="ic-img" src="contorno-vivos.png" alt=""><span class="n"><span class="tt">Vivos</span><span class="ds">' + totalV + ' ' + plural(totalV,"nome","nomes") + '</span></span><span class="ch">›</span></button>'
+  + '<button class="m wide" data-a="ir" data-tela="falecidos"><img class="ic-img" src="contorno-falecidos.png" alt=""><span class="n"><span class="tt">Falecidos</span><span class="ds">' + totalM + ' ' + plural(totalM,"nome","nomes") + '</span></span><span class="ch">›</span></button>'
+  + '<button class="m wide" data-a="imprimir-dia"><span class="ic">🖨</span><span class="n"><span class="tt">Impressão</span><span class="ds">Díptico do dia ou da semana</span></span><span class="ch">›</span></button>'
+  + '<button class="m wide" data-a="ir" data-tela="oracoes"><span class="ic">📖</span><span class="n"><span class="tt">Orações</span><span class="ds">Pelas necessidades dos vivos e pelo repouso dos falecidos</span></span><span class="ch">›</span></button>'
+  + '<button class="m wide" data-a="ir" data-tela="trisagio"><span class="ic">🕯</span><span class="n"><span class="tt">Ofício de Trisagion</span><span class="ds">Pelos que adormeceram no Senhor</span></span><span class="ch">›</span></button>'
+  + '</div>'
+  + '<div class="card"><div class="actions" style="margin-top:0">'
+  + '<button class="btn" data-a="ir" data-tela="config">Ajustes</button>'
+  + '<button class="btn" data-a="imprimir-dia">Imprimir o díptico</button>'
+  + '</div></div>'
+  + '</div>';
+}
+
+/* ---------- regras da lembrança (vivos e falecidos) ----------
+   Duas perguntas independentes, cada uma com o seu "quando":
+     lit  — na Divina Liturgia: "nao" | "sempre" | "datas"
+     pes  — nas orações pessoais: "nao" | "sempre" | "datas"
+   Nos falecidos, seja qual for a escolha da Liturgia, os primeiros 40 dias
+   contam sempre (ver nosQuarentaDias).
+   Assim dá para ter "sempre nas orações pessoais e só nas datas na Liturgia",
+   ou "sempre nas duas", ou só numa delas.
+   O que já está gravado nos aparelhos (lembranca + sempre) é lido por ondeDe(). */
+function lembrancaDe(it){
+  if(!it) return "pessoal";
+  if(it.lembranca === "liturgia" || it.lembranca === "pessoal") return it.lembranca;
+  if(it.liturgia === "nao") return "pessoal";
+  return "liturgia";
+}
+function ondeDe(it){
+  if(!it) return { lit: "nao", pes: "nao" };
+  if(it.lit !== undefined || it.pes !== undefined){
+    const ok = v => (v === "sempre" || v === "datas") ? v : "nao";
+    return { lit: it.ortodoxo === false ? "nao" : ok(it.lit), pes: ok(it.pes) };
+  }
+  /* gravação antiga: um só lugar.  O "sempre" só existia para falecidos;
+     o vivo aparecia todos os dias em que estava no díptico. */
+  const emLit = it.ortodoxo !== false && lembrancaDe(it) === "liturgia";
+  if(emLit){
+    const q = it.falecimento ? (it.sempre ? "sempre" : "datas") : "sempre";
+    return { lit: q, pes: "sempre" };
+  }
+  return { lit: "nao", pes: "sempre" };
+}
+function textoOnde(it){
+  const o = ondeDe(it);
+  const p = [];
+  if(o.lit !== "nao") p.push("Liturgia — " + (o.lit === "sempre" ? "sempre" : "só nas datas"));
+  if(o.pes !== "nao") p.push("Orações pessoais — " + (o.pes === "sempre" ? "sempre" : "só nas datas"));
+  return p.length ? p.join(" · ") : "Em nenhum lugar";
+}
+function vaiALiturgia(it){ const o = ondeDe(it); return it.ortodoxo !== false && o.lit !== "nao"; }
+
+/* está naquele lugar, naquele dia? */
+function apareceEm(it, D, onde){
+  const o = ondeDe(it);
+  const q = (onde === "lit") ? o.lit : o.pes;
+  if(q === "nao") return false;
+  if(onde === "lit" && it.ortodoxo === false) return false;
+  /* os primeiros 40 dias: fixo na Liturgia, todos os dias */
+  if(onde === "lit" && nosQuarentaDias(it, D)) return true;
+  const emData = comemoracoes(it, D).length > 0 || ehAniversarioHoje(it.nascimento, D);
+  if(q === "sempre") return ativoNa(it.permanencia, D) || emData;
+  /* "só nas datas": os dias de comemoração, mais as datas escolhidas à mão */
+  const p = it.permanencia || {};
+  return emData || (p.tipo === "datas" && ativoNa(p, D));
+}
+function naLiturgia(it, D){ return apareceEm(it, D, "lit"); }
+function comTrisagion(f, D){
+  if(!f || !f.ortodoxo || !f.trisagion) return false;
+  if(!vaiALiturgia(f)) return false;
+  /* o asterisco do Trisagion pede a oferta de prósfora/kóliva: fica nos dias
+     próprios (3º, 9º, 40º, 6 meses, 1 ano, cada ano, natalício, padroeiro),
+     não em todos os dias dos 40 — nesses o nome vai só em negrito. */
+  if(ondeDe(f).lit === "sempre") return true;
+  return comemoracoes(f, D).length > 0 || ehAniversarioHoje(f.nascimento, D);
+}
+
+/* ---------- filtro de visualização: orações pessoais · liturgia · ambos ---------- */
+let FILTRO = "ambos";   /* "pessoais" | "liturgia" | "ambos" */
+const FILTRO_TXT = { ambos: "Ambos", liturgia: "Liturgia", pessoais: "Orações pessoais" };
+function passaFiltro(it, D){
+  if(FILTRO === "liturgia") return apareceEm(it, D, "lit");
+  if(FILTRO === "pessoais") return apareceEm(it, D, "pes");
+  return true;
+}
+function blocoFiltro(titulo){
+  let h = '<div class="card no-print"><div class="field" style="margin:0">'
+    + '<label>' + esc(titulo || "Mostrar") + '</label><div class="seg">';
+  ["ambos","liturgia","pessoais"].forEach(k => {
+    h += '<label><input type="radio" name="filtro" value="' + k + '"' + (FILTRO === k ? ' checked' : '') + '><span>' + FILTRO_TXT[k] + '</span></label>';
+  });
+  h += '</div></div></div>';
+  return h;
+}
+
+/* ---------- tela: díptico do dia ---------- */
+function telaDia(p){
+  const D = p.d || hoje();
+  const vivos = vivosNoDia(D);
+  const mortos = falecidosNoDia(D);
+  const vLit = vivos.filter(v => apareceEm(v, D, "lit"));
+  const vPes = vivos.filter(v => apareceEm(v, D, "pes"));
+  const lit = mortos.filter(f => apareceEm(f, D, "lit"));
+  const pessoais = mortos.filter(f => apareceEm(f, D, "pes"));
+  const mostraLit = FILTRO === "ambos" || FILTRO === "liturgia";
+  const mostraPes = FILTRO === "ambos" || FILTRO === "pessoais";
+
+  let h = cabecalho("Díptico do dia", fmtLongo(D));
+  h += '<div class="wrap"><div class="card no-print">';
+  h += '<div class="actions" style="margin-top:0">';
+  h += '<button class="btn" data-a="dia-mover" data-n="-1">← Anterior</button>';
+  h += '<button class="btn primary" data-a="ir" data-tela="dia" data-d="' + hoje() + '">Hoje</button>';
+  h += '<button class="btn" data-a="dia-mover" data-n="1">Seguinte →</button>';
+  h += '</div></div>';
+
+  h += blocoFiltro("Mostrar");
+
+  h += '<div class="card">';
+  h += '<h2>Vivos</h2>';
+  if(mostraLit && vLit.length){
+    h += '<div class="subhead">Comemorar na Divina Liturgia <span class="c">(' + vLit.length + ')</span></div>';
+    h += linhasVivos(vLit, D);
+  }
+  if(mostraPes && vPes.length){
+    h += '<div class="subhead">Orações pessoais <span class="c">(' + vPes.length + ')</span></div>';
+    h += linhasVivos(vPes, D);
+  }
+  if(!(mostraLit && vLit.length) && !(mostraPes && vPes.length)){
+    h += '<div class="empty">Nenhum nome desta vez.</div>';
+  }
+  h += '</div>';
+
+  h += '<div class="card">';
+  h += '<h2>Falecidos</h2>';
+  if(mostraLit && lit.length){
+    h += '<div class="subhead">Comemorar na Divina Liturgia <span class="c">(' + lit.length + ')</span></div>';
+    h += linhasMortos(lit, D);
+  }
+  if(mostraPes && pessoais.length){
+    h += '<div class="subhead">Orações pessoais <span class="c">(' + pessoais.length + ')</span></div>';
+    h += linhasMortos(pessoais, D);
+  }
+  if(!(mostraLit && lit.length) && !(mostraPes && pessoais.length)){
+    h += '<div class="empty">Nenhum nome desta vez.</div>';
+  }
+  h += '</div>';
+
+  if(mostraLit && (mortos.some(f => comTrisagion(f, D)) || vivos.some(v => vaiALiturgia(v)))){
+    h += '<div class="card no-print"><div class="aviso"><b>*</b> Nomes em destaque têm comemoração na Divina Liturgia; '
+       + 'com o asterisco, também Ofício de Trisagion. Solicite ao sacerdote a comemoração e prepare a oferta da '
+       + '<b>prósfora</b> e/ou da <b>kóliva</b>.</div></div>';
+  }
+  h += '<div class="card no-print"><div class="note">No domingo, use o <b>Díptico da semana</b> para comemorar todos os nomes celebrados desde o domingo anterior.</div>'
+     + '<div class="actions"><button class="btn" data-a="ir" data-tela="semana">Díptico da semana</button>'
+     + '<button class="btn primary" data-a="imprimir-dia" data-d="' + D + '">Imprimir o díptico</button></div></div>';
+  h += '</div>';
+  return h;
+}
+
+/* marcas de destaque: liturgia hoje (negrito) e liturgia com Trisagion (asterisco) */
+function marcaTrisagion(f, D){
+  return comTrisagion(f, D) ? '<span class="ast" title="Solicitar ao sacerdote e preparar a oferta">*</span>' : '';
+}
+function classeLinha(f, D){
+  if(!f.ortodoxo) return "";
+  if(comTrisagion(f, D)) return " trisagio";
+  if(naLiturgia(f, D)) return " liturgia";
+  return "";
+}
+
+function linhasVivos(lista, D){
+  if(!lista.length) return '<div class="empty">Nenhum nome desta vez.</div>';
+  return grupos(lista).map(g => {
+    const cab = g.k ? '<div class="subhead">' + esc(tituloGrupo(g.k)) + ' <span class="c">(' + g.itens.length + ')</span></div>' : '';
+    const lin = g.itens.map((v,i) => {
+    const partes = [];
+    if(v.necessidade) partes.push(NECESSIDADES[v.necessidade] || v.necessidade);
+    if(ehAniversarioHoje(v.nascimento, D) && v.necessidade !== "aniversario") partes.push("aniversário");
+    const mt = partes.length ? partes.join(" · ") + (v.aflicao ? " — " + v.aflicao : "") : (v.aflicao || "");
+    const lit = vaiALiturgia(v) ? " liturgia" : "";
+    return '<div class="row' + lit + '" data-a="abrir-vivo" data-id="' + v.id + '">'
+      + '<div class="num">' + (i+1) + '</div>'
+      + '<div class="n"><div class="nm">' + esc(v.nome) + '</div>'
+      + (mt ? '<div class="mt">' + esc(mt) + '</div>' : '')
+      + (v.padroeiro ? '<span class="badge gold">' + esc(v.padroeiro) + '</span>' : '')
+      + (!v.ortodoxo ? '<span class="badge r">não ortodoxo</span>' : '')
+      + '</div><div class="ch">›</div></div>';
+    }).join("");
+    return cab + lin;
+  }).join("");
+}
+function linhasMortos(lista, D){
+  if(!lista.length) return '<div class="empty">Nenhum nome.</div>';
+  return grupos(lista).map(g => {
+    const cab = g.k ? '<div class="subhead">' + esc(tituloGrupo(g.k)) + ' <span class="c">(' + g.itens.length + ')</span></div>' : '';
+    const lin = g.itens.map((f,i) => {
+    const mot = comemoracoes(f, D);
+    const tags = [];
+    mot.forEach(m => tags.push('<span class="badge b">' + esc(m) + '</span>'));
+    const mq = marcaQuarenta(f, D);
+    if(mq) tags.push('<span class="badge">' + esc(mq) + '</span>');
+    if(!f.ortodoxo) tags.push('<span class="badge r">não ortodoxo</span>');
+    if(f.ortodoxo && !vaiALiturgia(f)) tags.push('<span class="badge">só orações</span>');
+    if(f.padroeiro) tags.push('<span class="badge gold">' + esc(f.padroeiro) + '</span>');
+    return '<div class="row' + classeLinha(f, D) + '" data-a="abrir-morto" data-id="' + f.id + '">'
+      + '<div class="num">' + (i+1) + '</div>'
+      + '<div class="n"><div class="nm">' + esc(f.nome) + marcaTrisagion(f, D) + '</div>'
+      + (tags.length ? '<div>' + tags.join("") + '</div>' : '')
+      + '</div><div class="ch">›</div></div>';
+    }).join("");
+    return cab + lin;
+  }).join("");
+}
+
+/* ---------- folha dos dípticos para impressão ---------- */
+/* Monta uma entrada de lista com as marcas: negrito quando há comemoração
+   na Liturgia naquele dia e asterisco quando há também Trisagion. */
+function entradaFolha(nome, lit, tri, nota){
+  const cls = tri ? "tri" : (lit ? "lit" : "");
+  return { nome: nome, cls: cls, ast: tri ? '<span class="ast">*</span>' : "", nota: nota || "" };
+}
+
+function colunaFolha(titulo, itens, vazio){
+  if(!itens.length) return '<div class="col"><h3>' + esc(titulo) + '</h3><div class="vazio">' + esc(vazio) + '</div></div>';
+  /* agrupa mantendo a hierarquia */
+  const gruposFeitos = [];
+  const soLista = itens.map(x => x.item);
+  grupos(soLista).forEach(g => {
+    gruposFeitos.push(g);
+  });
+  let inner = "", n = 0;
+  gruposFeitos.forEach(g => {
+    if(g.k) inner += '<div class="grp">' + esc(tituloGrupo(g.k)) + '</div>';
+    inner += '<ol>' + g.itens.map(it => {
+      const e = itens.find(x => x.item.id === it.id);
+      if(!e) return "";
+      n++;
+      return '<li><span class="n">' + n + '.</span>'
+        + '<span class="t"><span class="' + e.cls + '">' + esc(it.nome) + '</span>' + e.ast
+        + (e.nota ? ' <span style="font-size:8.5pt;color:#666;font-style:italic">' + esc(e.nota) + '</span>' : '')
+        + '</span></li>';
+    }).join("") + '</ol>';
+  });
+  return '<div class="col"><h3>' + esc(titulo) + '</h3>' + inner + '</div>';
+}
+
+function folhaHtml(cab, vivos, mortos){
+  let h = '<div class="folha">';
+  h += '<div class="topo"><h2>' + esc(cab.titulo || "Dípticos") + '</h2>'
+     + (cab.igreja ? '<div class="ig">' + esc(cab.igreja) + '</div>' : '')
+     + '<div class="dt">' + esc(cab.data) + '</div></div>';
+  h += '<div class="cols">';
+  h += colunaFolha("Vivos", vivos, "Nenhum nome.");
+  h += colunaFolha("Falecidos", mortos, "Nenhum nome.");
+  h += '</div>';
+  h += '<div class="rodape">'
+     + '<span class="ast">*</span> Comemoração na Divina Liturgia e Trisagion: solicitar ao sacerdote a comemoração '
+     + 'e preparar a oferta da prósfora e/ou da kóliva.'
+     + (cab.nota ? '<br>' + esc(cab.nota) : '')
+     + '</div>';
+  h += '</div>';
+  return h;
+}
+
+/* entradas do dia (respeitam o filtro de visualização) */
+function entradasDoDia(D){
+  const querLit = FILTRO === "ambos" || FILTRO === "liturgia";
+  const querPes = FILTRO === "ambos" || FILTRO === "pessoais";
+  const vivos = vivosNoDia(D).filter(v => passaFiltro(v, D)).map(v => {
+    const e = entradaFolha(v.nome, apareceEm(v, D, "lit"), false,
+      (v.necessidade ? (NECESSIDADES[v.necessidade] || "") : ""));
+    e.item = v; return e;
+  });
+  const mortos = falecidosNoDia(D).filter(f => passaFiltro(f, D)).map(f => {
+    const mot = comemoracoes(f, D);
+    const mq = marcaQuarenta(f, D);
+    if(mq) mot.push(mq);
+    const lit = apareceEm(f, D, "lit"), tri = comTrisagion(f, D);
+    const e = entradaFolha(f.nome, lit, tri, mot.length ? mot.join(", ") : "");
+    e.item = f; return e;
+  });
+  return { vivos: vivos, mortos: mortos };
+}
+/* entradas da semana */
+function entradasDaSemana(ini, fim){
+  const u = uniaoDaSemana(ini, fim);
+  const vivos = u.vivos.filter(r => passaFiltro(r.item, r.dias[0])).map(r => {
+    const e = entradaFolha(r.item.nome, r.dias.some(d => apareceEm(r.item, d, "lit")), false, "");
+    e.item = r.item; return e;
+  });
+  const mortos = [];
+  u.mortos.forEach(r => {
+    if(!passaFiltro(r.item, r.dias[0])) return;
+    const motivos = [];
+    let lit = false, tri = false;
+    r.dias.forEach(d => {
+      comemoracoes(r.item, d).forEach(m => { if(motivos.indexOf(m) < 0) motivos.push(m); });
+      const mq = marcaQuarenta(r.item, d);
+      if(mq && motivos.indexOf(mq) < 0) motivos.push(mq);
+      if(apareceEm(r.item, d, "lit")) lit = true;
+      if(comTrisagion(r.item, d)) tri = true;
+    });
+    if(!r.item.ortodoxo) lit = false, tri = false;
+    const e = entradaFolha(r.item.nome, lit, tri, motivos.join(", "));
+    e.item = r.item; mortos.push(e);
+  });
+  return { vivos: vivos, mortos: mortos };
+}
+
+function telaImpressao(p){
+  const modo = p.modo === "semana" ? "semana" : "dia";
+  const D = p.d || hoje();
+  let cab, ents;
+  if(modo === "semana"){
+    const sem = semanaDe(D);
+    cab = {
+      titulo: S.config.titulo || "Dípticos",
+      igreja: S.config.igreja || "",
+      data: "Semana de " + fmtCurto(sem.ini) + " a " + fmtCurto(sem.fim) + " — para a liturgia de " + DIAS[Number(S.config.diaLiturgia)||0].toLowerCase()
+    };
+    ents = entradasDaSemana(sem.ini, sem.fim);
+  } else {
+    cab = {
+      titulo: S.config.titulo || "Dípticos",
+      igreja: S.config.igreja || "",
+      data: fmtLongo(D)
+    };
+    ents = entradasDoDia(D);
+  }
+  let h = cabecalho("Impressão dos dípticos", modo === "semana" ? "Modelo em duas colunas" : fmtLongo(D));
+  h += '<div class="wrap">'
+    + blocoFiltro("O que imprimir")
+    + '<div class="card no-print"><div class="note">Modelo pronto para imprimir em A4: <b>vivos à esquerda</b>, '
+    + '<b>falecidos à direita</b>. Os nomes em <b>negrito</b> têm comemoração na Divina Liturgia nesse dia; '
+    + 'o <b>asterisco *</b> marca os que têm também Trisagion.</div>'
+    + '<div class="actions"><button class="btn primary" data-a="imprimir-agora">Imprimir</button>'
+    + '<button class="btn" data-a="voltar">Voltar</button></div></div>';
+  h += folhaHtml(cab, ents.vivos, ents.mortos);
+  h += '</div>';
+  return h;
+}
+
+/* ---------- tela: semana ---------- */
+function telaSemana(p){
+  const D = p.d || hoje();
+  const sem = semanaDe(D);
+  const u = uniaoDaSemana(sem.ini, sem.fim);
+  let h = cabecalho("Díptico da semana", fmtCurto(sem.ini) + " a " + fmtCurto(sem.fim));
+  h += '<div class="wrap">';
+  h += '<div class="card no-print"><div class="actions" style="margin-top:0">'
+    + '<button class="btn" data-a="ir" data-tela="semana" data-d="' + addDias(sem.ini,-7) + '">← Semana anterior</button>'
+    + '<button class="btn primary" data-a="ir" data-tela="semana" data-d="' + hoje() + '">Esta semana</button>'
+    + '<button class="btn" data-a="ir" data-tela="semana" data-d="' + addDias(sem.ini,7) + '">Seguinte →</button>'
+    + '</div></div>';
+  h += blocoFiltro("Mostrar");
+  h += '<div class="card"><h2>Vivos</h2><div class="hint">Todos os comemorados ao longo da semana</div>';
+  h += u.vivos.length ? grupos(u.vivos.map(r => r.item)).map(g => {
+        const cab = g.k ? '<div class="subhead">' + esc(tituloGrupo(g.k)) + ' <span class="c">(' + g.itens.length + ')</span></div>' : '';
+        return cab + g.itens.map((it,i) => {
+          const r = u.vivos.find(x => x.item.id === it.id);
+          let dias = r.dias.length === 7 ? "todos os dias" : r.dias.map(d => fmtCurto(d).slice(0,5)).join(", ");
+          if(!it.ortodoxo) dias += " · não ortodoxo";
+          else dias += " · " + textoOnde(it).replace(/ — /g, ": ");
+          const cls = r.dias.some(d => apareceEm(it, d, "lit")) ? " liturgia" : "";
+          return '<div class="row' + cls + '" data-a="abrir-vivo" data-id="' + it.id + '"><div class="num">' + (i+1) + '</div>'
+            + '<div class="n"><div class="nm">' + esc(it.nome) + '</div><div class="mt">' + esc(dias) + '</div></div><div class="ch">›</div></div>';
+        }).join("");
+      }).join("") : '<div class="empty">Nenhum nome.</div>';
+  h += '</div>';
+
+  const comLit = u.mortos.filter(r => r.item.ortodoxo && r.dias.some(d => apareceEm(r.item, d, "lit")));
+  const semLit = u.mortos.filter(r => comLit.indexOf(r) < 0);
+  h += '<div class="card"><h2>Falecidos</h2><div class="hint">Nomes a comemorar no próximo domingo</div>';
+  h += comLit.length ? '<div class="subhead">Divina Liturgia <span class="c">(' + comLit.length + ')</span></div>'
+      + comLit.map((r,i) => {
+        const motivos = [];
+        let tri = false;
+        r.dias.forEach(d => { comemoracoes(r.item, d).forEach(m => { if(motivos.indexOf(m) < 0) motivos.push(m); }); if(comTrisagion(r.item, d)) tri = true; });
+        return '<div class="row' + (tri ? " trisagio" : " liturgia") + '" data-a="abrir-morto" data-id="' + r.item.id + '"><div class="num">' + (i+1) + '</div>'
+          + '<div class="n"><div class="nm">' + esc(r.item.nome) + (tri ? '<span class="ast">*</span>' : '') + '</div>'
+          + (motivos.length ? '<div class="mt">' + esc(motivos.join(" · ")) + '</div>' : '')
+          + '</div><div class="ch">›</div></div>';
+      }).join("") : '<div class="empty">Nenhum nome para a Liturgia.</div>';
+  if(semLit.length){
+    h += '<div class="subhead">Orações pessoais <span class="c">(' + semLit.length + ')</span></div>'
+      + semLit.map((r,i) => '<div class="row" data-a="abrir-morto" data-id="' + r.item.id + '"><div class="num">' + (i+1) + '</div>'
+        + '<div class="n"><div class="nm">' + esc(r.item.nome) + '</div><div class="mt">'
+        + (!r.item.ortodoxo ? "não ortodoxo" : textoOnde(r.item).replace(/ — /g, ": ")) + '</div></div><div class="ch">›</div></div>').join("");
+  }
+  h += '</div>';
+  if(comLit.length) h += '<div class="card no-print"><div class="aviso"><b>*</b> Comemoração na Divina Liturgia e Ofício de Trisagion. Solicite ao sacerdote a comemoração e prepare a oferta da <b>prósfora</b> e/ou da <b>kóliva</b>.</div></div>';
+  h += '<div class="card no-print"><div class="actions" style="margin-top:0"><button class="btn primary" data-a="imprimir-semana" data-d="' + D + '">Imprimir a semana</button></div></div>';
+  h += '</div>';
+  return h;
+}
+
+/* ---------- telas: listas ---------- */
+function telaLista(tipo){
+  const ehVivo = tipo === "vivos";
+  const lista = (ehVivo ? S.vivos : S.falecidos).slice().sort(byNome);
+  const q = (VIEW.params.q || "").toLowerCase();
+  const filtrada = q ? lista.filter(x => (x.nome||"").toLowerCase().indexOf(q) >= 0) : lista;
+  let h = cabecalho(ehVivo ? "Díptico dos vivos" : "Díptico dos falecidos", filtrada.length + " " + plural(filtrada.length,"nome","nomes"));
+  h += '<div class="wrap">';
+  h += '<input class="search" type="search" name="buscar" data-a="buscar" value="' + esc(VIEW.params.q||"") + '" placeholder="Buscar nome…">';
+  h += '<div class="card' + (filtrada.length ? (' lista-fundo ' + (ehVivo ? "vivos" : "falecidos")) : '') + '">';
+  if(filtrada.length){
+    h += '<div class="note no-print" style="margin-bottom:8px">'
+       + 'A hierarquia do clero é fixa; entre os fiéis, a ordem é livre. Use ▲ ▼ para subir ou descer.'
+       + ' <button class="link" data-a="ordem-padrao" data-tipo="' + tipo + '">Voltar ao alfabético</button></div>';
+  }
+  if(!filtrada.length){
+    h += '<div class="arte-vazia"><img src="' + (ehVivo ? "contorno-vivos.png" : "contorno-falecidos.png") + '" alt="">'
+       + '<div class="empty">' + (q ? "Nenhum nome encontrado." : "A lista está vazia. Toque em “Incluir” para começar.") + '</div></div>';
+  } else {
+    h += grupos(filtrada).map(g => {
+      const cab = g.k ? '<div class="subhead">' + esc(tituloGrupo(g.k)) + ' <span class="c">(' + g.itens.length + ')</span></div>' : '';
+      const lin = g.itens.map((it,i) => {
+      let tags = [];
+      if(ehVivo){
+        if(it.necessidade) tags.push('<span class="badge">' + esc(NECESSIDADES[it.necessidade]||it.necessidade) + '</span>');
+        if(it.nascimento) tags.push('<span class="badge">nasc. ' + fmtCurto(it.nascimento) + '</span>');
+      } else {
+        if(!it.ortodoxo) tags.push('<span class="badge r">não ortodoxo</span>');
+        else if(!vaiALiturgia(it)) tags.push('<span class="badge">só orações</span>');
+        else if(it.trisagion !== false) tags.push('<span class="badge b">Trisagion</span>');
+        if(it.falecimento) tags.push('<span class="badge">† ' + fmtCurto(it.falecimento) + '</span>');
+      }
+      if(g.k === "__leigos" && it.ordem) tags.push('<span class="badge">' + esc(it.ordem) + '</span>');
+      if(it.padroeiro) tags.push('<span class="badge gold">' + esc(it.padroeiro) + '</span>');
+      if(it.permanencia && it.permanencia.tipo !== "permanente") tags.push('<span class="badge b">' + esc(textoPermanencia(it.permanencia)) + '</span>');
+      return '<div class="row" data-a="' + (ehVivo ? "abrir-vivo" : "abrir-morto") + '" data-id="' + it.id + '">'
+        + '<div class="num">' + (i+1) + '</div>'
+        + '<div class="n"><div class="nm">' + esc(it.nome) + '</div>'
+        + (tags.length ? '<div>' + tags.join("") + '</div>' : '') + '</div>'
+        + '<div class="setas no-print">'
+        + '<button data-a="mover" data-tipo="' + tipo + '" data-id="' + it.id + '" data-dir="-1" aria-label="Subir">▲</button>'
+        + '<button data-a="mover" data-tipo="' + tipo + '" data-id="' + it.id + '" data-dir="1" aria-label="Descer">▼</button>'
+        + '</div><div class="ch">›</div></div>';
+      }).join("");
+      return cab + lin;
+    }).join("");
+  }
+  h += '</div>';
+  h += '</div>';
+  h += '<button class="fab" data-a="novo" data-tipo="' + tipo + '">+ Incluir nome</button>';
+  return h;
+}
+
+/* ---------- ficha e edição ---------- */
+function telaFichaVivo(id){
+  const v = S.vivos.find(x => x.id === id);
+  if(!v) return telaLista("vivos");
+  let h = cabecalho(v.nome, "Vivo");
+  h += '<div class="wrap"><div class="card">';
+  h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Necessidade</div><div class="nm">' + esc(NECESSIDADES[v.necessidade]||"Não indicada") + '</div></div></div>';
+  if(v.aflicao) h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Aflição</div><div class="nm">' + esc(v.aflicao) + '</div></div></div>';
+  h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Condição</div><div class="nm">' + (v.ortodoxo === false ? 'Não ortodoxo — apenas orações pessoais' : 'Ortodoxo') + '</div></div></div>';
+  h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Lembrança</div><div class="nm">' + esc(textoOnde(v)) + '</div></div></div>';
+  if(v.nascimento) h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Nascimento</div><div class="nm">' + fmtDia(v.nascimento) + (anos(v.nascimento)!=null ? ' · ' + anos(v.nascimento) + ' anos' : '') + '</div></div></div>';
+  if(v.padroeiro) h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Padroeiro</div><div class="nm">' + esc(v.padroeiro)
+     + (festasDe(v).length ? ' · ' + festasDe(v).map(fmtMMDD).join(', ') : '') + '</div></div></div>';
+  h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Permanece no díptico</div><div class="nm">' + esc(textoPermanencia(v.permanencia)) + '</div></div></div>';
+  h += '<div class="actions"><button class="btn" data-a="editar" data-tipo="vivos" data-id="' + v.id + '">Editar</button>'
+     + '<button class="btn danger" data-a="excluir" data-tipo="vivos" data-id="' + v.id + '">Excluir</button></div>';
+  h += '</div></div>';
+  return h;
+}
+
+function telaFichaMorto(id){
+  const f = S.falecidos.find(x => x.id === id);
+  if(!f) return telaLista("falecidos");
+  const pr = proximaComemoracao(f, hoje());
+  let h = cabecalho(f.nome, "Falecido");
+  h += '<div class="wrap"><div class="card">';
+  h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Condição</div><div class="nm">' + (f.ortodoxo ? 'Ortodoxo' : 'Não ortodoxo — apenas orações pessoais') + '</div></div></div>';
+  h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Lembrança</div><div class="nm">' + esc(textoOnde(f)) + '</div></div></div>';
+  if(f.ortodoxo && vaiALiturgia(f)){
+    h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Ofício de Trisagion</div><div class="nm">'
+       + (f.trisagion !== false ? 'Sim — com asterisco nos dípticos' : 'Não') + '</div></div></div>';
+  }
+  if(f.falecimento) h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Falecimento</div><div class="nm">' + fmtDia(f.falecimento) + '</div></div></div>';
+  if(f.nascimento) h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Nascimento</div><div class="nm">' + fmtDia(f.nascimento) + '</div></div></div>';
+  if(f.padroeiro) h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Padroeiro</div><div class="nm">' + esc(f.padroeiro)
+     + (festasDe(f).length ? ' · ' + festasDe(f).map(fmtMMDD).join(', ') : '') + '</div></div></div>';
+  h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Permanece no díptico</div><div class="nm">' + esc(textoPermanencia(f.permanencia)) + '</div></div></div>';
+  if(pr) h += '<div class="row" style="cursor:default"><div class="n"><div class="mt">Próxima comemoração</div><div class="nm">' + fmtCurto(pr.data) + (pr.dias === 0 ? ' (hoje)' : ' · em ' + pr.dias + ' ' + plural(pr.dias,"dia","dias")) + (pr.motivos.length ? ' — ' + esc(pr.motivos.join(", ")) : '') + '</div></div></div>';
+  h += '<div class="actions"><button class="btn" data-a="editar" data-tipo="falecidos" data-id="' + f.id + '">Editar</button>'
+     + '<button class="btn danger" data-a="excluir" data-tipo="falecidos" data-id="' + f.id + '">Excluir</button></div>';
+  h += '</div>';
+  h += '<div class="card"><h2>Ofício de Trisagion</h2><div class="hint">Celebrar por ' + esc(f.nome) + '</div>'
+     + '<div class="actions" style="margin-top:8px"><button class="btn blue" data-a="ir" data-tela="trisagio" data-id="' + f.id + '">Abrir o Trisagion</button></div></div>';
+  h += '</div>';
+  return h;
+}
+
+/* ---------- formulário: vivos ---------- */
+let DRAFT = null;
+let TDRAFT = null;
+
+function novaPermanencia(){ return { tipo:"permanente", inicio:"", fim:"", datas:[] }; }
+
+function blocoPermanencia(p, prefixo){
+  const t = p.tipo || "permanente";
+  let h = '<div class="field"><label>Quanto tempo permanece no díptico</label><div class="seg">';
+  h += '<label><input type="radio" name="perm" value="permanente"' + (t==="permanente"?" checked":"") + '><span>Sempre</span></label>';
+  h += '<label><input type="radio" name="perm" value="periodo"' + (t==="periodo"?" checked":"") + '><span>Um período</span></label>';
+  h += '<label><input type="radio" name="perm" value="datas"' + (t==="datas"?" checked":"") + '><span>Datas escolhidas</span></label>';
+  h += '</div>';
+  if(t === "periodo"){
+    h += '<div class="datas">'
+      + '<div class="f"><span>Início</span><input type="date" name="perm_ini" value="' + esc(p.inicio||"") + '"></div>'
+      + '<div class="f"><span>Fim</span><input type="date" name="perm_fim" value="' + esc(p.fim||"") + '"></div>'
+      + '</div>';
+    h += '<div class="tip">O nome aparece entre essas duas datas, todos os dias.</div>';
+  }
+  if(t === "datas"){
+    h += '<div class="datas"><div class="f"><span>Nova data</span><input type="date" name="perm_data"></div>'
+      + '<div class="f" style="flex:0 0 auto"><button class="btn" data-a="add-data" style="width:100%;height:100%">+ Adicionar</button></div></div>';
+    if((p.datas||[]).length){
+      h += '<div class="chips">' + p.datas.map(d => '<span class="chip">' + fmtCurto(d) + '<button data-a="rm-data" data-d="' + d + '" aria-label="Remover">×</button></span>').join("") + '</div>';
+    }
+    h += '<div class="tip">O nome aparece só nos dias marcados — por exemplo, as datas de comemoração.</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* ---------- blocos do formulário: onde/quando e padroeiro ---------- */
+function blocoLembranca(d, morto){
+  const o = (d.lit !== undefined || d.pes !== undefined) ? { lit: d.lit, pes: d.pes } : ondeDe(d);
+  const linha = (campo, rotulo, dica) =>
+    '<div class="field"><label>' + esc(rotulo) + '</label><div class="seg">'
+    + ['sempre','datas','nao'].map(v => '<label><input type="radio" name="' + campo + '" value="' + v + '"'
+        + (((d[campo] !== undefined ? d[campo] : o[campo === 'lit_q' ? 'lit' : 'pes']) === v) ? ' checked' : '') + '><span>'
+        + (v === 'sempre' ? 'Sempre' : (v === 'datas' ? 'Só nas datas' : 'Não')) + '</span></label>').join('')
+    + '</div><div class="tip">' + esc(dica) + '</div></div>';
+
+  let h = '';
+  const dicaLit = morto
+    ? '“Só nas datas”: nos primeiros 40 dias o nome fica todos os dias na Liturgia; depois, 3º, 9º e 40º dia, 6 meses, 1 ano e cada ano, mais o aniversário natalício e as festas do padroeiro.'
+    : '“Só nas datas”: o aniversário natalício e as festas do padroeiro — e, se quiser, as datas que marcar em «Quanto tempo permanece no díptico».';
+  if(d.ortodoxo !== false){
+    h += linha('lit_q', 'Na Divina Liturgia', dicaLit);
+  }
+  h += linha('pes_q', 'Nas orações pessoais', '“Sempre”: o nome aparece todos os dias em que está no díptico. “Só nas datas”: só nos dias de comemoração.');
+  if(d.ortodoxo === false){
+    h += '<div class="tip">Não ortodoxo: fica só nas orações pessoais — nem Liturgia, nem Trisagion.</div>';
+  }
+  return h;
+}
+
+function blocoPadroeiro(d){
+  const inf = padroeiroInfo(d.padroeiro);
+  const escolhidas = d.festasPadroeiro || [];
+  let h = '<div class="field"><label>Nome do padroeiro</label>'
+    + '<input type="text" name="padroeiro" value="' + esc(d.padroeiro) + '" placeholder="Ex.: São João Batista" autocomplete="off">'
+    + '<div class="tip">Opcional. Serve para as festas do padroeiro.</div>';
+
+  if(inf && inf.datas.length){
+    h += '<div class="tip" style="margin-top:8px"><b>Datas de ' + esc(inf.nome) + '</b> — marque as que quiser:</div>'
+      + '<div class="seg mini" style="margin-top:6px">'
+      + inf.datas.map(x => '<label title="' + esc(x[1]) + '"><input type="checkbox" name="festa" value="' + x[0] + '"'
+          + (escolhidas.indexOf(x[0]) >= 0 ? ' checked' : '') + '><span>' + fmtMMDD(x[0]) + ' · ' + esc(x[1]) + '</span></label>').join('')
+      + '</div>';
+  } else if(d.padroeiro && d.padroeiro.trim()){
+    h += '<div class="tip">Não encontrei este padroeiro na lista — acrescente a data à mão.</div>';
+  }
+
+  /* datas marcadas que não vieram da tabela (acrescentadas à mão) */
+  const daTabela = inf ? inf.datas.map(x => x[0]) : [];
+  const manuais = escolhidas.filter(x => daTabela.indexOf(x) < 0);
+  if(manuais.length){
+    h += '<div class="chips">' + manuais.map(x => '<span class="chip">' + fmtMMDD(x)
+      + '<button data-a="rm-festa" data-d="' + x + '" aria-label="Remover">×</button></span>').join('') + '</div>';
+  }
+
+  h += '<div class="datas" style="margin-top:8px"><div class="f"><span>Acrescentar outra data</span>'
+    + '<input type="date" name="festa_data"></div>'
+    + '<div class="f" style="flex:0 0 auto"><button class="btn" data-a="add-festa" style="width:100%;height:100%">+ Adicionar</button></div></div>'
+    + '</div>';
+  return h;
+}
+
+function telaFormVivo(id){
+  const v = S.vivos.find(x => x.id === id) || { permanencia: novaPermanencia() };
+  if(!DRAFT || DRAFT.id !== (id||null)){
+    DRAFT = {
+      id: id||null,
+      nome: v.nome||"",
+      ordem: v.ordem||"",
+      necessidades: (v.necessidades && v.necessidades.length) ? v.necessidades.slice() : (v.necessidade ? [v.necessidade] : []),
+      aflicao: v.aflicao||"",
+      nascimento: v.nascimento||"",
+      padroeiro: v.padroeiro||"",
+      festasPadroeiro: festasDe(v).slice(),
+      ortodoxo: v.ortodoxo !== false,
+      lit_q: ondeDe(v).lit,
+      pes_q: ondeDe(v).pes,
+      trisagion: v.trisagion !== false,
+      permanencia: JSON.parse(JSON.stringify(v.permanencia || novaPermanencia()))
+    };
+  }
+  const d = DRAFT;
+  let h = cabecalho(id ? "Editar nome" : "Incluir vivo", "Díptico dos vivos");
+  h += '<div class="wrap"><div class="card">';
+  h += '<div class="field"><label>Nome</label><input type="text" name="nome" value="' + esc(d.nome) + '" placeholder="Nome da pessoa" autocomplete="off"></div>';
+
+  h += '<div class="field"><label>Ordem na listagem</label><select name="ordem">'
+     + '<option value=""' + (!d.ordem?" selected":"") + '>— escolher —</option>'
+     + ORDEM.map(o => '<option value="' + o + '"' + (d.ordem===o?" selected":"") + '>' + o + '</option>').join("")
+     + '</select><div class="tip">A lista segue a hierarquia: patriarcas, metropolita, bispos, sacerdotes, diáconos, monges, monjas, subdiáconos, presbíteras, cantores, servidores da igreja, idosos, crianças, mulheres e homens.</div></div>';
+
+  h += '<div class="field"><label>Necessidade</label><div class="seg mini">';
+  Object.keys(NECESSIDADES).forEach(k => {
+    h += '<label><input type="checkbox" name="nec" value="' + k + '"' + (d.necessidades.indexOf(k) >= 0 ? ' checked' : '') + '><span>' + NECESSIDADES[k] + '</span></label>';
+  });
+  h += '</div><div class="tip">Pode marcar mais de uma.</div></div>';
+
+  h += '<div class="field"><label>Aflição (se houver)</label><textarea name="aflicao" placeholder="Descreva brevemente, se quiser">' + esc(d.aflicao) + '</textarea></div>';
+
+  h += '<div class="field"><label>É ortodoxo?</label><div class="seg">'
+     + '<label><input type="radio" name="ort" value="sim"' + (d.ortodoxo?" checked":"") + '><span>Sim</span></label>'
+     + '<label><input type="radio" name="ort" value="nao"' + (!d.ortodoxo?" checked":"") + '><span>Não</span></label>'
+     + '</div><div class="tip">Não ortodoxo: fica apenas nas orações pessoais.</div></div>';
+
+  h += blocoLembranca(d, false);
+
+  h += '<div class="field"><label>Data de nascimento</label><input type="date" name="nascimento" value="' + esc(d.nascimento) + '">'
+     + '<div class="tip">Para que o aniversário seja lembrado no dia.</div></div>';
+
+  h += blocoPadroeiro(d);
+
+  h += blocoPermanencia(d.permanencia);
+  h += '<div class="actions"><button class="btn" data-a="voltar">Cancelar</button>'
+     + '<button class="btn primary" data-a="salvar-vivo" data-id="' + (id||"") + '">Salvar</button></div>';
+  h += '</div></div>';
+  return h;
+}
+
+/* ---------- formulário: falecidos ---------- */
+function telaFormMorto(id){
+  const f = S.falecidos.find(x => x.id === id) || { permanencia: novaPermanencia() };
+  if(!DRAFT || DRAFT.id !== (id||null)){
+    DRAFT = {
+      id: id||null,
+      nome: f.nome||"",
+      ordem: f.ordem||"",
+      ortodoxo: f.ortodoxo !== false,
+      lit_q: f.id ? ondeDe(f).lit : "datas",
+      pes_q: f.id ? ondeDe(f).pes : "sempre",
+      trisagion: f.trisagion !== false,
+      nascimento: f.nascimento||"",
+      falecimento: f.falecimento||"",
+      padroeiro: f.padroeiro||"",
+      festasPadroeiro: festasDe(f).slice(),
+      permanencia: JSON.parse(JSON.stringify(f.permanencia || novaPermanencia())),
+      obs: f.obs||""
+    };
+  }
+  const d = DRAFT;
+  let h = cabecalho(id ? "Editar nome" : "Incluir falecido", "Díptico dos falecidos");
+  h += '<div class="wrap"><div class="card">';
+  h += '<div class="field"><label>Nome</label><input type="text" name="nome" value="' + esc(d.nome) + '" placeholder="Nome do falecido" autocomplete="off"></div>';
+  h += '<div class="field"><label>Ordem na listagem</label><select name="ordem">'
+     + '<option value=""' + (!d.ordem?" selected":"") + '>— escolher —</option>'
+     + ORDEM.map(o => '<option value="' + o + '"' + (d.ordem===o?" selected":"") + '>' + o + '</option>').join("")
+     + '</select><div class="tip">A lista segue a hierarquia: patriarcas, metropolita, bispos, sacerdotes, diáconos, monges, monjas, subdiáconos, presbíteras, cantores, servidores da igreja, idosos, crianças, mulheres e homens.</div></div>';
+  h += '<div class="field"><label>Data de nascimento</label><input type="date" name="nascimento" value="' + esc(d.nascimento) + '"><div class="tip">Opcional. Lembra o aniversário natalício.</div></div>';
+  h += '<div class="field"><label>Data de falecimento</label><input type="date" name="falecimento" value="' + esc(d.falecimento) + '"><div class="tip">Marca os 3º, 9º e 40º dias, os 6 meses, o 1 ano e os anos seguintes.</div></div>';
+
+  h += '<div class="field"><label>Era ortodoxo?</label><div class="seg">'
+     + '<label><input type="radio" name="ort" value="sim"' + (d.ortodoxo?" checked":"") + '><span>Sim</span></label>'
+     + '<label><input type="radio" name="ort" value="nao"' + (!d.ortodoxo?" checked":"") + '><span>Não</span></label>'
+     + '</div><div class="tip">Não ortodoxo: fica apenas nas orações pessoais — nem Liturgia, nem Trisagion.</div></div>';
+
+  h += blocoLembranca(d, true);
+  if(d.ortodoxo){
+    h += '<div class="field"><label>Ofício de Trisagion</label><div class="seg">'
+       + '<label><input type="radio" name="tri" value="sim"' + (d.trisagion?" checked":"") + '><span>Sim</span></label>'
+       + '<label><input type="radio" name="tri" value="nao"' + (!d.trisagion?" checked":"") + '><span>Não</span></label>'
+       + '</div><div class="tip">Marcado, o nome aparece com asterisco nos dípticos, pedindo a prósfora e/ou a kóliva.</div></div>';
+  }
+
+  h += blocoPadroeiro(d);
+
+  h += blocoPermanencia(d.permanencia);
+  h += '<div class="actions"><button class="btn" data-a="voltar">Cancelar</button>'
+     + '<button class="btn primary" data-a="salvar-morto" data-id="' + (id||"") + '">Salvar</button></div>';
+  h += '</div></div>';
+  return h;
+}
+
+/* ---------- orações ---------- */
+function nomesParaOracao(tipo, D){
+  const dia = D || hoje();
+  const lista = tipo === "vivos" ? vivosNoDia(dia) : falecidosNoDia(dia);
+  return lista.map(x => x.nome);
+}
+function preencher(texto, nomes, extra){
+  let s2 = texto;
+  if(nomes && nomes.length) s2 = s2.replace(/\{nomes\}/g, nomes.join(", "));
+  else s2 = s2.replace(/\{nomes\}/g, "os teus servos");
+  if(extra && extra.padroeiro) s2 = s2.replace(/\{padroeiro\}/g, extra.padroeiro);
+  else s2 = s2.replace(/\{padroeiro\}/g, "deste santo");
+  return s2;
+}
+
+const GRUPOS = {
+  vivos: { titulo: "Orações pelos vivos", sub: "Pelas necessidades dos vivos", tipo: "vivos" },
+  mortos: { titulo: "Orações pelos falecidos", sub: "Pelo repouso dos falecidos", tipo: "mortos" },
+  trisagio: { titulo: "Ofício de Trisagion", sub: "Pelos que adormeceram no Senhor", tipo: "mortos" }
+};
+
+function telaTextos(grupo, p){
+  const g = GRUPOS[grupo] || GRUPOS.vivos;
+  const lista = S.textos[grupo] || [];
+  const nomes = nomesParaOracao(g.tipo);
+  let h = cabecalho(g.titulo, g.sub);
+  h += '<div class="wrap">';
+  if(grupo !== "trisagio"){
+    h += '<div class="tabs no-print">'
+       + '<button class="' + (grupo==="vivos"?"on":"") + '" data-a="ir" data-tela="oracoes" data-grupo="vivos">Pelos vivos</button>'
+       + '<button class="' + (grupo==="mortos"?"on":"") + '" data-a="ir" data-tela="oracoes" data-grupo="mortos">Pelo repouso</button>'
+       + '</div>';
+  }
+  if(!lista.length){
+    h += '<div class="card"><div class="empty">Ainda não há texto aqui.</div>'
+       + '<div class="actions"><button class="btn primary" data-a="novo-texto" data-grupo="' + grupo + '">Escrever o primeiro</button></div></div>';
+  } else {
+    h += '<div class="card"><div class="hint" style="margin:0">Nomes de hoje (' + nomes.length + '): '
+       + (nomes.length ? esc(nomes.join(", ")) : "nenhum") + '</div></div>';
+    lista.forEach((o,i) => {
+      const extra = p && p.id ? (S.falecidos.find(x => x.id === p.id) || null) : null;
+      const nomesEsp = extra ? [extra.nome] : nomes;
+      h += '<div class="card"><h2>' + esc(o.titulo || ("Texto " + (i+1))) + '</h2>'
+         + '<div class="prayer">' + preencher(esc(o.texto), nomesEsp, extra) + '</div>'
+         + '<div class="actions no-print"><button class="btn" data-a="abrir-texto" data-grupo="' + grupo + '" data-id="' + o.id + '">Editar</button></div></div>';
+    });
+    h += '<div class="card no-print"><div class="actions" style="margin-top:0">'
+       + '<button class="btn primary" data-a="novo-texto" data-grupo="' + grupo + '">+ Novo texto</button>'
+       + '<button class="btn" data-a="imprimir">Imprimir</button></div></div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function telaTexto(grupo, id){
+  const lista = S.textos[grupo] || [];
+  const it = lista.find(x => x.id === id) || { titulo:"", texto:"" };
+  if(!TDRAFT || TDRAFT.grupo !== grupo || TDRAFT.id !== (id||null)){
+    TDRAFT = { grupo: grupo, id: id||null, titulo: it.titulo||"", texto: it.texto||"" };
+  }
+  const g = GRUPOS[grupo] || GRUPOS.vivos;
+  let h = cabecalho(id ? "Editar texto" : "Novo texto", g.titulo);
+  h += '<div class="wrap"><div class="card">';
+  h += '<div class="field"><label>Título</label><input type="text" name="t_titulo" value="' + esc(TDRAFT.titulo) + '" placeholder="Ex.: Pelos enfermos" autocomplete="off"></div>';
+  h += '<div class="field"><label>Texto</label><textarea name="t_texto" rows="14" placeholder="Escreva aqui o texto da oração…">' + esc(TDRAFT.texto) + '</textarea>'
+     + '<div class="tip">Escreva <b>{nomes}</b> onde devem entrar os nomes do dia e <b>{padroeiro}</b> para o padroeiro.</div></div>';
+  h += '<div class="actions"><button class="btn" data-a="voltar">Cancelar</button>';
+  if(id) h += '<button class="btn danger" data-a="excluir-texto" data-grupo="' + grupo + '" data-id="' + id + '">Excluir</button>';
+  h += '<button class="btn primary" data-a="salvar-texto" data-grupo="' + grupo + '" data-id="' + (id||"") + '">Salvar</button></div>';
+  h += '</div></div>';
+  return h;
+}
+
+/* ---------- ajustes ---------- */
+function telaConfig(){
+  const c = S.config;
+  let h = cabecalho("Ajustes");
+  h += '<div class="wrap">';
+  h += '<div class="card"><h2>Identificação</h2>';
+  h += '<div class="field"><label>Título do app</label><input type="text" name="titulo" value="' + esc(c.titulo) + '"></div>';
+  h += '<div class="field"><label>Paróquia ou igreja</label><input type="text" name="igreja" value="' + esc(c.igreja) + '" placeholder="Opcional"></div>';
+  h += '<div class="field"><label>Dia das liturgias</label><select name="diaLiturgia">'
+     + DIAS.map((d,i) => '<option value="' + i + '"' + (Number(c.diaLiturgia)===i?" selected":"") + '>' + d + '</option>').join("")
+     + '</select><div class="tip">Usado para o díptico da semana.</div></div>';
+  h += '<div class="actions"><button class="btn primary" data-a="salvar-config">Salvar</button></div></div>';
+
+  const nv = S.vivos.length, nm = S.falecidos.length;
+  h += '<div class="card"><h2>Backup</h2><div class="hint">' + nv + ' vivos · ' + nm + ' falecidos guardados neste aparelho</div>'
+     + '<div class="actions" style="margin-top:8px"><button class="btn" data-a="exportar">Baixar backup</button>'
+     + '<button class="btn" data-a="importar">Restaurar</button></div>'
+     + '<input type="file" id="arq" accept="application/json,.json" style="display:none">'
+     + '<div class="note" style="margin-top:10px">Os dados ficam só no seu aparelho. Guarde o backup antes de trocar de celular.</div></div>';
+
+  h += '<div class="card"><h2>Apagar tudo</h2><div class="hint">Remove todos os nomes deste aparelho</div>'
+     + '<div class="actions" style="margin-top:8px"><button class="btn danger" data-a="limpar">Apagar todos os dados</button></div></div>';
+
+  h += '<div class="card"><h2>Imagens</h2>'
+     + '<div class="num" style="text-align:left;font-size:13px;color:#5c5346">'
+     + 'As duas imagens são artes de contorno feitas para este app, com o interior vazado:<br>'
+     + '· <b>Vivos</b> — o Bom Pastor, com o cordeiro aos ombros.<br>'
+     + '· <b>Falecidos</b> — a Ressurreição, com Cristo sobre as portas do inferno e Adão e Eva erguidos.'
+     + '</div></div>';
+  h += '</div>';
+  return h;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const t = VIEW.tela, p = VIEW.params || {};
+  let html = "";
+  try{
+    switch(t){
+      case "menu": html = telaMenu(); break;
+      case "dia": html = telaDia(p); break;
+      case "semana": html = telaSemana(p); break;
+      case "vivos": html = telaLista("vivos"); break;
+      case "falecidos": html = telaLista("falecidos"); break;
+      case "ficha-vivo": html = telaFichaVivo(p.id); break;
+      case "ficha-morto": html = telaFichaMorto(p.id); break;
+      case "form-vivo": html = telaFormVivo(p.id||null); break;
+      case "form-morto": html = telaFormMorto(p.id||null); break;
+      case "oracoes": html = telaTextos(p.grupo || "vivos", p); break;
+      case "trisagio": html = telaTextos("trisagio", p); break;
+      case "texto": html = telaTexto(p.grupo, p.id); break;
+      case "config": html = telaConfig(); break;
+      case "impressao": html = telaImpressao(p); break;
+      default: html = telaMenu();
+    }
+  }catch(e){
+    console.error(e);
+    html = cabecalho("Algo deu errado") + '<div class="wrap"><div class="card"><div class="hint">' + esc(e.message) + '</div>'
+      + '<div class="actions"><button class="btn" data-a="menu">Voltar ao início</button></div></div></div>';
+  }
+  $("#app").innerHTML = html;
+}
+
+/* ---------- sincronizar formulário com o rascunho ---------- */
+function syncForm(){
+  if(!DRAFT) return;
+  const q = (n, el) => (el || document).querySelector('[name="' + n + '"]');
+  const nome = q("nome"), af = q("aflicao"), nas = q("nascimento"), fal = q("falecimento"),
+        pad = q("padroeiro"), pi = q("perm_ini"), pf = q("perm_fim"), ord = q("ordem");
+  if(nome) DRAFT.nome = nome.value;
+  if(ord) DRAFT.ordem = ord.value;
+  if(af) DRAFT.aflicao = af.value;
+  if(nas) DRAFT.nascimento = nas.value;
+  if(fal) DRAFT.falecimento = fal.value;
+  if(pad && DRAFT.padroeiro !== pad.value) DRAFT.padroeiro = pad.value;
+  if(pi) DRAFT.permanencia.inicio = pi.value;
+  if(pf) DRAFT.permanencia.fim = pf.value;
+
+  const nec = Array.from(document.querySelectorAll('[name="nec"]:checked')).map(x => x.value);
+  if(nec.length || document.querySelector('[name="nec"]')) DRAFT.necessidades = nec;
+
+  const ort = document.querySelector('[name="ort"]:checked');
+  if(ort) DRAFT.ortodoxo = ort.value === "sim";
+
+  const lq = document.querySelector('[name="lit_q"]:checked');
+  if(lq) DRAFT.lit_q = lq.value;
+  const pq = document.querySelector('[name="pes_q"]:checked');
+  if(pq) DRAFT.pes_q = pq.value;
+
+  const tri = document.querySelector('[name="tri"]:checked');
+  if(tri) DRAFT.trisagion = tri.value === "sim";
+  const perm = document.querySelector('[name="perm"]:checked');
+  if(perm) DRAFT.permanencia.tipo = perm.value;
+
+  const marcadas = Array.from(document.querySelectorAll('[name="festa"]:checked')).map(x => x.value);
+  if(marcadas.length || document.querySelector('[name="festa"]')) DRAFT.festasPadroeiro = marcadas;
+}
+
+function acoes(el){
+  const a = el.dataset.a;
+  const p = VIEW.params;
+  switch(a){
+    case "voltar": voltar(); break;
+    case "menu": NAV.history = []; ir("menu", {}, true); break;
+    case "ir":
+      ir(el.dataset.tela, { d: el.dataset.d, grupo: el.dataset.grupo, id: el.dataset.id }); break;
+    case "imprimir": window.print(); break;
+    case "imprimir-dia":
+      ir("impressao", { modo: "dia", d: el.dataset.d || hoje() }); break;
+    case "imprimir-semana":
+      ir("impressao", { modo: "semana", d: el.dataset.d || hoje() }); break;
+    case "imprimir-agora":
+      document.body.classList.add("impressao");
+      setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove("impressao"), 600); }, 60);
+      break;
+
+    case "dia-mover": {
+      const D = p.d || hoje();
+      ir("dia", { d: addDias(D, Number(el.dataset.n)) }, true); break;
+    }
+
+    case "abrir-vivo": ir("ficha-vivo", { id: el.dataset.id }); break;
+    case "abrir-morto": ir("ficha-morto", { id: el.dataset.id }); break;
+
+    case "novo":
+      DRAFT = null;
+      ir(el.dataset.tipo === "vivos" ? "form-vivo" : "form-morto", {}); break;
+
+    case "editar":
+      DRAFT = null;
+      ir(el.dataset.tipo === "vivos" ? "form-vivo" : "form-morto", { id: el.dataset.id }); break;
+
+    case "excluir": {
+      const ehVivo = el.dataset.tipo === "vivos";
+      const arr = ehVivo ? S.vivos : S.falecidos;
+      const it = arr.find(x => x.id === el.dataset.id);
+      if(!it) break;
+      confirmar("Excluir do díptico", "Retirar “" + it.nome + "” da lista? Isso não pode ser desfeito.", "Excluir", () => {
+        const i = arr.indexOf(it);
+        if(i >= 0) arr.splice(i,1);
+        salvar();
+        toast("Nome retirado do díptico.");
+        NAV.history = []; ir(ehVivo ? "vivos" : "falecidos", {}, true);
+      });
+      break;
+    }
+
+    case "mover": {
+      moverNome(el.dataset.tipo, el.dataset.id, Number(el.dataset.dir));
+      const q = VIEW.params.q || "";
+      render();
+      const b = document.querySelector('[name="buscar"]');
+      if(b && q){ b.value = q; }
+      break;
+    }
+    case "ordem-padrao": {
+      const tipo = el.dataset.tipo;
+      confirmar("Voltar ao alfabético", "Desfazer a ordem escolhida à mão e voltar a ordenar pelo nome dentro de cada categoria?", "Voltar", () => {
+        reordenarPadrao(tipo);
+        render(); toast("Ordem alfabética restaurada.");
+      });
+      break;
+    }
+
+    case "novo-texto":
+      TDRAFT = null;
+      ir("texto", { grupo: el.dataset.grupo }); break;
+    case "abrir-texto":
+      TDRAFT = null;
+      ir("texto", { grupo: el.dataset.grupo, id: el.dataset.id }); break;
+    case "salvar-texto": {
+      const tt = document.querySelector('[name="t_titulo"]');
+      const tx = document.querySelector('[name="t_texto"]');
+      TDRAFT.titulo = tt ? tt.value.trim() : "";
+      TDRAFT.texto = tx ? tx.value : "";
+      if(!TDRAFT.texto.trim()){ toast("Escreva o texto."); break; }
+      const g = el.dataset.grupo;
+      S.textos[g] = S.textos[g] || [];
+      const item = { id: el.dataset.id || uid(), titulo: TDRAFT.titulo || "Oração", texto: TDRAFT.texto };
+      const i = S.textos[g].findIndex(x => x.id === item.id);
+      if(i >= 0) S.textos[g][i] = item; else S.textos[g].push(item);
+      salvar(); TDRAFT = null;
+      toast("Texto salvo.");
+      NAV.history = [];
+      ir(g === "trisagio" ? "trisagio" : "oracoes", g === "trisagio" ? {} : { grupo: g }, true);
+      break;
+    }
+    case "excluir-texto": {
+      const g = el.dataset.grupo, id = el.dataset.id;
+      const it = (S.textos[g]||[]).find(x => x.id === id);
+      if(!it) break;
+      confirmar("Excluir texto", "Apagar “" + (it.titulo || "esta oração") + "”? Não pode ser desfeito.", "Excluir", () => {
+        S.textos[g] = S.textos[g].filter(x => x.id !== id);
+        salvar(); TDRAFT = null; toast("Texto excluído.");
+        NAV.history = [];
+        ir(g === "trisagio" ? "trisagio" : "oracoes", g === "trisagio" ? {} : { grupo: g }, true);
+      });
+      break;
+    }
+
+    case "add-data": {
+      syncForm();
+      const inp = document.querySelector('[name="perm_data"]');
+      if(!inp || !inp.value){ toast("Escolha uma data primeiro."); break; }
+      const v = inp.value;
+      if(DRAFT.permanencia.datas.indexOf(v) < 0) DRAFT.permanencia.datas.push(v);
+      DRAFT.permanencia.datas.sort();
+      render();
+      break;
+    }
+    case "rm-data": {
+      syncForm();
+      const v = el.dataset.d;
+      DRAFT.permanencia.datas = DRAFT.permanencia.datas.filter(d => d !== v);
+      render(); break;
+    }
+    case "rm-festa": {
+      syncForm();
+      const d = el.dataset.d;
+      DRAFT.festasPadroeiro = (DRAFT.festasPadroeiro || []).filter(x => x !== d);
+      render(); break;
+    }
+    case "add-festa": {
+      syncForm();
+      const inp = document.querySelector('[name="festa_data"]');
+      if(!inp || !inp.value){ toast("Escolha uma data primeiro."); break; }
+      const mm = inp.value.slice(5);
+      if((DRAFT.festasPadroeiro || []).indexOf(mm) < 0){
+        DRAFT.festasPadroeiro = (DRAFT.festasPadroeiro || []).concat([mm]).sort();
+      }
+      render(); break;
+    }
+
+    case "salvar-vivo": {
+      syncForm();
+      if(!DRAFT.nome.trim()){ toast("Escreva o nome."); break; }
+      const item = {
+        id: el.dataset.id || uid(),
+        nome: DRAFT.nome.trim(),
+        ordem: DRAFT.ordem || "",
+        necessidades: DRAFT.necessidades,
+        necessidade: DRAFT.necessidades[0] || "",
+        aflicao: DRAFT.aflicao.trim(),
+        nascimento: DRAFT.nascimento,
+        ortodoxo: !!DRAFT.ortodoxo,
+        lit: DRAFT.ortodoxo ? (DRAFT.lit_q || "datas") : "nao",
+        pes: DRAFT.pes_q || "sempre",
+        lembranca: (DRAFT.ortodoxo && (DRAFT.lit_q || "datas") !== "nao") ? "liturgia" : "pessoal",
+        sempre: (DRAFT.lit_q || "datas") === "sempre",
+        padroeiro: DRAFT.padroeiro.trim(),
+        festasPadroeiro: (DRAFT.festasPadroeiro || []).slice(),
+        trisagion: DRAFT.ortodoxo ? (DRAFT.trisagion !== false) : false,
+        permanencia: DRAFT.permanencia
+      };
+      const i = S.vivos.findIndex(x => x.id === item.id);
+      if(i >= 0) S.vivos[i] = item; else S.vivos.push(item);
+      salvar(); DRAFT = null;
+      toast("Nome salvo no díptico dos vivos.");
+      NAV.history = []; ir("vivos", {}, true);
+      break;
+    }
+
+    case "salvar-morto": {
+      syncForm();
+      if(!DRAFT.nome.trim()){ toast("Escreva o nome."); break; }
+      const item = {
+        id: el.dataset.id || uid(),
+        nome: DRAFT.nome.trim(),
+        ordem: DRAFT.ordem || "",
+        ortodoxo: !!DRAFT.ortodoxo,
+        lit: DRAFT.ortodoxo ? (DRAFT.lit_q || "datas") : "nao",
+        pes: DRAFT.pes_q || "sempre",
+        lembranca: (DRAFT.ortodoxo && (DRAFT.lit_q || "datas") !== "nao") ? "liturgia" : "pessoal",
+        sempre: (DRAFT.lit_q || "datas") === "sempre",
+        trisagion: DRAFT.ortodoxo ? (DRAFT.trisagion !== false) : false,
+        nascimento: DRAFT.nascimento,
+        falecimento: DRAFT.falecimento,
+        padroeiro: DRAFT.padroeiro.trim(),
+        festasPadroeiro: (DRAFT.festasPadroeiro || []).slice(),
+        permanencia: DRAFT.permanencia,
+        obs: ""
+      };
+      const i = S.falecidos.findIndex(x => x.id === item.id);
+      if(i >= 0) S.falecidos[i] = item; else S.falecidos.push(item);
+      salvar(); DRAFT = null;
+      toast("Nome salvo no díptico dos falecidos.");
+      NAV.history = []; ir("falecidos", {}, true);
+      break;
+    }
+
+    case "salvar-config": {
+      const t = document.querySelector('[name="titulo"]');
+      const ig = document.querySelector('[name="igreja"]');
+      const dl = document.querySelector('[name="diaLiturgia"]');
+      S.config.titulo = (t && t.value.trim()) || "Dípticos";
+      S.config.igreja = ig ? ig.value.trim() : "";
+      S.config.diaLiturgia = dl ? Number(dl.value) : 0;
+      salvar(); toast("Ajustes salvos."); NAV.history = []; ir("menu", {}, true);
+      break;
+    }
+
+    case "exportar": {
+      const blob = new Blob([JSON.stringify(S, null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a2 = document.createElement("a");
+      a2.href = url;
+      a2.download = "dipticos-backup-" + hoje() + ".json";
+      a2.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      toast("Backup gerado.");
+      break;
+    }
+    case "importar": {
+      const f = document.getElementById("arq");
+      if(f) f.click(); break;
+    }
+    case "limpar": {
+      confirmar("Apagar todos os dados", "Isso remove todos os vivos e falecidos deste aparelho. Não pode ser desfeito.", "Apagar tudo", () => {
+        S.vivos = []; S.falecidos = []; salvar(); toast("Dados apagados.");
+        NAV.history = []; ir("menu", {}, true);
+      });
+      break;
+    }
+    default: break;
+  }
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener("click", ev => {
+  const alvo = ev.target.closest("[data-a]");
+  if(!alvo) return;
+  if(alvo.tagName === "INPUT" || alvo.tagName === "SELECT") return;
+  ev.preventDefault();
+  acoes(alvo);
+});
+
+document.addEventListener("change", ev => {
+  const n = ev.target.getAttribute && ev.target.getAttribute("name");
+  if(n === "perm"){
+    if(DRAFT){ syncForm(); DRAFT.permanencia.tipo = ev.target.value; render(); }
+    return;
+  }
+  if(n === "ort" || n === "lit_q" || n === "pes_q" || n === "tri" || n === "festa"){
+    if(DRAFT){
+      syncForm();
+      if(n === "ort" && DRAFT.ortodoxo && DRAFT.lit_q === "nao") DRAFT.lit_q = "datas";
+      render();
+    }
+    return;
+  }
+  if(n === "filtro"){
+    FILTRO = ev.target.value;
+    render();
+    return;
+  }
+  if(n === "arq" || ev.target.id === "arq"){
+    const arq = ev.target.files && ev.target.files[0];
+    if(!arq) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try{
+        const o = JSON.parse(r.result);
+        if(!o || (!Array.isArray(o.vivos) && !Array.isArray(o.falecidos))) throw new Error("Arquivo não parece um backup.");
+        confirmar("Restaurar backup", "Isso substitui os nomes guardados neste aparelho pelos do arquivo.", "Restaurar", () => {
+          S = Object.assign(estadoNovo(), o);
+          S.config = Object.assign(estadoNovo().config, o.config||{});
+          S.vivos = Array.isArray(o.vivos)?o.vivos:[];
+          S.falecidos = Array.isArray(o.falecidos)?o.falecidos:[];
+          salvar(); toast("Backup restaurado."); NAV.history = []; ir("menu", {}, true);
+        });
+      }catch(e){ alert("Não consegui ler o arquivo: " + e.message); }
+    };
+    r.readAsText(arq);
+    return;
+  }
+  if(n === "perm_data") return;
+});
+
+document.addEventListener("input", ev => {
+  const n = ev.target.getAttribute && ev.target.getAttribute("name");
+  if(n === "buscar"){
+    const q = ev.target.value;
+    const pos = ev.target.selectionStart;
+    VIEW.params.q = q;
+    render();
+    const el = document.querySelector('[name="buscar"]');
+    if(el){ el.focus(); try{ el.setSelectionRange(pos,pos); }catch(e){} }
+    return;
+  }
+  if(DRAFT && (n === "nome" || n === "aflicao" || n === "nascimento" || n === "falecimento" || n === "padroeiro")){
+    syncForm();
+  }
+});
+
+/* ---------- início ---------- */
+const VERSAO_APP = "1.3.10";
+
+(function inicio(){
+  if(typeof localStorage === "undefined") return;
+  render();
+
+  /* guarda o app no aparelho e busca versão nova quando há internet */
+  if("serviceWorker" in navigator && location.protocol !== "file:"){
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).then(reg => reg.update()).catch(() => {});
+    });
+    let recarregou = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if(recarregou) return;
+      recarregou = true;
+      location.reload();
+    });
+  }
+})();
+</script>
+</body>
+</html>
